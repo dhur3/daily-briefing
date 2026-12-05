@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>오늘의 부동산 뉴스 — 2026-12-05</title>
+<style>
+body { margin:0; background:#101B24; color:#EDE7D8; font-family: sans-serif; }
+.desk { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+h1 { font-size: 24px; border-bottom: 2px solid #EDE7D8; padding-bottom: 12px; margin-bottom: 18px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 14px; }
+.tab-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8;
+  padding:8px 14px; border-radius:20px; font-size:13.5px; cursor:pointer; }
+.tab-btn.active { background:#C99A3D; color:#16232E; border-color:#C99A3D; font-weight:600; }
+.search-row { margin-bottom: 22px; }
+.search-row input { width:100%; box-sizing:border-box; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:10px 12px; border-radius:6px; font-size:14px; }
+.kw-manage { display:flex; gap:8px; margin-bottom: 26px; flex-wrap:wrap; }
+.kw-manage input { flex:1; min-width:160px; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:9px 12px; border-radius:6px; font-size:13.5px; }
+.kw-manage button { border:none; border-radius:6px; padding:9px 14px; font-size:13px; cursor:pointer; }
+.kw-manage .add-btn { background:#5B8DBE; color:#16232E; }
+.kw-manage .remove-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8; }
+.kw-manage-note { font-size:11.5px; color:#5F5E5A; margin: -18px 0 24px; }
+.view-toggle { display:flex; gap:8px; margin: 6px 0 18px; }
+.view-toggle button { background: transparent; border:1px solid rgba(237,231,216,0.25); color:#93A4AF;
+  padding:6px 12px; border-radius:14px; font-size:12.5px; cursor:pointer; }
+.view-toggle button.active { color:#EDE7D8; border-color:#5B8DBE; }
+.report-box { background: rgba(201,154,61,0.1); border-left:3px solid #C99A3D; padding:16px 18px;
+  font-size:14.5px; line-height:1.8; white-space:pre-wrap; }
+.summary-list { list-style:none; padding:0; margin:0; }
+.summary-list li { padding:9px 0; border-top:1px solid rgba(237,231,216,0.1); font-size:13.5px; }
+.summary-list .tag { display:inline-block; width:34px; font-size:10.5px; color:#16232E; text-align:center;
+  border-radius:2px; margin-right:8px; }
+.summary-list .tag.news { background:#B5D4F4; }
+.summary-list .tag.disclosure { background:#FAC775; }
+.summary-list a { color:#EDE7D8; text-decoration:none; }
+.summary-list a:hover { color:#5B8DBE; }
+.dispatch { display:flex; gap:14px; padding:14px 0; border-top:1px solid rgba(237,231,216,0.12); }
+.stamp { flex-shrink:0; width:56px; text-align:center; font-size:11px; padding:4px 2px; border-radius:2px; color:#16232E; }
+.stamp.news { background:#B5D4F4; }
+.stamp.disclosure { background:#FAC775; }
+.d-title { font-weight:600; margin:0 0 4px; }
+.d-summary { font-size:13.5px; color:#C7CDD1; margin:0 0 6px; }
+.d-meta { font-size:12px; color:#93A4AF; }
+.d-meta a { color:#5B8DBE; margin-left:8px; }
+.empty { color:#93A4AF; font-size:14px; }
+.archive { margin-top:40px; font-size:13px; color:#93A4AF; }
+.archive a { color:#5B8DBE; margin-right:10px; }
+.archive .today-link { color:#C99A3D; font-weight:600; }
+.archive select { background:#16232E; color:#EDE7D8; border:1px solid rgba(237,231,216,0.25);
+  border-radius:6px; padding:6px 10px; font-size:13px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+</style>
+</head>
+<body>
+<div class="desk">
+  <h1>오늘의 부동산 뉴스 — 2026-12-05</h1>
+  <div class="tabs"><button class="tab-btn active" data-kw="부동산" onclick="showTab(this.dataset.kw)">부동산</button></div>
+  <div class="kw-manage">
+    <input id="kw-input" placeholder="키워드 입력 (예: 삼성전자)">
+    <button class="add-btn" onclick="requestKeyword('add')">추가 요청</button>
+    <button class="remove-btn" onclick="requestKeyword('remove')">삭제 요청</button>
+  </div>
+  <p class="kw-manage-note">버튼을 누르면 GitHub 이슈 작성 화면이 열립니다. 거기서 "Submit new issue"만 누르면 자동으로 반영돼요 (GitHub 로그인 필요).</p>
+  <div class="search-row"><input id="search" placeholder="제목으로 검색..." oninput="filterItems()"></div>
+  
+        <div class="tab-panel active" data-kw="부동산">
+          <div class="view-toggle">
+            <button data-view="report" onclick="showView('부동산','report')">데일리 리포트</button>
+            <button class="active" data-view="summary" onclick="showView('부동산','summary')">간단 요약 보기</button>
+            <button data-view="full" onclick="showView('부동산','full')">전체 원문 목록</button>
+          </div>
+          <div class="report-view" style="display:none">
+            <p class="empty">데일리 리포트(AI 요약)를 쓰려면 저장소 Secrets에 ANTHROPIC_API_KEY를 등록해주세요.</p>
+          </div>
+          <div class="summary-view">
+            <ul class="summary-list"><li data-title="다음 주 전국 12개 단지 9천666가구 청약…세종·용인 대단지 분양"><span class="tag news">뉴스</span><a href="http://mbnmoney.mbn.co.kr/news/view?news_no=MM1005977580" target="_blank">다음 주 전국 12개 단지 9천666가구 청약…세종·용인 대단지 분양</a></li><li data-title="“창가에 파랑·흰색 초”…핀란드 독립기념일 풍습"><span class="tag news">뉴스</span><a href="https://www.vegannews.co.kr/news/article.html?no=416781" target="_blank">“창가에 파랑·흰색 초”…핀란드 독립기념일 풍습</a></li><li data-title="80억이 430억으로…권상우, 세차장 리모델링해 '팝업 빌딩' 세워"><span class="tag news">뉴스</span><a href="https://view.asiae.co.kr/article/2026120512594216132" target="_blank">80억이 430억으로…권상우, 세차장 리모델링해 '팝업 빌딩' 세워</a></li><li data-title="&quot;공장 팔아요&quot; 전국서 쏟아지는 매물…무슨 일이?[위기의 산업단지①]"><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20261204_0003896295" target="_blank">"공장 팔아요" 전국서 쏟아지는 매물…무슨 일이?[위기의 산업단지①]</a></li><li data-title="경영 전면 나선 오너들…유통가 미래사업 직접 챙긴다[2027 유통인사②]"><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20261204_0003896754" target="_blank">경영 전면 나선 오너들…유통가 미래사업 직접 챙긴다[2027 유통인사②]</a></li><li data-title="자산재평가, 부동산 시가 및 회사 신용도 상승 증명의 좋은 도구[박효정..."><span class="tag news">뉴스</span><a href="https://magazine.hankyung.com/business/article/202612025694b" target="_blank">자산재평가, 부동산 시가 및 회사 신용도 상승 증명의 좋은 도구[박효정...</a></li><li data-title="강북도 매물 쌓인다…서울 매물 증가 상위 5곳 모두 강북권"><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20261202_0003892170" target="_blank">강북도 매물 쌓인다…서울 매물 증가 상위 5곳 모두 강북권</a></li><li data-title="전현무, 투자 안 한다더니 “에너지 주식 투자했다 손해 어마어마”(스..."><span class="tag news">뉴스</span><a href="https://www.newsen.com/news_view.php?uid=202612051129196310" target="_blank">전현무, 투자 안 한다더니 “에너지 주식 투자했다 손해 어마어마”(스...</a></li><li data-title="KB국민은행, 민음사와 '텍스트힙' 협업…한정판 '2027 행운 꾸러미' 5천..."><span class="tag news">뉴스</span><a href="https://www.globalepic.co.kr/view.php?ud=2026120512200889627cc35ccc5c_29" target="_blank">KB국민은행, 민음사와 '텍스트힙' 협업…한정판 '2027 행운 꾸러미' 5천...</a></li><li data-title="태권도 학원비도, 알바하는 자녀 등록금도… 올해 연말정산 달라진다"><span class="tag news">뉴스</span><a href="https://www.jibs.co.kr/news/articles/articlesDetail/68292?feed=na" target="_blank">태권도 학원비도, 알바하는 자녀 등록금도… 올해 연말정산 달라진다</a></li><li data-title="KB국민은행, 민음사 한정판 다이어리 5000명에 증정…11일까지 응모"><span class="tag news">뉴스</span><a href="https://www.jnilbo.com/news/articleView.html?idxno=90000090194" target="_blank">KB국민은행, 민음사 한정판 다이어리 5000명에 증정…11일까지 응모</a></li><li data-title="40대 미만 가구 빚 첫 1억…확장재정에 4년 뒤 나랏빚 이자 53조"><span class="tag news">뉴스</span><a href="https://www.sidae.com/article/2026120510172680457" target="_blank">40대 미만 가구 빚 첫 1억…확장재정에 4년 뒤 나랏빚 이자 53조</a></li><li data-title="'오마하의 현인'의 버핏 소규모 가족장으로 영면…고향에 안장"><span class="tag news">뉴스</span><a href="https://www.news1.kr/world/usa-canada/6377108" target="_blank">'오마하의 현인'의 버핏 소규모 가족장으로 영면…고향에 안장</a></li><li data-title="[PPSS분석] 자산은 늘고 근로소득은 제자리…대한민국 부의 사다리는 무..."><span class="tag news">뉴스</span><a href="https://www.ppss.kr/news/articleView.html?idxno=325040" target="_blank">[PPSS분석] 자산은 늘고 근로소득은 제자리…대한민국 부의 사다리는 무...</a></li><li data-title="KB국민은행, 민음사와 손잡고 '텍스트힙' 겨냥한 '새해 다이어리 증정 ..."><span class="tag news">뉴스</span><a href="http://www.popcornnews.net/news/articleView.html?idxno=142912" target="_blank">KB국민은행, 민음사와 손잡고 '텍스트힙' 겨냥한 '새해 다이어리 증정 ...</a></li><li data-title="윤석열 내란 2년에도 사과 안 한 국힘, 언론의 쏟아진 비판"><span class="tag news">뉴스</span><a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=338917" target="_blank">윤석열 내란 2년에도 사과 안 한 국힘, 언론의 쏟아진 비판</a></li><li data-title="국제 방위은행 본부 놓고 밴쿠버·써리 유치전"><span class="tag news">뉴스</span><a href="https://www.koreadaily.com/article/20261204184442850" target="_blank">국제 방위은행 본부 놓고 밴쿠버·써리 유치전</a></li><li data-title="BC주 공무원 사무실 복귀, 납세자 부담 커지나"><span class="tag news">뉴스</span><a href="https://www.koreadaily.com/article/20261204184312854" target="_blank">BC주 공무원 사무실 복귀, 납세자 부담 커지나</a></li><li data-title="하나증권 각자대표 체제로…하나캐피탈·생명·저축은행 CEO는 연임 추천"><span class="tag news">뉴스</span><a href="http://www.dailypop.kr/news/articleView.html?idxno=105429" target="_blank">하나증권 각자대표 체제로…하나캐피탈·생명·저축은행 CEO는 연임 추천</a></li><li data-title="추경호 “이번이 마지막 기회”… TK신공항, 대통령 약속에도 남은 ‘돈..."><span class="tag news">뉴스</span><a href="https://www.jibs.co.kr/news/articles/articlesDetail/68289?feed=na" target="_blank">추경호 “이번이 마지막 기회”… TK신공항, 대통령 약속에도 남은 ‘돈...</a></li><li data-title="빚 15억까지 손봐준다...원금은 최대 90%가 사라진다고?"><span class="tag news">뉴스</span><a href="https://www.gukjenews.com/news/articleView.html?idxno=3773151" target="_blank">빚 15억까지 손봐준다...원금은 최대 90%가 사라진다고?</a></li><li data-title="단지 안에서 운동·휴식을…주택 선택 기준 된 '조경·커뮤니티'"><span class="tag news">뉴스</span><a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5091267" target="_blank">단지 안에서 운동·휴식을…주택 선택 기준 된 '조경·커뮤니티'</a></li><li data-title="재건축 ‘다수결의 함정’…상가 소유자 차별 시 ‘부메랑’[똑똑한부..."><span class="tag news">뉴스</span><a href="https://www.edaily.co.kr/News/Read?newsId=01886006645675568&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">재건축 ‘다수결의 함정’…상가 소유자 차별 시 ‘부메랑’[똑똑한부...</a></li><li data-title="[전문가 기고] 유언과 신탁, 달라지는 상속의 기준"><span class="tag news">뉴스</span><a href="https://www.seoulfn.com/news/articleView.html?idxno=644829" target="_blank">[전문가 기고] 유언과 신탁, 달라지는 상속의 기준</a></li><li data-title="“같은 집 살려면 3억 더”…갱신권 다 쓴 성북구 세입자들 ‘악!’ [부..."><span class="tag news">뉴스</span><a href="https://biz.heraldcorp.com/article/10959899?ref=naver" target="_blank">“같은 집 살려면 3억 더”…갱신권 다 쓴 성북구 세입자들 ‘악!’ [부...</a></li><li data-title="[내집마련 캘린더] 세종·용인에 청약 불 켜진다… 2852가구 출격"><span class="tag news">뉴스</span><a href="http://www.the-biz.co.kr/news/articleView.html?idxno=732849" target="_blank">[내집마련 캘린더] 세종·용인에 청약 불 켜진다… 2852가구 출격</a></li><li data-title="&quot;공인중개사는 당진의 전문가이자 홍보대사&quot;"><span class="tag news">뉴스</span><a href="https://www.idjnews.kr/news/articleView.html?idxno=304456" target="_blank">"공인중개사는 당진의 전문가이자 홍보대사"</a></li><li data-title="‘디에이치 반포124’ 분양가 3.3㎡당 9768만원…시세차익에 청약시장 관..."><span class="tag news">뉴스</span><a href="https://theviewers.co.kr/View.aspx?No=4344812" target="_blank">‘디에이치 반포124’ 분양가 3.3㎡당 9768만원…시세차익에 청약시장 관...</a></li><li data-title="이특, 신사동 '120억' 건물주인데 월세 수입은 0원…1년째 '텅텅'"><span class="tag news">뉴스</span><a href="https://www.tvreport.co.kr/entertainment/article/1096285/" target="_blank">이특, 신사동 '120억' 건물주인데 월세 수입은 0원…1년째 '텅텅'</a></li><li data-title="월 임대료만 1억 넘게 따박따박…23년 된 박찬호 빌딩 가치 '800억' 됐다"><span class="tag news">뉴스</span><a href="https://view.asiae.co.kr/article/2026120510470897953" target="_blank">월 임대료만 1억 넘게 따박따박…23년 된 박찬호 빌딩 가치 '800억' 됐다</a></li></ul>
+          </div>
+          <div class="full-view" style="display:none">
+            
+            <div class="dispatch" data-title="다음 주 전국 12개 단지 9천666가구 청약…세종·용인 대단지 분양">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">다음 주 전국 12개 단지 9천666가구 청약…세종·용인 대단지 분양</p>
+                <p class="d-summary">5일 부동산 전문 리서치업체 리얼투데이에 따르면 12월 둘째 주 전국 12개 단지에서 총 9천666가구의 청약 접수가 진행됩니다. 오피스텔과 공공분양주택, 청년안심주택 공공지원민간임대가 포함되며 행복주택은...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 13:04
+                  <a href="http://mbnmoney.mbn.co.kr/news/view?news_no=MM1005977580" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="“창가에 파랑·흰색 초”…핀란드 독립기념일 풍습">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">“창가에 파랑·흰색 초”…핀란드 독립기념일 풍습</p>
+                <p class="d-summary">핀란드 정부 부동산 기관 Senate Properties에 따르면 독립연맹은 1927년 독립기념일 오후 6시부터 9시까지 창가에 초를 놓도록 권했고, 1960년대에는 여러 가정으로 퍼졌다. 풍습의 기원은 하나로 확정하기 어렵다. Senate...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 13:02
+                  <a href="https://www.vegannews.co.kr/news/article.html?no=416781" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="80억이 430억으로…권상우, 세차장 리모델링해 '팝업 빌딩' 세워">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">80억이 430억으로…권상우, 세차장 리모델링해 '팝업 빌딩' 세워</p>
+                <p class="d-summary">5일 부동산 전문 유튜브 채널 '빌딩탭'에 따르면 권상우는 2015년 서울 성수동에 있는 부지를 80억원에... 권상우는 성수동 건물 외에도 서울 강서구 등촌동, 경기 성남시 분당구 등에 700억원대 부동산을 소유한 것으로...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 13:01
+                  <a href="https://view.asiae.co.kr/article/2026120512594216132" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="&quot;공장 팔아요&quot; 전국서 쏟아지는 매물…무슨 일이?[위기의 산업단지①]">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">"공장 팔아요" 전국서 쏟아지는 매물…무슨 일이?[위기의 산업단지①]</p>
+                <p class="d-summary">5일 관련업계에 따르면 네이버부동산에 등록된 반월국가산업단지(경기 안산시 원시동·목내동·성곡동... 시화산단의 한 부동산 중개업소 관계자는 "체감 경기가 최악이었던 작년보단 수월한 듯 하지만 여전히 매매...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 13:01
+                  <a href="https://www.newsis.com/view/NISX20261204_0003896295" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="경영 전면 나선 오너들…유통가 미래사업 직접 챙긴다[2027 유통인사②]">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">경영 전면 나선 오너들…유통가 미래사업 직접 챙긴다[2027 유통인사②]</p>
+                <p class="d-summary">그룹의 핵심 유통사업과 복합쇼핑몰·부동산 개발사업을 직접 챙기며 본업 경쟁력 강화와 미래 성장사업 추진을 병행하는 구조다. 최근 신세계그룹은 인공지능(AI) 분야로 사업 영역을 넓히고 있다. 신세계프라퍼티는...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 13:00
+                  <a href="https://www.newsis.com/view/NISX20261204_0003896754" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="자산재평가, 부동산 시가 및 회사 신용도 상승 증명의 좋은 도구[박효정...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">자산재평가, 부동산 시가 및 회사 신용도 상승 증명의 좋은 도구[박효정...</p>
+                <p class="d-summary">실제 수십억, 수백억원의 가치가 형성된 부동산이 회사 재무제표에는 그보다 훨씬 낮은 금액으로 기록돼 있는... 부동산의 객관적인 시가가 확인되고 재무제표에 적절히 반영된다면 금융기관에 기업의 자산 기반과...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 12:35
+                  <a href="https://magazine.hankyung.com/business/article/202612025694b" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="강북도 매물 쌓인다…서울 매물 증가 상위 5곳 모두 강북권">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">강북도 매물 쌓인다…서울 매물 증가 상위 5곳 모두 강북권</p>
+                <p class="d-summary">2일 부동산 빅데이터업체 아실에 따르면 지난달 2일부터 이달 2일까지 서울에서 아파트 매매 매물... 부동산 시장에서 매물 증가는 가격 조정의 선행 신호로 작용할 수 있지만, 매물 증가만으로 집값 하락을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 12:30
+                  <a href="https://www.newsis.com/view/NISX20261202_0003892170" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="전현무, 투자 안 한다더니 “에너지 주식 투자했다 손해 어마어마”(스...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">전현무, 투자 안 한다더니 “에너지 주식 투자했다 손해 어마어마”(스...</p>
+                <p class="d-summary">한편 전현무는 지난 8월 방송된 KBS 2TV 예능 '사장님 귀는 당나귀 귀'에 출연해 "부동산 투자 안 한다. 결과적으로 현금이 녹고 있다. 하이 리스크 하이 리턴이라는 말을 별로 안 좋아한다. 로 리스크 로 리턴이다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 12:30
+                  <a href="https://www.newsen.com/news_view.php?uid=202612051129196310" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="KB국민은행, 민음사와 '텍스트힙' 협업…한정판 '2027 행운 꾸러미' 5천...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">KB국민은행, 민음사와 '텍스트힙' 협업…한정판 '2027 행운 꾸러미' 5천...</p>
+                <p class="d-summary">특별미션인 '모바일 신분증 등록'을 완료하거나, 일반미션 5종(식물 키우기·자산관리팁 좋아요·KB유스클럽 가입·KB부동산 AI 체험하기·광고성 문자 수신 동의) 가운데 4개 이상을 달성한 뒤 이벤트 페이지에서...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 12:24
+                  <a href="https://www.globalepic.co.kr/view.php?ud=2026120512200889627cc35ccc5c_29" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="태권도 학원비도, 알바하는 자녀 등록금도… 올해 연말정산 달라진다">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">태권도 학원비도, 알바하는 자녀 등록금도… 올해 연말정산 달라진다</p>
+                <p class="d-summary">이후 취업하거나 퇴직금을 받은 가족, 부동산을 처분한 가족이 있다면 실제 연간 소득을 확인해야 합니다. 의료비와 교육비처럼 부양가족의 소득요건을 적용하지 않는 공제 항목은 별도로 챙길 필요가 있습니다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 12:10
+                  <a href="https://www.jibs.co.kr/news/articles/articlesDetail/68292?feed=na" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="KB국민은행, 민음사 한정판 다이어리 5000명에 증정…11일까지 응모">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">KB국민은행, 민음사 한정판 다이어리 5000명에 증정…11일까지 응모</p>
+                <p class="d-summary">가입·KB부동산 AI 체험하기·광고성 문자 수신 동의 등 일반미션 중 4개를 채우는 것이다. 조건을 모두... KB유스클럽 #KB부동산AI #KB금융그룹 #키아프서울 #화랑미술제 #무료관람프로젝트 #5000명추첨 #금융과문학 #전남일보</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 12:08
+                  <a href="https://www.jnilbo.com/news/articleView.html?idxno=90000090194" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="40대 미만 가구 빚 첫 1억…확장재정에 4년 뒤 나랏빚 이자 53조">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">40대 미만 가구 빚 첫 1억…확장재정에 4년 뒤 나랏빚 이자 53조</p>
+                <p class="d-summary">부동산을 가진 가구 비율은 16.2%에서 10.2%로 낮아졌다. 담보대출은 17.9% 줄고 신용대출은 387만원에서 508만원으로 31.3% 늘었다. 가계가 빚을 갚는 동안 나라는 씀씀이를 늘렸다. 국회는 지난 2일 본회의에서...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:59
+                  <a href="https://www.sidae.com/article/2026120510172680457" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="'오마하의 현인'의 버핏 소규모 가족장으로 영면…고향에 안장">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">'오마하의 현인'의 버핏 소규모 가족장으로 영면…고향에 안장</p>
+                <p class="d-summary">보험사, 미디어 기업, 철도, 부동산, 기술 분야 역시 그의 주요 투자처였다. 버핏은 이를 통해 1천600억 달러(약 212조 원)에 달하는 개인 재산을 쌓았다. 하워드 버핏은 성명에서 "오늘 우리 가족은 지도력과 유머, 흔들림...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:58
+                  <a href="https://www.news1.kr/world/usa-canada/6377108" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[PPSS분석] 자산은 늘고 근로소득은 제자리…대한민국 부의 사다리는 무...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[PPSS분석] 자산은 늘고 근로소득은 제자리…대한민국 부의 사다리는 무...</p>
+                <p class="d-summary">부동산과 금융자산의 가치가 상승하면서 가계의 전체적인 자산 규모는 확대됐으나 근로소득 증가세는... 국내 가계의 자산구조에서 부동산 등 실물자산이 차지하는 비중이 높은 것도 주목할 부분이다. 2026년 3월 말...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:56
+                  <a href="https://www.ppss.kr/news/articleView.html?idxno=325040" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="KB국민은행, 민음사와 손잡고 '텍스트힙' 겨냥한 '새해 다이어리 증정 ...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">KB국민은행, 민음사와 손잡고 '텍스트힙' 겨냥한 '새해 다이어리 증정 ...</p>
+                <p class="d-summary">응모를 위해서는 모바일 신분증 등록(특별미션)을 완료하거나 ▲식물 키우기 ▲자산관리팁 좋아요 ▲KB유스클럽 가입 ▲KB부동산 AI 체험하기 ▲광고성 문자 수신 동의 등 5가지 일반미션 중 4가지를 수행해야 한다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:52
+                  <a href="http://www.popcornnews.net/news/articleView.html?idxno=142912" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="윤석열 내란 2년에도 사과 안 한 국힘, 언론의 쏟아진 비판">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">윤석열 내란 2년에도 사과 안 한 국힘, 언론의 쏟아진 비판</p>
+                <p class="d-summary">부동산 시장 안정과 청년층의 자산 형성 기회 확대도 요구했다. 반면 한국경제는 <자산·소득 양극화 최악…'돈 풀기' 재정확장 한계 드러났다>에서 재정 확대를 비판했다. "위기 극복의 마중물이라며 정부가 앞장서서...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:48
+                  <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=338917" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="국제 방위은행 본부 놓고 밴쿠버·써리 유치전">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">국제 방위은행 본부 놓고 밴쿠버·써리 유치전</p>
+                <p class="d-summary">써리시는 지역 부동산 개발업체와 경제단체, 기관, 기업 등 16곳으로부터 유치 지지 서한도 확보했다. 토론토와 몬트리올, 오타와도 본부 유치에 관심을 보이고 있어 캐나다 주요 도시 간 경쟁이 벌어질 전망이다. 국제...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:46
+                  <a href="https://www.koreadaily.com/article/20261204184442850" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="BC주 공무원 사무실 복귀, 납세자 부담 커지나">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">BC주 공무원 사무실 복귀, 납세자 부담 커지나</p>
+                <p class="d-summary">상업용 부동산 전문업체 콜리어스는 약 4만 명의 공무원이 사무실에서 근무하려면 직원 배치 방식과 1인당 업무공간에 따라 500만~1,000만 ft²(약 14만500~28만1,000평)의 사무공간이 필요할 것으로 추산했다. 그러나 빈...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:44
+                  <a href="https://www.koreadaily.com/article/20261204184312854" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="하나증권 각자대표 체제로…하나캐피탈·생명·저축은행 CEO는 연임 추천">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">하나증권 각자대표 체제로…하나캐피탈·생명·저축은행 CEO는 연임 추천</p>
+                <p class="d-summary">그룹임추위는 하나증권이 해외 부동산과 대체투자 부실자산 증가로 수년간 사후관리에 매진하는 상황에서 정 후보자가 IB 부문을 진두지휘하며 조직을 재건하는 데 공헌했다고 평가했다. 은행과 증권에서 쌓은 전문성과...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:40
+                  <a href="http://www.dailypop.kr/news/articleView.html?idxno=105429" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="추경호 “이번이 마지막 기회”… TK신공항, 대통령 약속에도 남은 ‘돈...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">추경호 “이번이 마지막 기회”… TK신공항, 대통령 약속에도 남은 ‘돈...</p>
+                <p class="d-summary">사업비를 회수하기까지 필요한 건설 자금을 먼저 확보해야 하는 데다 종전 부지의 개발 수익도 부동산 경기와 사업 여건에 영향을 받습니다. 개발이 늦어질 경우 금융비용 부담까지 커질 수 있습니다. 대구시가 정부와의...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:35
+                  <a href="https://www.jibs.co.kr/news/articles/articlesDetail/68289?feed=na" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="빚 15억까지 손봐준다...원금은 최대 90%가 사라진다고?">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">빚 15억까지 손봐준다...원금은 최대 90%가 사라진다고?</p>
+                <p class="d-summary">개인사업자의 경우 이미 폐업 절차를 밟았더라도 지원할 수 있지만 폐업한 법인 사업자는 지원 대상에서 제외되며, 부동산 임대업이나 법무·회계·세무 등 소상공인 정책자금 융자 제외 업종에 해당하는 전문직종...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:30
+                  <a href="https://www.gukjenews.com/news/articleView.html?idxno=3773151" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="단지 안에서 운동·휴식을…주택 선택 기준 된 '조경·커뮤니티'">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">단지 안에서 운동·휴식을…주택 선택 기준 된 '조경·커뮤니티'</p>
+                <p class="d-summary">5일 희림종합건축사사무소와 알투코리아부동산투자자문, 한국갤럽조사연구소가 서울·경기·부산 거주자 1318명을 대상으로 조사한 '2026 부동산 트렌드'에 따르면 주중 여가를 아파트 단지 안에서 보낸다는 응답은...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:26
+                  <a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5091267" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="재건축 ‘다수결의 함정’…상가 소유자 차별 시 ‘부메랑’[똑똑한부...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">재건축 ‘다수결의 함정’…상가 소유자 차별 시 ‘부메랑’[똑똑한부...</p>
+                <p class="d-summary">재건축 사업지에서 아파트 소유자와 상가 소유자 사이에 분쟁이 발생하는 사례가 많다. 보통 아파트 소유자가 전체 아파트와 상가 소유자를 통틀어 압도적으로 많기 때문에 재건축 사업의 주요 사항을 총회에서 다수결...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:02
+                  <a href="https://www.edaily.co.kr/News/Read?newsId=01886006645675568&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[전문가 기고] 유언과 신탁, 달라지는 상속의 기준">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[전문가 기고] 유언과 신탁, 달라지는 상속의 기준</p>
+                <p class="d-summary">작성 이후 사망에 이르기까지 보유하던 부동산을 매각하거나 재산을 남기려던 가족이 먼저 세상을 떠나는 등 예상하지 못한 변화가 생길 수 있다. 가족들이 유언장의 존재 자체를 모르는 경우도 있다. 올해...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:00
+                  <a href="https://www.seoulfn.com/news/articleView.html?idxno=644829" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="“같은 집 살려면 3억 더”…갱신권 다 쓴 성북구 세입자들 ‘악!’ [부...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">“같은 집 살려면 3억 더”…갱신권 다 쓴 성북구 세입자들 ‘악!’ [부...</p>
+                <p class="d-summary">5일 한국부동산원 주간 아파트가격동향에 따르면 지난달 30일 기준 성북구의 올해 아파트 전세가격 누적... 한국부동산원에 따르면 2022년 12월 서울 아파트 전셋값은 한 달 만에 4.80% 하락했고 이듬해 1월에도 4.56...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:00
+                  <a href="https://biz.heraldcorp.com/article/10959899?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[내집마련 캘린더] 세종·용인에 청약 불 켜진다… 2852가구 출격">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[내집마련 캘린더] 세종·용인에 청약 불 켜진다… 2852가구 출격</p>
+                <p class="d-summary">5일 한국부동산원 청약홈에 따르면 세종시 합강동 5-1생활권에 들어서는 '세종스마트시티 엘 수자인'은 오는 7일 특별공급을 시작으로 8일 1순위, 9일 2순위 청약을 받는다. BS한양이 시공하며 꽃나루마을 16단지...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:00
+                  <a href="http://www.the-biz.co.kr/news/articleView.html?idxno=732849" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="&quot;공인중개사는 당진의 전문가이자 홍보대사&quot;">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">"공인중개사는 당진의 전문가이자 홍보대사"</p>
+                <p class="d-summary">너무 실망스러웠다"며 "내 재산을 지키려면 부동산부터 제대로 알아야겠다는 생각에 직접 자격증을 따서 내... 정 대표는 "개업을 앞두고 우리 부동산을 찾아오는 사람들에게 나와 같은 경험과 상처를 주지 말아야겠다고...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 11:00
+                  <a href="https://www.idjnews.kr/news/articleView.html?idxno=304456" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="‘디에이치 반포124’ 분양가 3.3㎡당 9768만원…시세차익에 청약시장 관...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">‘디에이치 반포124’ 분양가 3.3㎡당 9768만원…시세차익에 청약시장 관...</p>
+                <p class="d-summary">예상 시세차익은 입주 시점의 부동산시장 상황과 주택형, 동·층별 입지 등에 따라 달라질 수 있다는 점은... ■ 대규모 일반분양에 청약 경쟁 치열할 듯 부동산업계에서는 강남권 한강변 대단지라는 희소성과...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 10:56
+                  <a href="https://theviewers.co.kr/View.aspx?No=4344812" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="이특, 신사동 '120억' 건물주인데 월세 수입은 0원…1년째 '텅텅'">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">이특, 신사동 '120억' 건물주인데 월세 수입은 0원…1년째 '텅텅'</p>
+                <p class="d-summary">최근 부동산 관련 채널과 전문가들의 분석에 따르면 이특은 2020년 9월 신사동 가로수길 인근의 토지와... 이특은 과거 방송에서 부동산 공부에 공을 들였다고 밝힌 바 있다. 그는 2024년 3월 MBC '라디오스타'에서 약 5년...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 10:51
+                  <a href="https://www.tvreport.co.kr/entertainment/article/1096285/" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="월 임대료만 1억 넘게 따박따박…23년 된 박찬호 빌딩 가치 '800억' 됐다">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">월 임대료만 1억 넘게 따박따박…23년 된 박찬호 빌딩 가치 '800억' 됐다</p>
+                <p class="d-summary">5일 부동산 유튜브 채널 '빌딩탭' 등에 따르면 박찬호는 미국 프로야구 메이저리그(MLB) 현역 선수로 활약하던 2003년 서울 강남구 신사동 도산대로변에 위치한 부동산을 매입했다. 당시 거래는 실거래가 신고 의무화...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-05 10:49
+                  <a href="https://view.asiae.co.kr/article/2026120510470897953" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <p class="empty">오늘 수집된 공시가 없습니다.</p>
+          </div>
+        </div>
+        
+  <div class="archive">
+    <a class="today-link" href="/daily-briefing/index.html">오늘 리포트로 돌아가기</a>
+    &nbsp;|&nbsp;
+    <label for="dateSelect">다른 날짜 선택: </label>
+    <select id="dateSelect" onchange="if(this.value) window.location.href = this.value;">
+      <option value="/daily-briefing/index.html">오늘 · 2026-12-05</option><option value="/daily-briefing/archive/2026-12-04.html">2026-12-04</option><option value="/daily-briefing/archive/2026-12-03.html">2026-12-03</option><option value="/daily-briefing/archive/2026-12-01.html">2026-12-01</option><option value="/daily-briefing/archive/2026-11-30.html">2026-11-30</option><option value="/daily-briefing/archive/2026-11-29.html">2026-11-29</option><option value="/daily-briefing/archive/2026-11-28.html">2026-11-28</option><option value="/daily-briefing/archive/2026-11-27.html">2026-11-27</option><option value="/daily-briefing/archive/2026-11-26.html">2026-11-26</option><option value="/daily-briefing/archive/2026-11-25.html">2026-11-25</option><option value="/daily-briefing/archive/2026-11-24.html">2026-11-24</option><option value="/daily-briefing/archive/2026-11-23.html">2026-11-23</option><option value="/daily-briefing/archive/2026-11-22.html">2026-11-22</option><option value="/daily-briefing/archive/2026-11-21.html">2026-11-21</option><option value="/daily-briefing/archive/2026-11-20.html">2026-11-20</option><option value="/daily-briefing/archive/2026-11-19.html">2026-11-19</option><option value="/daily-briefing/archive/2026-11-18.html">2026-11-18</option><option value="/daily-briefing/archive/2026-11-17.html">2026-11-17</option><option value="/daily-briefing/archive/2026-11-16.html">2026-11-16</option><option value="/daily-briefing/archive/2026-11-15.html">2026-11-15</option><option value="/daily-briefing/archive/2026-11-14.html">2026-11-14</option><option value="/daily-briefing/archive/2026-11-13.html">2026-11-13</option><option value="/daily-briefing/archive/2026-11-12.html">2026-11-12</option><option value="/daily-briefing/archive/2026-11-11.html">2026-11-11</option><option value="/daily-briefing/archive/2026-11-10.html">2026-11-10</option><option value="/daily-briefing/archive/2026-11-09.html">2026-11-09</option><option value="/daily-briefing/archive/2026-11-08.html">2026-11-08</option><option value="/daily-briefing/archive/2026-11-07.html">2026-11-07</option><option value="/daily-briefing/archive/2026-11-06.html">2026-11-06</option><option value="/daily-briefing/archive/2026-11-05.html">2026-11-05</option><option value="/daily-briefing/archive/2026-11-04.html">2026-11-04</option><option value="/daily-briefing/archive/2026-11-03.html">2026-11-03</option><option value="/daily-briefing/archive/2026-11-02.html">2026-11-02</option><option value="/daily-briefing/archive/2026-11-01.html">2026-11-01</option><option value="/daily-briefing/archive/2026-10-31.html">2026-10-31</option><option value="/daily-briefing/archive/2026-10-30.html">2026-10-30</option><option value="/daily-briefing/archive/2026-10-29.html">2026-10-29</option><option value="/daily-briefing/archive/2026-10-28.html">2026-10-28</option><option value="/daily-briefing/archive/2026-10-27.html">2026-10-27</option><option value="/daily-briefing/archive/2026-10-26.html">2026-10-26</option><option value="/daily-briefing/archive/2026-10-25.html">2026-10-25</option><option value="/daily-briefing/archive/2026-10-24.html">2026-10-24</option><option value="/daily-briefing/archive/2026-10-23.html">2026-10-23</option><option value="/daily-briefing/archive/2026-10-22.html">2026-10-22</option><option value="/daily-briefing/archive/2026-10-21.html">2026-10-21</option><option value="/daily-briefing/archive/2026-10-20.html">2026-10-20</option><option value="/daily-briefing/archive/2026-10-19.html">2026-10-19</option><option value="/daily-briefing/archive/2026-10-18.html">2026-10-18</option><option value="/daily-briefing/archive/2026-10-17.html">2026-10-17</option><option value="/daily-briefing/archive/2026-10-16.html">2026-10-16</option><option value="/daily-briefing/archive/2026-10-15.html">2026-10-15</option><option value="/daily-briefing/archive/2026-10-14.html">2026-10-14</option><option value="/daily-briefing/archive/2026-10-13.html">2026-10-13</option><option value="/daily-briefing/archive/2026-10-12.html">2026-10-12</option><option value="/daily-briefing/archive/2026-10-11.html">2026-10-11</option><option value="/daily-briefing/archive/2026-10-10.html">2026-10-10</option><option value="/daily-briefing/archive/2026-10-09.html">2026-10-09</option><option value="/daily-briefing/archive/2026-10-08.html">2026-10-08</option><option value="/daily-briefing/archive/2026-10-07.html">2026-10-07</option><option value="/daily-briefing/archive/2026-10-06.html">2026-10-06</option><option value="/daily-briefing/archive/2026-10-05.html">2026-10-05</option><option value="/daily-briefing/archive/2026-10-04.html">2026-10-04</option><option value="/daily-briefing/archive/2026-10-03.html">2026-10-03</option><option value="/daily-briefing/archive/2026-10-02.html">2026-10-02</option><option value="/daily-briefing/archive/2026-10-01.html">2026-10-01</option><option value="/daily-briefing/archive/2026-09-30.html">2026-09-30</option><option value="/daily-briefing/archive/2026-09-29.html">2026-09-29</option><option value="/daily-briefing/archive/2026-09-28.html">2026-09-28</option><option value="/daily-briefing/archive/2026-09-27.html">2026-09-27</option><option value="/daily-briefing/archive/2026-09-26.html">2026-09-26</option><option value="/daily-briefing/archive/2026-09-25.html">2026-09-25</option><option value="/daily-briefing/archive/2026-09-24.html">2026-09-24</option><option value="/daily-briefing/archive/2026-09-23.html">2026-09-23</option><option value="/daily-briefing/archive/2026-09-22.html">2026-09-22</option><option value="/daily-briefing/archive/2026-09-21.html">2026-09-21</option><option value="/daily-briefing/archive/2026-09-20.html">2026-09-20</option><option value="/daily-briefing/archive/2026-09-19.html">2026-09-19</option><option value="/daily-briefing/archive/2026-09-18.html">2026-09-18</option><option value="/daily-briefing/archive/2026-09-17.html">2026-09-17</option><option value="/daily-briefing/archive/2026-09-16.html">2026-09-16</option><option value="/daily-briefing/archive/2026-09-15.html">2026-09-15</option><option value="/daily-briefing/archive/2026-09-14.html">2026-09-14</option><option value="/daily-briefing/archive/2026-09-13.html">2026-09-13</option><option value="/daily-briefing/archive/2026-09-12.html">2026-09-12</option><option value="/daily-briefing/archive/2026-09-11.html">2026-09-11</option><option value="/daily-briefing/archive/2026-09-10.html">2026-09-10</option><option value="/daily-briefing/archive/2026-09-09.html">2026-09-09</option><option value="/daily-briefing/archive/2026-09-08.html">2026-09-08</option><option value="/daily-briefing/archive/2026-09-07.html">2026-09-07</option><option value="/daily-briefing/archive/2026-09-06.html">2026-09-06</option><option value="/daily-briefing/archive/2026-09-05.html">2026-09-05</option><option value="/daily-briefing/archive/2026-09-04.html">2026-09-04</option><option value="/daily-briefing/archive/2026-09-03.html">2026-09-03</option><option value="/daily-briefing/archive/2026-09-02.html">2026-09-02</option><option value="/daily-briefing/archive/2026-09-01.html">2026-09-01</option><option value="/daily-briefing/archive/2026-08-31.html">2026-08-31</option><option value="/daily-briefing/archive/2026-08-30.html">2026-08-30</option><option value="/daily-briefing/archive/2026-08-29.html">2026-08-29</option><option value="/daily-briefing/archive/2026-08-28.html">2026-08-28</option><option value="/daily-briefing/archive/2026-08-27.html">2026-08-27</option><option value="/daily-briefing/archive/2026-08-26.html">2026-08-26</option><option value="/daily-briefing/archive/2026-08-25.html">2026-08-25</option><option value="/daily-briefing/archive/2026-08-24.html">2026-08-24</option><option value="/daily-briefing/archive/2026-08-23.html">2026-08-23</option><option value="/daily-briefing/archive/2026-08-22.html">2026-08-22</option><option value="/daily-briefing/archive/2026-08-21.html">2026-08-21</option><option value="/daily-briefing/archive/2026-08-20.html">2026-08-20</option><option value="/daily-briefing/archive/2026-08-19.html">2026-08-19</option><option value="/daily-briefing/archive/2026-08-18.html">2026-08-18</option><option value="/daily-briefing/archive/2026-08-17.html">2026-08-17</option><option value="/daily-briefing/archive/2026-08-16.html">2026-08-16</option><option value="/daily-briefing/archive/2026-08-15.html">2026-08-15</option><option value="/daily-briefing/archive/2026-08-14.html">2026-08-14</option><option value="/daily-briefing/archive/2026-08-13.html">2026-08-13</option><option value="/daily-briefing/archive/2026-08-12.html">2026-08-12</option><option value="/daily-briefing/archive/2026-08-11.html">2026-08-11</option><option value="/daily-briefing/archive/2026-08-10.html">2026-08-10</option><option value="/daily-briefing/archive/2026-08-09.html">2026-08-09</option><option value="/daily-briefing/archive/2026-08-08.html">2026-08-08</option><option value="/daily-briefing/archive/2026-08-07.html">2026-08-07</option><option value="/daily-briefing/archive/2026-08-06.html">2026-08-06</option><option value="/daily-briefing/archive/2026-08-05.html">2026-08-05</option><option value="/daily-briefing/archive/2026-08-04.html">2026-08-04</option><option value="/daily-briefing/archive/2026-08-03.html">2026-08-03</option><option value="/daily-briefing/archive/2026-08-02.html">2026-08-02</option><option value="/daily-briefing/archive/2026-08-01.html">2026-08-01</option><option value="/daily-briefing/archive/2026-07-31.html">2026-07-31</option><option value="/daily-briefing/archive/2026-07-30.html">2026-07-30</option><option value="/daily-briefing/archive/2026-07-29.html">2026-07-29</option><option value="/daily-briefing/archive/2026-07-28.html">2026-07-28</option><option value="/daily-briefing/archive/2026-07-27.html">2026-07-27</option><option value="/daily-briefing/archive/2026-07-26.html">2026-07-26</option><option value="/daily-briefing/archive/2026-07-25.html">2026-07-25</option><option value="/daily-briefing/archive/2026-07-24.html">2026-07-24</option><option value="/daily-briefing/archive/2026-07-23.html">2026-07-23</option><option value="/daily-briefing/archive/2026-07-22.html">2026-07-22</option><option value="/daily-briefing/archive/2026-07-21.html">2026-07-21</option><option value="/daily-briefing/archive/2026-07-20.html">2026-07-20</option><option value="/daily-briefing/archive/2026-07-19.html">2026-07-19</option><option value="/daily-briefing/archive/2026-07-18.html">2026-07-18</option><option value="/daily-briefing/archive/2026-07-17.html">2026-07-17</option><option value="/daily-briefing/archive/2026-07-16.html">2026-07-16</option><option value="/daily-briefing/archive/2026-07-15.html">2026-07-15</option><option value="/daily-briefing/archive/2026-07-14.html">2026-07-14</option><option value="/daily-briefing/archive/2026-07-13.html">2026-07-13</option><option value="/daily-briefing/archive/2026-07-12.html">2026-07-12</option><option value="/daily-briefing/archive/2026-07-11.html">2026-07-11</option><option value="/daily-briefing/archive/2026-07-10.html">2026-07-10</option><option value="/daily-briefing/archive/2026-07-09.html">2026-07-09</option><option value="/daily-briefing/archive/2026-07-08.html">2026-07-08</option><option value="/daily-briefing/archive/2026-07-07.html">2026-07-07</option>
+    </select>
+  </div>
+</div>
+<script>
+function showTab(kw) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.kw === kw));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.kw === kw));
+  document.getElementById('search').value = '';
+  filterItems();
+}
+function showView(kw, view) {
+  const panel = document.querySelector('.tab-panel[data-kw="' + kw + '"]');
+  panel.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  panel.querySelector('.summary-view').style.display = view === 'summary' ? 'block' : 'none';
+  panel.querySelector('.full-view').style.display = view === 'full' ? 'block' : 'none';
+  panel.querySelector('.report-view').style.display = view === 'report' ? 'block' : 'none';
+}
+function filterItems() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.tab-panel.active [data-title]').forEach(el => {
+    const match = el.dataset.title.toLowerCase().includes(q);
+    el.style.display = match ? '' : 'none';
+  });
+}
+function requestKeyword(action) {
+  const kw = document.getElementById('kw-input').value.trim();
+  if (!kw) { alert('키워드를 입력해주세요.'); return; }
+  const title = encodeURIComponent(action + ': ' + kw);
+  const url = 'https://github.com/dhur3/daily-briefing/issues/new?title=' + title;
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
