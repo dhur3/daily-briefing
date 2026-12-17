@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>오늘의 부동산 뉴스 — 2026-12-17</title>
+<style>
+body { margin:0; background:#101B24; color:#EDE7D8; font-family: sans-serif; }
+.desk { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+h1 { font-size: 24px; border-bottom: 2px solid #EDE7D8; padding-bottom: 12px; margin-bottom: 18px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 14px; }
+.tab-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8;
+  padding:8px 14px; border-radius:20px; font-size:13.5px; cursor:pointer; }
+.tab-btn.active { background:#C99A3D; color:#16232E; border-color:#C99A3D; font-weight:600; }
+.search-row { margin-bottom: 22px; }
+.search-row input { width:100%; box-sizing:border-box; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:10px 12px; border-radius:6px; font-size:14px; }
+.kw-manage { display:flex; gap:8px; margin-bottom: 26px; flex-wrap:wrap; }
+.kw-manage input { flex:1; min-width:160px; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:9px 12px; border-radius:6px; font-size:13.5px; }
+.kw-manage button { border:none; border-radius:6px; padding:9px 14px; font-size:13px; cursor:pointer; }
+.kw-manage .add-btn { background:#5B8DBE; color:#16232E; }
+.kw-manage .remove-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8; }
+.kw-manage-note { font-size:11.5px; color:#5F5E5A; margin: -18px 0 24px; }
+.view-toggle { display:flex; gap:8px; margin: 6px 0 18px; }
+.view-toggle button { background: transparent; border:1px solid rgba(237,231,216,0.25); color:#93A4AF;
+  padding:6px 12px; border-radius:14px; font-size:12.5px; cursor:pointer; }
+.view-toggle button.active { color:#EDE7D8; border-color:#5B8DBE; }
+.report-box { background: rgba(201,154,61,0.1); border-left:3px solid #C99A3D; padding:16px 18px;
+  font-size:14.5px; line-height:1.8; white-space:pre-wrap; }
+.summary-list { list-style:none; padding:0; margin:0; }
+.summary-list li { padding:9px 0; border-top:1px solid rgba(237,231,216,0.1); font-size:13.5px; }
+.summary-list .tag { display:inline-block; width:34px; font-size:10.5px; color:#16232E; text-align:center;
+  border-radius:2px; margin-right:8px; }
+.summary-list .tag.news { background:#B5D4F4; }
+.summary-list .tag.disclosure { background:#FAC775; }
+.summary-list a { color:#EDE7D8; text-decoration:none; }
+.summary-list a:hover { color:#5B8DBE; }
+.dispatch { display:flex; gap:14px; padding:14px 0; border-top:1px solid rgba(237,231,216,0.12); }
+.stamp { flex-shrink:0; width:56px; text-align:center; font-size:11px; padding:4px 2px; border-radius:2px; color:#16232E; }
+.stamp.news { background:#B5D4F4; }
+.stamp.disclosure { background:#FAC775; }
+.d-title { font-weight:600; margin:0 0 4px; }
+.d-summary { font-size:13.5px; color:#C7CDD1; margin:0 0 6px; }
+.d-meta { font-size:12px; color:#93A4AF; }
+.d-meta a { color:#5B8DBE; margin-left:8px; }
+.empty { color:#93A4AF; font-size:14px; }
+.archive { margin-top:40px; font-size:13px; color:#93A4AF; }
+.archive a { color:#5B8DBE; margin-right:10px; }
+.archive .today-link { color:#C99A3D; font-weight:600; }
+.archive select { background:#16232E; color:#EDE7D8; border:1px solid rgba(237,231,216,0.25);
+  border-radius:6px; padding:6px 10px; font-size:13px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+</style>
+</head>
+<body>
+<div class="desk">
+  <h1>오늘의 부동산 뉴스 — 2026-12-17</h1>
+  <div class="tabs"><button class="tab-btn active" data-kw="부동산" onclick="showTab(this.dataset.kw)">부동산</button></div>
+  <div class="kw-manage">
+    <input id="kw-input" placeholder="키워드 입력 (예: 삼성전자)">
+    <button class="add-btn" onclick="requestKeyword('add')">추가 요청</button>
+    <button class="remove-btn" onclick="requestKeyword('remove')">삭제 요청</button>
+  </div>
+  <p class="kw-manage-note">버튼을 누르면 GitHub 이슈 작성 화면이 열립니다. 거기서 "Submit new issue"만 누르면 자동으로 반영돼요 (GitHub 로그인 필요).</p>
+  <div class="search-row"><input id="search" placeholder="제목으로 검색..." oninput="filterItems()"></div>
+  
+        <div class="tab-panel active" data-kw="부동산">
+          <div class="view-toggle">
+            <button data-view="report" onclick="showView('부동산','report')">데일리 리포트</button>
+            <button class="active" data-view="summary" onclick="showView('부동산','summary')">간단 요약 보기</button>
+            <button data-view="full" onclick="showView('부동산','full')">전체 원문 목록</button>
+          </div>
+          <div class="report-view" style="display:none">
+            <p class="empty">데일리 리포트(AI 요약)를 쓰려면 저장소 Secrets에 ANTHROPIC_API_KEY를 등록해주세요.</p>
+          </div>
+          <div class="summary-view">
+            <ul class="summary-list"><li data-title="유동성 규제 49개 증권사로 확대…중소형사 수익 전략도 바뀌나"><span class="tag news">뉴스</span><a href="https://www.mediapen.com/news/view/1145433" target="_blank">유동성 규제 49개 증권사로 확대…중소형사 수익 전략도 바뀌나</a></li><li data-title="입장권 3378장 되팔아 10억원…경찰, 암표 단속서 377명 검거"><span class="tag news">뉴스</span><a href="https://www.seoul.co.kr/news/society/2026/12/17/20261217500107?wlog_tag3=naver" target="_blank">입장권 3378장 되팔아 10억원…경찰, 암표 단속서 377명 검거</a></li><li data-title="집값이 뒤흔든 인생 설계... 결혼·출산·노후까지 위협"><span class="tag news">뉴스</span><a href="https://www.lawtv.kr/news/articleView.html?idxno=61749" target="_blank">집값이 뒤흔든 인생 설계... 결혼·출산·노후까지 위협</a></li><li data-title="손화정 영종구청장 &quot;2년 거주&quot; 허위 발언 인정···당선 목적은 부인"><span class="tag news">뉴스</span><a href="https://www.incheontoday.com/news/articleView.html?idxno=327951" target="_blank">손화정 영종구청장 "2년 거주" 허위 발언 인정···당선 목적은 부인</a></li><li data-title="입장권 3378장 팔아 10억원 챙겼다…경찰, 온라인 암표상 등 377명 검거"><span class="tag news">뉴스</span><a href="https://www.fnnews.com/news/202612170836596038" target="_blank">입장권 3378장 팔아 10억원 챙겼다…경찰, 온라인 암표상 등 377명 검거</a></li><li data-title="“CJ, 향후 3년 분수령… AI 투자·M&A 확대”"><span class="tag news">뉴스</span><a href="https://www.munhwa.com/article/11639447?ref=naver" target="_blank">“CJ, 향후 3년 분수령… AI 투자·M&A 확대”</a></li><li data-title="기업 연구개발비 108조원 육박…AI 등 첨단기술 활용 기업 24.6% 증가"><span class="tag news">뉴스</span><a href="https://www.etnews.com/20261217000228" target="_blank">기업 연구개발비 108조원 육박…AI 등 첨단기술 활용 기업 24.6% 증가</a></li><li data-title="1900억원대 도박 수익 세탁 혐의… 징역 10년·추징금 533억원 확정"><span class="tag news">뉴스</span><a href="https://biz.chosun.com/topics/law_firm/2026/12/17/6KVDF4XB4RBZTPABFXNPNXJRW4/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">1900억원대 도박 수익 세탁 혐의… 징역 10년·추징금 533억원 확정</a></li><li data-title="지난해 기업 세전 순이익 229조원…1년 새 26% 증가"><span class="tag news">뉴스</span><a href="https://www.imaeil.com/page/view/2026121709094448807" target="_blank">지난해 기업 세전 순이익 229조원…1년 새 26% 증가</a></li><li data-title="지난해 기업 세전이익 ‘역대 최대’… 제조업에 증가분 76% 쏠려"><span class="tag news">뉴스</span><a href="https://biz.chosun.com/policy/policy_sub/2026/12/17/XOSTTTZTXBGJJJXFBDV2NSP4TI/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">지난해 기업 세전이익 ‘역대 최대’… 제조업에 증가분 76% 쏠려</a></li><li data-title="경찰, 암표 판매자 등 377명 검거…범죄수익 57억원 묶었다"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/AKR20261217075400004?input=1195m" target="_blank">경찰, 암표 판매자 등 377명 검거…범죄수익 57억원 묶었다</a></li><li data-title="도박자금 1900억, 두바이 빌라·코인 사들여 세탁…징역 10년"><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20261216_0003911341" target="_blank">도박자금 1900억, 두바이 빌라·코인 사들여 세탁…징역 10년</a></li><li data-title="온라인 암표 장사로 377명 검거…10명 중 8명이 2030"><span class="tag news">뉴스</span><a href="https://www.mt.co.kr/society/2026/12/17/2026121708475357286" target="_blank">온라인 암표 장사로 377명 검거…10명 중 8명이 2030</a></li><li data-title="‘1900억대 불법 도박자금 세탁’ 40대…대법, 징역 10년·추징금 533억 ..."><span class="tag news">뉴스</span><a href="https://www.sedaily.com/article/20127850?ref=naver" target="_blank">‘1900억대 불법 도박자금 세탁’ 40대…대법, 징역 10년·추징금 533억 ...</a></li><li data-title="도박사이트 범죄수익을 외제차·미술품으로…자금세탁책 징역 10년 확정"><span class="tag news">뉴스</span><a href="https://www.news1.kr/society/court-prosecution/6389170" target="_blank">도박사이트 범죄수익을 외제차·미술품으로…자금세탁책 징역 10년 확정</a></li><li data-title="매크로 돌려 티켓 3378장 싹쓸이…경찰, 암표 단속서 377명 검거"><span class="tag news">뉴스</span><a href="https://www.news1.kr/society/incident-accident/6389807" target="_blank">매크로 돌려 티켓 3378장 싹쓸이…경찰, 암표 단속서 377명 검거</a></li><li data-title="두바이 호화 부동산 등 사들여 수백억 세탁…징역 10년 확정"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/AKR20261217087500004?input=1195m" target="_blank">두바이 호화 부동산 등 사들여 수백억 세탁…징역 10년 확정</a></li><li data-title="온라인 암표상·매크로 개발자 등 377명 검거…스포츠 입장권 38%"><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20261217_0003912904" target="_blank">온라인 암표상·매크로 개발자 등 377명 검거…스포츠 입장권 38%</a></li><li data-title="관악구, 내년 중소기업·소상공인 육성자금 45억원 지원"><span class="tag news">뉴스</span><a href="https://www.job-post.co.kr/news/articleView.html?idxno=245935" target="_blank">관악구, 내년 중소기업·소상공인 육성자금 45억원 지원</a></li><li data-title="대법원, 도박사이트 총책과 공모해 1900억 원 범죄수익금 세탁 징역 10년..."><span class="tag news">뉴스</span><a href="https://www.lawissue.co.kr/view.php?ud=2026121710332868859a8c8bf58f_12" target="_blank">대법원, 도박사이트 총책과 공모해 1900억 원 범죄수익금 세탁 징역 10년...</a></li><li data-title="1900억 도박자금 세탁하고 두바이 호화생활…대법, 징역 10년 확정"><span class="tag news">뉴스</span><a href="https://www.mt.co.kr/society/2026/12/17/2026121610293268009" target="_blank">1900억 도박자금 세탁하고 두바이 호화생활…대법, 징역 10년 확정</a></li><li data-title="대신자산신탁, '사람 살리는 금융' 캠페인 참여…취약계층 보호 강조"><span class="tag news">뉴스</span><a href="https://sports.hankooki.com/news/articleView.html?idxno=6945481" target="_blank">대신자산신탁, '사람 살리는 금융' 캠페인 참여…취약계층 보호 강조</a></li><li data-title="[단독]정기국회 성적, 계엄 때보다 못해… 100일동안 법안통과 188건 불..."><span class="tag news">뉴스</span><a href="https://www.munhwa.com/article/11639433?ref=naver" target="_blank">[단독]정기국회 성적, 계엄 때보다 못해… 100일동안 법안통과 188건 불...</a></li><li data-title="금감원, 사업자 대출 점검강화… 주택구입 등 유용행위 막는다"><span class="tag news">뉴스</span><a href="https://www.munhwa.com/article/11639425?ref=naver" target="_blank">금감원, 사업자 대출 점검강화… 주택구입 등 유용행위 막는다</a></li><li data-title="삼천리자산운용, 부동산PEF 첫 결실…'마티에 노블' 개관"><span class="tag news">뉴스</span><a href="http://www.hansbiz.co.kr/news/articleView.html?idxno=895386" target="_blank">삼천리자산운용, 부동산PEF 첫 결실…'마티에 노블' 개관</a></li><li data-title="[부동산VIEW] 고금리 쓰나미의 습격, 서울 아파트 대세하락 본격화되나..."><span class="tag news">뉴스</span><a href="https://www.businesspost.co.kr/BP?command=article_view&num=454709" target="_blank">[부동산VIEW] 고금리 쓰나미의 습격, 서울 아파트 대세하락 본격화되나...</a></li><li data-title="39년만의 강남 최대 일반분양…‘20억 로또’초미 관심"><span class="tag news">뉴스</span><a href="https://www.munhwa.com/article/11639412?ref=naver" target="_blank">39년만의 강남 최대 일반분양…‘20억 로또’초미 관심</a></li><li data-title="[인사] NH투자증권"><span class="tag news">뉴스</span><a href="http://www.4th.kr/news/articleView.html?idxno=2124380" target="_blank">[인사] NH투자증권</a></li><li data-title="사업장 화재로 빚 못 갚게 된 채무자?건물 팔아 전세보증금 마련한 뒤 ..."><span class="tag news">뉴스</span><a href="https://lawtalknews.co.kr/article/2O0M6S1SQWOF" target="_blank">사업장 화재로 빚 못 갚게 된 채무자?건물 팔아 전세보증금 마련한 뒤 ...</a></li><li data-title="김준일 &quot;국민 뜻 거스른 인사는 폭력적 지배… 탄핵 기각 땐 김민석 물..."><span class="tag news">뉴스</span><a href="https://www.newscj.com/news/articleView.html?idxno=3458333" target="_blank">김준일 "국민 뜻 거스른 인사는 폭력적 지배… 탄핵 기각 땐 김민석 물...</a></li></ul>
+          </div>
+          <div class="full-view" style="display:none">
+            
+            <div class="dispatch" data-title="유동성 규제 49개 증권사로 확대…중소형사 수익 전략도 바뀌나">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">유동성 규제 49개 증권사로 확대…중소형사 수익 전략도 바뀌나</p>
+                <p class="d-summary">이번 제도 개편은 중소형 증권사의 부동산 프로젝트파이낸싱(PF) 사업에도 영향을 미칠 것으로 보인다.... 반면 중소형사는 부동산 PF 의존도를 낮추면서도 이를 대체할 수익원을 확보해야 하는 상황이다. 유동성 규제...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:04
+                  <a href="https://www.mediapen.com/news/view/1145433" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="입장권 3378장 되팔아 10억원…경찰, 암표 단속서 377명 검거">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">입장권 3378장 되팔아 10억원…경찰, 암표 단속서 377명 검거</p>
+                <p class="d-summary">경찰은 입장권 3378장을 되판 피의자의 부동산 등 4억 6000만원과 콘서트 입장권을 대량으로 확보해 되판 피의자들의 약 21억원 상당 토지 등 총 57억원가량을 추징보전하기로 했다. 지난 8월 28일 개정 공연법과...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:03
+                  <a href="https://www.seoul.co.kr/news/society/2026/12/17/20261217500107?wlog_tag3=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="집값이 뒤흔든 인생 설계... 결혼·출산·노후까지 위협">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">집값이 뒤흔든 인생 설계... 결혼·출산·노후까지 위협</p>
+                <p class="d-summary">퇴직을 앞두고 노후 생활에 필요한 금융자산을 부동산에 투입하는 규모가 커진 것이다. 은퇴 이후... 주거 문제가 자산 격차와 저출생, 노후 불안 등 복합적인 사회 문제와 맞물리면서 부동산 정책 역시 단순한...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:02
+                  <a href="https://www.lawtv.kr/news/articleView.html?idxno=61749" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="손화정 영종구청장 &quot;2년 거주&quot; 허위 발언 인정···당선 목적은 부인">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">손화정 영종구청장 "2년 거주" 허위 발언 인정···당선 목적은 부인</p>
+                <p class="d-summary">선거관리위원회에 낸 재산신고서에는 영종 지역 부동산이나 임차권이 한 건도 없었고, 본인 명의로는 서울 동작구의 보증금 3000만원짜리 임차권이 있었다. 영종 전입신고는 선거를 넉 달가량 앞둔 올해 2월에 했다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:02
+                  <a href="https://www.incheontoday.com/news/articleView.html?idxno=327951" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="입장권 3378장 팔아 10억원 챙겼다…경찰, 온라인 암표상 등 377명 검거">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">입장권 3378장 팔아 10억원 챙겼다…경찰, 온라인 암표상 등 377명 검거</p>
+                <p class="d-summary">해당 피의자의 부동산 등 4억6000만원에 대해서는 기소 전 추징보전 인용 결정을 받았다. 인천경찰청은 매크로와 타인 명의 계정 등을 동원해 콘서트 입장권을 대량으로 사들인 뒤 중개 플랫폼과 사회관계망서비스(SNS)...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:01
+                  <a href="https://www.fnnews.com/news/202612170836596038" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="“CJ, 향후 3년 분수령… AI 투자·M&A 확대”">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">“CJ, 향후 3년 분수령… AI 투자·M&A 확대”</p>
+                <p class="d-summary">한류 열풍(K웨이브)과 AI 산업 혁신을 제시했다. 계열사별 소비자 접점과 데이터를 연결하고 물류 인프라·부동산·지식재산권(IP) 등 그룹 자산을 활용하는 ‘미래 성장 파운데이션’을 구축한다는 구상이다.</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:01
+                  <a href="https://www.munhwa.com/article/11639447?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="기업 연구개발비 108조원 육박…AI 등 첨단기술 활용 기업 24.6% 증가">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">기업 연구개발비 108조원 육박…AI 등 첨단기술 활용 기업 24.6% 증가</p>
+                <p class="d-summary">제조업(3.5%), 전문과학기술업(18.2%), 도·소매업(1.5%) 등에서 증가한 반면 건설업(-8.2%), 부동산업(-10.2%) 등에서 감소했다. 법인세 차감 전 순이익은 229조2000억원으로 전년 대비 26.0% 증가했다. 제조업에서...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:01
+                  <a href="https://www.etnews.com/20261217000228" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="1900억원대 도박 수익 세탁 혐의… 징역 10년·추징금 533억원 확정">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">1900억원대 도박 수익 세탁 혐의… 징역 10년·추징금 533억원 확정</p>
+                <p class="d-summary">해외 부동산에 대한 몰수도 명령했다. 2심은 A씨가 범죄수익의 관리와 처분에 지속적으로 관여해... 1심에서 몰수를 명령한 해외 부동산이 이미 매각된 사실 등을 고려해 추징금은 533억4878만여 원으로 변경했다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:01
+                  <a href="https://biz.chosun.com/topics/law_firm/2026/12/17/6KVDF4XB4RBZTPABFXNPNXJRW4/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="지난해 기업 세전 순이익 229조원…1년 새 26% 증가">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">지난해 기업 세전 순이익 229조원…1년 새 26% 증가</p>
+                <p class="d-summary">부동산업 매출도 10.2% 감소했다. 조사 대상 기업 수는 2.2% 늘었다. 종사자는 1.2% 늘어 541만1천명이었다. 상용근로자 비중은 85.6%로 0.7%포인트(p) 낮아졌다. 연구개발비는 107조8천억원으로 11.0% 증가했다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:01
+                  <a href="https://www.imaeil.com/page/view/2026121709094448807" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="지난해 기업 세전이익 ‘역대 최대’… 제조업에 증가분 76% 쏠려">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">지난해 기업 세전이익 ‘역대 최대’… 제조업에 증가분 76% 쏠려</p>
+                <p class="d-summary">예술·스포츠산업(136원)과 부동산업(127원), 제조업(78원)의 이익이 가장 컸고, 건설업(21원), 도매 및 소매업(37원), 숙박 및 음식점업(38원) 순으로 낮았다. 인공지능(AI) 투자 확대로 연구개발비(R&D)는 전년(97조원)...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:01
+                  <a href="https://biz.chosun.com/policy/policy_sub/2026/12/17/XOSTTTZTXBGJJJXFBDV2NSP4TI/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="경찰, 암표 판매자 등 377명 검거…범죄수익 57억원 묶었다">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">경찰, 암표 판매자 등 377명 검거…범죄수익 57억원 묶었다</p>
+                <p class="d-summary">경기북부경찰청은 매크로와 타인 계정 등을 이용하거나 대리 예매업자에게 수수료를 주고 확보한 공연 등 입장권 3천378장을 약 10억원에 판매한 피의자를 구속하고, 부동산 등 4억6천만원에 대해 추징보전 결정을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.yna.co.kr/view/AKR20261217075400004?input=1195m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="도박자금 1900억, 두바이 빌라·코인 사들여 세탁…징역 10년">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">도박자금 1900억, 두바이 빌라·코인 사들여 세탁…징역 10년</p>
+                <p class="d-summary">1900억원을 부동산 매입 등으로 세탁한 혐의로 기소됐다. 수사 결과에 따르면, 중고 외제차 딜러였던 그는... A씨는 이후 타이어 회사를 인수하거나 부산 해운대 부동산, 아랍에미리트(UAE) 두바이 팜주메이라에 있는...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.newsis.com/view/NISX20261216_0003911341" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="온라인 암표 장사로 377명 검거…10명 중 8명이 2030">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">온라인 암표 장사로 377명 검거…10명 중 8명이 2030</p>
+                <p class="d-summary">경기북부경찰청은 매크로와 타인 명의 계정, 대리 예매업자 등을 통해 확보한 입장권 3378매를 약 10억원에 판매한 피의자를 구속하고 부동산 등 4억6000만원에 대한 기소 전 추징보전 결정을 받아냈다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.mt.co.kr/society/2026/12/17/2026121708475357286" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="‘1900억대 불법 도박자금 세탁’ 40대…대법, 징역 10년·추징금 533억 ...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">‘1900억대 불법 도박자금 세탁’ 40대…대법, 징역 10년·추징금 533억 ...</p>
+                <p class="d-summary">아울러 1심에서 몰수를 명령한 두바이 부동산은 2024년 5월 이미 매각된 사실이 확인돼 몰수 대신 추징 대상으로 삼았다. 이에 2심은 이 씨의 형량을 징역 10년으로 줄이고 추징금을 533억 4878만여 원으로 늘렸다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.sedaily.com/article/20127850?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="도박사이트 범죄수익을 외제차·미술품으로…자금세탁책 징역 10년 확정">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">도박사이트 범죄수익을 외제차·미술품으로…자금세탁책 징역 10년 확정</p>
+                <p class="d-summary">불법 도박사이트의 범죄수익을 중고 외제차와 해외 부동산, 미술품 구입 등으로 세탁하고 도박 사이트... 두바이 부동산·가상자산·미술품 구입 등의 방식으로 세탁한 혐의로 기소됐다. A 씨와 함께 도박사이트를...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.news1.kr/society/court-prosecution/6389170" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="매크로 돌려 티켓 3378장 싹쓸이…경찰, 암표 단속서 377명 검거">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">매크로 돌려 티켓 3378장 싹쓸이…경찰, 암표 단속서 377명 검거</p>
+                <p class="d-summary">경기북부경찰청은 매크로와 타인 명의 계정 등을 이용해 확보한 공연 입장권 등 3378장을 약 10억 원에 판매한 피의자를 구속하고 부동산 등 4억 6000만 원을 기소 전 추징보전했다. 인천경찰청도 콘서트 입장권을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.news1.kr/society/incident-accident/6389807" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="두바이 호화 부동산 등 사들여 수백억 세탁…징역 10년 확정">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">두바이 호화 부동산 등 사들여 수백억 세탁…징역 10년 확정</p>
+                <p class="d-summary">이후 타이어 회사 인수와 해운대 부동산, 두바이 초호화 빌라, 미술품, 고성능 차, 가상자산 등을 사들이는... 두바이 부동산 몰수를 명했다. 재판부는 A씨가 부하들로부터 범죄 수익 1천455억원을 현금으로 전달받아...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.yna.co.kr/view/AKR20261217087500004?input=1195m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="온라인 암표상·매크로 개발자 등 377명 검거…스포츠 입장권 38%">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">온라인 암표상·매크로 개발자 등 377명 검거…스포츠 입장권 38%</p>
+                <p class="d-summary">경기북부경찰청은 공연 등 입장권 3378매를 약 10억원에 판매한 피의자를 구속하고 부동산 등 4억6000만원에 대해 기소 전 추징보전 결정을 받았다. 인천경찰청도 콘서트 입장권을 대량 확보한 뒤 중개 플랫폼과...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.newsis.com/view/NISX20261217_0003912904" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="관악구, 내년 중소기업·소상공인 육성자금 45억원 지원">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">관악구, 내년 중소기업·소상공인 육성자금 45억원 지원</p>
+                <p class="d-summary">소상공인으로, 부동산 또는 신용 담보 능력을 갖춰야 한다. 기존 중소기업육성기금이나 다른 기금의 대출금을 상환 중인 업체와 금융·부동산·숙박업, 유흥·사행업종 등은 제외된다. 신청은 내년 1월 11일부터 융자...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.job-post.co.kr/news/articleView.html?idxno=245935" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="대법원, 도박사이트 총책과 공모해 1900억 원 범죄수익금 세탁 징역 10년...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">대법원, 도박사이트 총책과 공모해 1900억 원 범죄수익금 세탁 징역 10년...</p>
+                <p class="d-summary">법률위반, 부동산실권리자명의등기에 관한 법률위반, 범인도피, 국민체육진흥법위반(도박개장등)... 추징금 455억 8645만여 원과 444억 6020만 원 상당의 두바이 부동산 몰수도 명령했다. 다만 A와 아내 C가 아내 명의로 7억...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.lawissue.co.kr/view.php?ud=2026121710332868859a8c8bf58f_12" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="1900억 도박자금 세탁하고 두바이 호화생활…대법, 징역 10년 확정">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">1900억 도박자금 세탁하고 두바이 호화생활…대법, 징역 10년 확정</p>
+                <p class="d-summary">추징금 455억8645만여원과 444억6020만원 상당의 두바이 부동산 몰수도 명령했다. 2심 법원은 범죄 혐의 중... 1심에서 몰수를 명령한 두바이 부동산은 이미 매각된 사실이 확인돼 몰수 대신 추징 대상으로 변경했다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 12:00
+                  <a href="https://www.mt.co.kr/society/2026/12/17/2026121610293268009" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="대신자산신탁, '사람 살리는 금융' 캠페인 참여…취약계층 보호 강조">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">대신자산신탁, '사람 살리는 금융' 캠페인 참여…취약계층 보호 강조</p>
+                <p class="d-summary">진승욱 대신증권 대표 지목으로 참여한 김송규 대신자산신탁 대표는 다음 주자로 박순문 신영부동산신탁 대표와 이국형 한국투자부동산신탁 대표를 지목했다. 김 대표는 "어려운 상황에 놓인 분들이 필요한 금융서비스를...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:58
+                  <a href="https://sports.hankooki.com/news/articleView.html?idxno=6945481" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[단독]정기국회 성적, 계엄 때보다 못해… 100일동안 법안통과 188건 불...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[단독]정기국회 성적, 계엄 때보다 못해… 100일동안 법안통과 188건 불...</p>
+                <p class="d-summary">민주당은 부동산 입법보다 정치적 쟁점이 된 특검법과 민주유공자법 처리를 택했다. 김민석 민주당 대표는 지난 9월 교섭단체 대표연설에서 “정기 국회 최우선 입법으로 메가특구특별법을 통과시키겠다”고...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:58
+                  <a href="https://www.munhwa.com/article/11639433?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="금감원, 사업자 대출 점검강화… 주택구입 등 유용행위 막는다">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">금감원, 사업자 대출 점검강화… 주택구입 등 유용행위 막는다</p>
+                <p class="d-summary">확대, 유용 적발 시 대출금 회수 및 신용정보원 등록 등 관리·제재도 강화할 방침이다. 이는 정부의 전방위 투기 단속 기조와도 맞물린다. 청와대는 부동산 불법행위 단속을 전담할 부동산감독원 설치도 예고한 상태다.</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:57
+                  <a href="https://www.munhwa.com/article/11639425?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="삼천리자산운용, 부동산PEF 첫 결실…'마티에 노블' 개관">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">삼천리자산운용, 부동산PEF 첫 결실…'마티에 노블' 개관</p>
+                <p class="d-summary">삼천리자산운용이 부동산 사모펀드(PEF)를 통해 투자한 평촌 `마티에 노블`의 외관과 내부. 삼천리 제공 | 서울=한스경제 김혜지 기자 | 삼천리자산운용이 부동산 사모펀드(PEF)의 첫 투자사업인 웰니스·헬스케어 호텔...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:56
+                  <a href="http://www.hansbiz.co.kr/news/articleView.html?idxno=895386" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[부동산VIEW] 고금리 쓰나미의 습격, 서울 아파트 대세하락 본격화되나...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[부동산VIEW] 고금리 쓰나미의 습격, 서울 아파트 대세하락 본격화되나...</p>
+                <p class="d-summary">지난 8·13 부동산 대책의 후속 조치다. 금융위는 고위험 주담대를 △고액·고 총부채원리금상환비율(DSR)... 10일 한국부동산원이 발표한 12월 첫째 주(12월7일 기준) 주간 아파트 가격 동향에 따르면 서울 아파트...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:56
+                  <a href="https://www.businesspost.co.kr/BP?command=article_view&num=454709" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="39년만의 강남 최대 일반분양…‘20억 로또’초미 관심">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">39년만의 강남 최대 일반분양…‘20억 로또’초미 관심</p>
+                <p class="d-summary">10·15 부동산대책에 따라 시가 25억 원 초과 주택을 살 때 주택담보대출 한도는 최대 2억 원이다. 강남권... 윤지해 부동산 평론가는 “대출 한도가 6억 원이든 2억 원이든 수십억 원이 필요하다는 사실은 변하지...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:55
+                  <a href="https://www.munhwa.com/article/11639412?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[인사] NH투자증권">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[인사] NH투자증권</p>
+                <p class="d-summary">부장 ▲부동산금융1부 곽철욱 ▲부동산금융3부 윤석재 ▲프로젝트금융1부 김봉규 ▲IB Syndication부 이용광 ▲기업성장금융부 이광진 ▲Technology Industry부 김승준 ▲Financial Industry부 은한솔 ▲Strategy...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:54
+                  <a href="http://www.4th.kr/news/articleView.html?idxno=2124380" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="사업장 화재로 빚 못 갚게 된 채무자?건물 팔아 전세보증금 마련한 뒤 ...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">사업장 화재로 빚 못 갚게 된 채무자?건물 팔아 전세보증금 마련한 뒤 ...</p>
+                <p class="d-summary">개인회생 인가결정 받으면, 채권자 가압류는 해제 가능 A씨의 사업장 부동산에는 근저당권 외에도 채권자가 설정한 수백만 원대 가압류가 있다. A씨는 우선 개인회생 인가결정을 받아 이 가압류부터 풀고자 한다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:52
+                  <a href="https://lawtalknews.co.kr/article/2O0M6S1SQWOF" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="김준일 &quot;국민 뜻 거스른 인사는 폭력적 지배… 탄핵 기각 땐 김민석 물...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">김준일 "국민 뜻 거스른 인사는 폭력적 지배… 탄핵 기각 땐 김민석 물...</p>
+                <p class="d-summary">이준우 국민의힘 미디어대변인은 부동산과 주식시장, 고물가 등 경제·민생 문제에 대한 불만이 누적된 상황에서 한준호 장관 임명과 대법원장 탄핵소추가 민심 이반의 결정적인 계기로 작용했다고 분석했다. 한편 이날...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-17 11:52
+                  <a href="https://www.newscj.com/news/articleView.html?idxno=3458333" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <p class="empty">오늘 수집된 공시가 없습니다.</p>
+          </div>
+        </div>
+        
+  <div class="archive">
+    <a class="today-link" href="/daily-briefing/index.html">오늘 리포트로 돌아가기</a>
+    &nbsp;|&nbsp;
+    <label for="dateSelect">다른 날짜 선택: </label>
+    <select id="dateSelect" onchange="if(this.value) window.location.href = this.value;">
+      <option value="/daily-briefing/index.html">오늘 · 2026-12-17</option><option value="/daily-briefing/archive/2026-12-16.html">2026-12-16</option><option value="/daily-briefing/archive/2026-12-14.html">2026-12-14</option><option value="/daily-briefing/archive/2026-12-13.html">2026-12-13</option><option value="/daily-briefing/archive/2026-12-12.html">2026-12-12</option><option value="/daily-briefing/archive/2026-12-11.html">2026-12-11</option><option value="/daily-briefing/archive/2026-12-10.html">2026-12-10</option><option value="/daily-briefing/archive/2026-12-09.html">2026-12-09</option><option value="/daily-briefing/archive/2026-12-08.html">2026-12-08</option><option value="/daily-briefing/archive/2026-12-07.html">2026-12-07</option><option value="/daily-briefing/archive/2026-12-06.html">2026-12-06</option><option value="/daily-briefing/archive/2026-12-05.html">2026-12-05</option><option value="/daily-briefing/archive/2026-12-04.html">2026-12-04</option><option value="/daily-briefing/archive/2026-12-03.html">2026-12-03</option><option value="/daily-briefing/archive/2026-12-01.html">2026-12-01</option><option value="/daily-briefing/archive/2026-11-30.html">2026-11-30</option><option value="/daily-briefing/archive/2026-11-29.html">2026-11-29</option><option value="/daily-briefing/archive/2026-11-28.html">2026-11-28</option><option value="/daily-briefing/archive/2026-11-27.html">2026-11-27</option><option value="/daily-briefing/archive/2026-11-26.html">2026-11-26</option><option value="/daily-briefing/archive/2026-11-25.html">2026-11-25</option><option value="/daily-briefing/archive/2026-11-24.html">2026-11-24</option><option value="/daily-briefing/archive/2026-11-23.html">2026-11-23</option><option value="/daily-briefing/archive/2026-11-22.html">2026-11-22</option><option value="/daily-briefing/archive/2026-11-21.html">2026-11-21</option><option value="/daily-briefing/archive/2026-11-20.html">2026-11-20</option><option value="/daily-briefing/archive/2026-11-19.html">2026-11-19</option><option value="/daily-briefing/archive/2026-11-18.html">2026-11-18</option><option value="/daily-briefing/archive/2026-11-17.html">2026-11-17</option><option value="/daily-briefing/archive/2026-11-16.html">2026-11-16</option><option value="/daily-briefing/archive/2026-11-15.html">2026-11-15</option><option value="/daily-briefing/archive/2026-11-14.html">2026-11-14</option><option value="/daily-briefing/archive/2026-11-13.html">2026-11-13</option><option value="/daily-briefing/archive/2026-11-12.html">2026-11-12</option><option value="/daily-briefing/archive/2026-11-11.html">2026-11-11</option><option value="/daily-briefing/archive/2026-11-10.html">2026-11-10</option><option value="/daily-briefing/archive/2026-11-09.html">2026-11-09</option><option value="/daily-briefing/archive/2026-11-08.html">2026-11-08</option><option value="/daily-briefing/archive/2026-11-07.html">2026-11-07</option><option value="/daily-briefing/archive/2026-11-06.html">2026-11-06</option><option value="/daily-briefing/archive/2026-11-05.html">2026-11-05</option><option value="/daily-briefing/archive/2026-11-04.html">2026-11-04</option><option value="/daily-briefing/archive/2026-11-03.html">2026-11-03</option><option value="/daily-briefing/archive/2026-11-02.html">2026-11-02</option><option value="/daily-briefing/archive/2026-11-01.html">2026-11-01</option><option value="/daily-briefing/archive/2026-10-31.html">2026-10-31</option><option value="/daily-briefing/archive/2026-10-30.html">2026-10-30</option><option value="/daily-briefing/archive/2026-10-29.html">2026-10-29</option><option value="/daily-briefing/archive/2026-10-28.html">2026-10-28</option><option value="/daily-briefing/archive/2026-10-27.html">2026-10-27</option><option value="/daily-briefing/archive/2026-10-26.html">2026-10-26</option><option value="/daily-briefing/archive/2026-10-25.html">2026-10-25</option><option value="/daily-briefing/archive/2026-10-24.html">2026-10-24</option><option value="/daily-briefing/archive/2026-10-23.html">2026-10-23</option><option value="/daily-briefing/archive/2026-10-22.html">2026-10-22</option><option value="/daily-briefing/archive/2026-10-21.html">2026-10-21</option><option value="/daily-briefing/archive/2026-10-20.html">2026-10-20</option><option value="/daily-briefing/archive/2026-10-19.html">2026-10-19</option><option value="/daily-briefing/archive/2026-10-18.html">2026-10-18</option><option value="/daily-briefing/archive/2026-10-17.html">2026-10-17</option><option value="/daily-briefing/archive/2026-10-16.html">2026-10-16</option><option value="/daily-briefing/archive/2026-10-15.html">2026-10-15</option><option value="/daily-briefing/archive/2026-10-14.html">2026-10-14</option><option value="/daily-briefing/archive/2026-10-13.html">2026-10-13</option><option value="/daily-briefing/archive/2026-10-12.html">2026-10-12</option><option value="/daily-briefing/archive/2026-10-11.html">2026-10-11</option><option value="/daily-briefing/archive/2026-10-10.html">2026-10-10</option><option value="/daily-briefing/archive/2026-10-09.html">2026-10-09</option><option value="/daily-briefing/archive/2026-10-08.html">2026-10-08</option><option value="/daily-briefing/archive/2026-10-07.html">2026-10-07</option><option value="/daily-briefing/archive/2026-10-06.html">2026-10-06</option><option value="/daily-briefing/archive/2026-10-05.html">2026-10-05</option><option value="/daily-briefing/archive/2026-10-04.html">2026-10-04</option><option value="/daily-briefing/archive/2026-10-03.html">2026-10-03</option><option value="/daily-briefing/archive/2026-10-02.html">2026-10-02</option><option value="/daily-briefing/archive/2026-10-01.html">2026-10-01</option><option value="/daily-briefing/archive/2026-09-30.html">2026-09-30</option><option value="/daily-briefing/archive/2026-09-29.html">2026-09-29</option><option value="/daily-briefing/archive/2026-09-28.html">2026-09-28</option><option value="/daily-briefing/archive/2026-09-27.html">2026-09-27</option><option value="/daily-briefing/archive/2026-09-26.html">2026-09-26</option><option value="/daily-briefing/archive/2026-09-25.html">2026-09-25</option><option value="/daily-briefing/archive/2026-09-24.html">2026-09-24</option><option value="/daily-briefing/archive/2026-09-23.html">2026-09-23</option><option value="/daily-briefing/archive/2026-09-22.html">2026-09-22</option><option value="/daily-briefing/archive/2026-09-21.html">2026-09-21</option><option value="/daily-briefing/archive/2026-09-20.html">2026-09-20</option><option value="/daily-briefing/archive/2026-09-19.html">2026-09-19</option><option value="/daily-briefing/archive/2026-09-18.html">2026-09-18</option><option value="/daily-briefing/archive/2026-09-17.html">2026-09-17</option><option value="/daily-briefing/archive/2026-09-16.html">2026-09-16</option><option value="/daily-briefing/archive/2026-09-15.html">2026-09-15</option><option value="/daily-briefing/archive/2026-09-14.html">2026-09-14</option><option value="/daily-briefing/archive/2026-09-13.html">2026-09-13</option><option value="/daily-briefing/archive/2026-09-12.html">2026-09-12</option><option value="/daily-briefing/archive/2026-09-11.html">2026-09-11</option><option value="/daily-briefing/archive/2026-09-10.html">2026-09-10</option><option value="/daily-briefing/archive/2026-09-09.html">2026-09-09</option><option value="/daily-briefing/archive/2026-09-08.html">2026-09-08</option><option value="/daily-briefing/archive/2026-09-07.html">2026-09-07</option><option value="/daily-briefing/archive/2026-09-06.html">2026-09-06</option><option value="/daily-briefing/archive/2026-09-05.html">2026-09-05</option><option value="/daily-briefing/archive/2026-09-04.html">2026-09-04</option><option value="/daily-briefing/archive/2026-09-03.html">2026-09-03</option><option value="/daily-briefing/archive/2026-09-02.html">2026-09-02</option><option value="/daily-briefing/archive/2026-09-01.html">2026-09-01</option><option value="/daily-briefing/archive/2026-08-31.html">2026-08-31</option><option value="/daily-briefing/archive/2026-08-30.html">2026-08-30</option><option value="/daily-briefing/archive/2026-08-29.html">2026-08-29</option><option value="/daily-briefing/archive/2026-08-28.html">2026-08-28</option><option value="/daily-briefing/archive/2026-08-27.html">2026-08-27</option><option value="/daily-briefing/archive/2026-08-26.html">2026-08-26</option><option value="/daily-briefing/archive/2026-08-25.html">2026-08-25</option><option value="/daily-briefing/archive/2026-08-24.html">2026-08-24</option><option value="/daily-briefing/archive/2026-08-23.html">2026-08-23</option><option value="/daily-briefing/archive/2026-08-22.html">2026-08-22</option><option value="/daily-briefing/archive/2026-08-21.html">2026-08-21</option><option value="/daily-briefing/archive/2026-08-20.html">2026-08-20</option><option value="/daily-briefing/archive/2026-08-19.html">2026-08-19</option><option value="/daily-briefing/archive/2026-08-18.html">2026-08-18</option><option value="/daily-briefing/archive/2026-08-17.html">2026-08-17</option><option value="/daily-briefing/archive/2026-08-16.html">2026-08-16</option><option value="/daily-briefing/archive/2026-08-15.html">2026-08-15</option><option value="/daily-briefing/archive/2026-08-14.html">2026-08-14</option><option value="/daily-briefing/archive/2026-08-13.html">2026-08-13</option><option value="/daily-briefing/archive/2026-08-12.html">2026-08-12</option><option value="/daily-briefing/archive/2026-08-11.html">2026-08-11</option><option value="/daily-briefing/archive/2026-08-10.html">2026-08-10</option><option value="/daily-briefing/archive/2026-08-09.html">2026-08-09</option><option value="/daily-briefing/archive/2026-08-08.html">2026-08-08</option><option value="/daily-briefing/archive/2026-08-07.html">2026-08-07</option><option value="/daily-briefing/archive/2026-08-06.html">2026-08-06</option><option value="/daily-briefing/archive/2026-08-05.html">2026-08-05</option><option value="/daily-briefing/archive/2026-08-04.html">2026-08-04</option><option value="/daily-briefing/archive/2026-08-03.html">2026-08-03</option><option value="/daily-briefing/archive/2026-08-02.html">2026-08-02</option><option value="/daily-briefing/archive/2026-08-01.html">2026-08-01</option><option value="/daily-briefing/archive/2026-07-31.html">2026-07-31</option><option value="/daily-briefing/archive/2026-07-30.html">2026-07-30</option><option value="/daily-briefing/archive/2026-07-29.html">2026-07-29</option><option value="/daily-briefing/archive/2026-07-28.html">2026-07-28</option><option value="/daily-briefing/archive/2026-07-27.html">2026-07-27</option><option value="/daily-briefing/archive/2026-07-26.html">2026-07-26</option><option value="/daily-briefing/archive/2026-07-25.html">2026-07-25</option><option value="/daily-briefing/archive/2026-07-24.html">2026-07-24</option><option value="/daily-briefing/archive/2026-07-23.html">2026-07-23</option><option value="/daily-briefing/archive/2026-07-22.html">2026-07-22</option><option value="/daily-briefing/archive/2026-07-21.html">2026-07-21</option><option value="/daily-briefing/archive/2026-07-20.html">2026-07-20</option><option value="/daily-briefing/archive/2026-07-19.html">2026-07-19</option><option value="/daily-briefing/archive/2026-07-18.html">2026-07-18</option><option value="/daily-briefing/archive/2026-07-17.html">2026-07-17</option><option value="/daily-briefing/archive/2026-07-16.html">2026-07-16</option><option value="/daily-briefing/archive/2026-07-15.html">2026-07-15</option><option value="/daily-briefing/archive/2026-07-14.html">2026-07-14</option><option value="/daily-briefing/archive/2026-07-13.html">2026-07-13</option><option value="/daily-briefing/archive/2026-07-12.html">2026-07-12</option><option value="/daily-briefing/archive/2026-07-11.html">2026-07-11</option><option value="/daily-briefing/archive/2026-07-10.html">2026-07-10</option><option value="/daily-briefing/archive/2026-07-09.html">2026-07-09</option><option value="/daily-briefing/archive/2026-07-08.html">2026-07-08</option><option value="/daily-briefing/archive/2026-07-07.html">2026-07-07</option>
+    </select>
+  </div>
+</div>
+<script>
+function showTab(kw) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.kw === kw));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.kw === kw));
+  document.getElementById('search').value = '';
+  filterItems();
+}
+function showView(kw, view) {
+  const panel = document.querySelector('.tab-panel[data-kw="' + kw + '"]');
+  panel.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  panel.querySelector('.summary-view').style.display = view === 'summary' ? 'block' : 'none';
+  panel.querySelector('.full-view').style.display = view === 'full' ? 'block' : 'none';
+  panel.querySelector('.report-view').style.display = view === 'report' ? 'block' : 'none';
+}
+function filterItems() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.tab-panel.active [data-title]').forEach(el => {
+    const match = el.dataset.title.toLowerCase().includes(q);
+    el.style.display = match ? '' : 'none';
+  });
+}
+function requestKeyword(action) {
+  const kw = document.getElementById('kw-input').value.trim();
+  if (!kw) { alert('키워드를 입력해주세요.'); return; }
+  const title = encodeURIComponent(action + ': ' + kw);
+  const url = 'https://github.com/dhur3/daily-briefing/issues/new?title=' + title;
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
