@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>오늘의 부동산 뉴스 — 2026-12-23</title>
+<style>
+body { margin:0; background:#101B24; color:#EDE7D8; font-family: sans-serif; }
+.desk { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+h1 { font-size: 24px; border-bottom: 2px solid #EDE7D8; padding-bottom: 12px; margin-bottom: 18px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 14px; }
+.tab-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8;
+  padding:8px 14px; border-radius:20px; font-size:13.5px; cursor:pointer; }
+.tab-btn.active { background:#C99A3D; color:#16232E; border-color:#C99A3D; font-weight:600; }
+.search-row { margin-bottom: 22px; }
+.search-row input { width:100%; box-sizing:border-box; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:10px 12px; border-radius:6px; font-size:14px; }
+.kw-manage { display:flex; gap:8px; margin-bottom: 26px; flex-wrap:wrap; }
+.kw-manage input { flex:1; min-width:160px; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:9px 12px; border-radius:6px; font-size:13.5px; }
+.kw-manage button { border:none; border-radius:6px; padding:9px 14px; font-size:13px; cursor:pointer; }
+.kw-manage .add-btn { background:#5B8DBE; color:#16232E; }
+.kw-manage .remove-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8; }
+.kw-manage-note { font-size:11.5px; color:#5F5E5A; margin: -18px 0 24px; }
+.view-toggle { display:flex; gap:8px; margin: 6px 0 18px; }
+.view-toggle button { background: transparent; border:1px solid rgba(237,231,216,0.25); color:#93A4AF;
+  padding:6px 12px; border-radius:14px; font-size:12.5px; cursor:pointer; }
+.view-toggle button.active { color:#EDE7D8; border-color:#5B8DBE; }
+.report-box { background: rgba(201,154,61,0.1); border-left:3px solid #C99A3D; padding:16px 18px;
+  font-size:14.5px; line-height:1.8; white-space:pre-wrap; }
+.summary-list { list-style:none; padding:0; margin:0; }
+.summary-list li { padding:9px 0; border-top:1px solid rgba(237,231,216,0.1); font-size:13.5px; }
+.summary-list .tag { display:inline-block; width:34px; font-size:10.5px; color:#16232E; text-align:center;
+  border-radius:2px; margin-right:8px; }
+.summary-list .tag.news { background:#B5D4F4; }
+.summary-list .tag.disclosure { background:#FAC775; }
+.summary-list a { color:#EDE7D8; text-decoration:none; }
+.summary-list a:hover { color:#5B8DBE; }
+.dispatch { display:flex; gap:14px; padding:14px 0; border-top:1px solid rgba(237,231,216,0.12); }
+.stamp { flex-shrink:0; width:56px; text-align:center; font-size:11px; padding:4px 2px; border-radius:2px; color:#16232E; }
+.stamp.news { background:#B5D4F4; }
+.stamp.disclosure { background:#FAC775; }
+.d-title { font-weight:600; margin:0 0 4px; }
+.d-summary { font-size:13.5px; color:#C7CDD1; margin:0 0 6px; }
+.d-meta { font-size:12px; color:#93A4AF; }
+.d-meta a { color:#5B8DBE; margin-left:8px; }
+.empty { color:#93A4AF; font-size:14px; }
+.archive { margin-top:40px; font-size:13px; color:#93A4AF; }
+.archive a { color:#5B8DBE; margin-right:10px; }
+.archive .today-link { color:#C99A3D; font-weight:600; }
+.archive select { background:#16232E; color:#EDE7D8; border:1px solid rgba(237,231,216,0.25);
+  border-radius:6px; padding:6px 10px; font-size:13px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+</style>
+</head>
+<body>
+<div class="desk">
+  <h1>오늘의 부동산 뉴스 — 2026-12-23</h1>
+  <div class="tabs"><button class="tab-btn active" data-kw="부동산" onclick="showTab(this.dataset.kw)">부동산</button></div>
+  <div class="kw-manage">
+    <input id="kw-input" placeholder="키워드 입력 (예: 삼성전자)">
+    <button class="add-btn" onclick="requestKeyword('add')">추가 요청</button>
+    <button class="remove-btn" onclick="requestKeyword('remove')">삭제 요청</button>
+  </div>
+  <p class="kw-manage-note">버튼을 누르면 GitHub 이슈 작성 화면이 열립니다. 거기서 "Submit new issue"만 누르면 자동으로 반영돼요 (GitHub 로그인 필요).</p>
+  <div class="search-row"><input id="search" placeholder="제목으로 검색..." oninput="filterItems()"></div>
+  
+        <div class="tab-panel active" data-kw="부동산">
+          <div class="view-toggle">
+            <button data-view="report" onclick="showView('부동산','report')">데일리 리포트</button>
+            <button class="active" data-view="summary" onclick="showView('부동산','summary')">간단 요약 보기</button>
+            <button data-view="full" onclick="showView('부동산','full')">전체 원문 목록</button>
+          </div>
+          <div class="report-view" style="display:none">
+            <p class="empty">데일리 리포트(AI 요약)를 쓰려면 저장소 Secrets에 ANTHROPIC_API_KEY를 등록해주세요.</p>
+          </div>
+          <div class="summary-view">
+            <ul class="summary-list"><li data-title="우리자산신탁, 부산 해운대2구역 재건축 예비사업시행자 지정…5800세대..."><span class="tag news">뉴스</span><a href="https://www.polinews.co.kr/news/articleView.html?idxno=751498" target="_blank">우리자산신탁, 부산 해운대2구역 재건축 예비사업시행자 지정…5800세대...</a></li><li data-title="공공기관 이주 지원금 최대 2510만원·취득세 면제"><span class="tag news">뉴스</span><a href="http://www.whitepaper.co.kr/news/articleView.html?idxno=270012" target="_blank">공공기관 이주 지원금 최대 2510만원·취득세 면제</a></li><li data-title="금감원, 올해 결산 유의사항 안내…횡령 예방책 공시 의무 확대"><span class="tag news">뉴스</span><a href="https://www.dailian.co.kr/news/view/1731094/?sc=Naver" target="_blank">금감원, 올해 결산 유의사항 안내…횡령 예방책 공시 의무 확대</a></li><li data-title="신한은행, 무역보험공사·LIG D&A와 방산 금융지원 협약…2040억원 규모 ..."><span class="tag news">뉴스</span><a href="https://www.polinews.co.kr/news/articleView.html?idxno=751506" target="_blank">신한은행, 무역보험공사·LIG D&A와 방산 금융지원 협약…2040억원 규모 ...</a></li><li data-title="한국부동산원, 실거래가 공개 보류 최소화 추진… 신고부터 공개까지 절..."><span class="tag news">뉴스</span><a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=331107" target="_blank">한국부동산원, 실거래가 공개 보류 최소화 추진… 신고부터 공개까지 절...</a></li><li data-title="홍지선 장관 “한은, 이전 몰랐다는 말 사실 아냐…특공 검토 안 해” [..."><span class="tag news">뉴스</span><a href="https://www.etoday.co.kr/news/view/2664519" target="_blank">홍지선 장관 “한은, 이전 몰랐다는 말 사실 아냐…특공 검토 안 해” [...</a></li><li data-title="이지스자산운용, 임직원 대상 생성형 AI 교육 진행"><span class="tag news">뉴스</span><a href="https://www.cstimes.com/news/articleView.html?idxno=733124" target="_blank">이지스자산운용, 임직원 대상 생성형 AI 교육 진행</a></li><li data-title="내년 전국 집값 0.6% 하락·서울 0.5% 상승 전망...전셋값은 오름세 지속"><span class="tag news">뉴스</span><a href="https://www.m-economynews.com/news/article.html?no=74746" target="_blank">내년 전국 집값 0.6% 하락·서울 0.5% 상승 전망...전셋값은 오름세 지속</a></li><li data-title="李대통령 &quot;전월세 씨 안 말랐다&quot; vs 국힘 &quot;완전 딴 세상 사나, 문제는 가..."><span class="tag news">뉴스</span><a href="http://www.joseilbo.com/news/news_read.php?uid=582465&class=32&grp=" target="_blank">李대통령 "전월세 씨 안 말랐다" vs 국힘 "완전 딴 세상 사나, 문제는 가...</a></li><li data-title="대출 0.6% 늘었는데 연체 44.7% 폭증…자영업자 ‘빨간불’"><span class="tag news">뉴스</span><a href="https://www.ekn.kr/web/view.php?key=20261223023377003" target="_blank">대출 0.6% 늘었는데 연체 44.7% 폭증…자영업자 ‘빨간불’</a></li><li data-title="양양군, 의기양양 커뮤니티복합센터 건립 본격화…설계 당선작 확정"><span class="tag news">뉴스</span><a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5098508" target="_blank">양양군, 의기양양 커뮤니티복합센터 건립 본격화…설계 당선작 확정</a></li><li data-title="'굿파트너2' 박태수의 의미심장한 귀띔"><span class="tag news">뉴스</span><a href="https://www.topstarnews.net/news/articleView.html?idxno=16307656" target="_blank">'굿파트너2' 박태수의 의미심장한 귀띔</a></li><li data-title="대구 경제계, 2차 공공기관 이전 &quot;환영…경제 회복 기대&quot;"><span class="tag news">뉴스</span><a href="https://www.news1.kr/local/daegu-gyeongbuk/6396446" target="_blank">대구 경제계, 2차 공공기관 이전 "환영…경제 회복 기대"</a></li><li data-title="14년 이어온 재능기부… 한국재능기부협회, 76번째 나눔"><span class="tag news">뉴스</span><a href="https://www.newscj.com/news/articleView.html?idxno=3459891" target="_blank">14년 이어온 재능기부… 한국재능기부협회, 76번째 나눔</a></li><li data-title="한은 &quot;기준금리 0.75%p 인상 시 2년 뒤 서울 아파트값 11.3% 하락&quot;"><span class="tag news">뉴스</span><a href="https://www.youthdaily.co.kr/news/article.html?no=231567" target="_blank">한은 "기준금리 0.75%p 인상 시 2년 뒤 서울 아파트값 11.3% 하락"</a></li><li data-title="공공기관 떠난 땅에 집 짓는다…공급 예정지 5곳 먼저 옮겨[공공기관 이..."><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20261223_0003921042" target="_blank">공공기관 떠난 땅에 집 짓는다…공급 예정지 5곳 먼저 옮겨[공공기관 이...</a></li><li data-title="우리자산신탁, 부산 해운대 5800가구 통합재건축 본격화"><span class="tag news">뉴스</span><a href="https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065581982137846" target="_blank">우리자산신탁, 부산 해운대 5800가구 통합재건축 본격화</a></li><li data-title="2027년 서울 집값 0.5% 오를 때 전셋값 3.7% 뛴다… “하반기 매매가 반..."><span class="tag news">뉴스</span><a href="https://www.segye.com/newsView/20261223507108?OutUrl=naver" target="_blank">2027년 서울 집값 0.5% 오를 때 전셋값 3.7% 뛴다… “하반기 매매가 반...</a></li><li data-title="&quot;내년 전국 집값 하락 전망…서울선 집값·전셋값 동반 상승&quot;"><span class="tag news">뉴스</span><a href="https://www.edaily.co.kr/News/Read?newsId=03712966645681472&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">"내년 전국 집값 하락 전망…서울선 집값·전셋값 동반 상승"</a></li><li data-title="감사 전 재무제표 제출위반 76곳…금감원, 결산 앞두고 주의보"><span class="tag news">뉴스</span><a href="https://www.asiatime.co.kr/article/20261223500085" target="_blank">감사 전 재무제표 제출위반 76곳…금감원, 결산 앞두고 주의보</a></li><li data-title="횡령 방지 내부통제 공시 전면 시행…금감원, 결산 유의사항 안내"><span class="tag news">뉴스</span><a href="https://www.edaily.co.kr/News/Read?newsId=03683446645681472&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">횡령 방지 내부통제 공시 전면 시행…금감원, 결산 유의사항 안내</a></li><li data-title="지금의 정국, 정권 위기 넘어 정치 대전환의 서막 될 수도..."><span class="tag news">뉴스</span><a href="http://www.breaknews.com/1263144" target="_blank">지금의 정국, 정권 위기 넘어 정치 대전환의 서막 될 수도...</a></li><li data-title="주산연 “내년 상반기 서울 집값, 0.5% 하락” 전망… 전세는 年 3.7% 상..."><span class="tag news">뉴스</span><a href="https://www.chosun.com/economy/real_estate/2026/12/23/XJXPZIKTP5EK3O5J7AOPQ2MQ6I/?utm_source=naver&utm_medium=referral&utm_campaign=naver-news" target="_blank">주산연 “내년 상반기 서울 집값, 0.5% 하락” 전망… 전세는 年 3.7% 상...</a></li><li data-title="횡령 예방 활동 공시 전면 확대…“감사 전 재무제표 기한 지켜야”"><span class="tag news">뉴스</span><a href="https://www.sedaily.com/article/20130115?ref=naver" target="_blank">횡령 예방 활동 공시 전면 확대…“감사 전 재무제표 기한 지켜야”</a></li><li data-title="내년 서울 집값 0.5% 오를 때, 전셋값은 3.7% 뛴다…‘2028년이 문제’ ..."><span class="tag news">뉴스</span><a href="https://biz.heraldcorp.com/article/10978444?ref=naver" target="_blank">내년 서울 집값 0.5% 오를 때, 전셋값은 3.7% 뛴다…‘2028년이 문제’ ...</a></li><li data-title="주산연 “내년 서울 집값 상반기 0.5% 내리고 하반기 1% 오른다”"><span class="tag news">뉴스</span><a href="https://biz.chosun.com/real_estate/real_estate_general/2026/12/23/23HBHQHU4VHNLMUMPYHROZ5IUU/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">주산연 “내년 서울 집값 상반기 0.5% 내리고 하반기 1% 오른다”</a></li><li data-title="토지거래허가제 연장, 전월세 대란엔 무대책..실거주·비거주 차별부터..."><span class="tag news">뉴스</span><a href="http://www.breaknews.com/1263148" target="_blank">토지거래허가제 연장, 전월세 대란엔 무대책..실거주·비거주 차별부터...</a></li><li data-title="금감원, 올해 결산부터 기업 횡령 방지책 공시 전면 확대"><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20261223_0003920813" target="_blank">금감원, 올해 결산부터 기업 횡령 방지책 공시 전면 확대</a></li><li data-title="반도체 인프라·수도권 주택이 건설경기 견인…&quot;완만한 회복&quot;"><span class="tag news">뉴스</span><a href="https://www.junggi.co.kr/news/articleView.html?idxno=38971" target="_blank">반도체 인프라·수도권 주택이 건설경기 견인…"완만한 회복"</a></li><li data-title="&quot;횡령 어떻게 막나&quot; 올해부터 내부회계 의무기업 모두 공시"><span class="tag news">뉴스</span><a href="https://www.news1.kr/finance/financial-policy/6396162" target="_blank">"횡령 어떻게 막나" 올해부터 내부회계 의무기업 모두 공시</a></li></ul>
+          </div>
+          <div class="full-view" style="display:none">
+            
+            <div class="dispatch" data-title="우리자산신탁, 부산 해운대2구역 재건축 예비사업시행자 지정…5800세대...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">우리자산신탁, 부산 해운대2구역 재건축 예비사업시행자 지정…5800세대...</p>
+                <p class="d-summary">진출하면서 부동산신탁 사업 포트폴리오 다변화에 나선다. 우리자산신탁은 부산 해운대2구역 통합재건축... 신탁방식 재건축은 부동산신탁회사의 전문성을 활용해 사업계획 수립과 인허가, 자금조달, 시공사 선정 등...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:13
+                  <a href="https://www.polinews.co.kr/news/articleView.html?idxno=751498" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="공공기관 이주 지원금 최대 2510만원·취득세 면제">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">공공기관 이주 지원금 최대 2510만원·취득세 면제</p>
+                <p class="d-summary">전·입학과 협약 기관 임직원 자녀의 자율형 공립고 30% 이내 우선 선발도 추진한다. 정부는 지방정부 및 노동계와 협의를 거쳐 내년 1분기 세부 정주여건 개선방안, 2분기 종전부동산 처리 방안을 후속 발표할 계획이다.</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:12
+                  <a href="http://www.whitepaper.co.kr/news/articleView.html?idxno=270012" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="금감원, 올해 결산 유의사항 안내…횡령 예방책 공시 의무 확대">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">금감원, 올해 결산 유의사항 안내…횡령 예방책 공시 의무 확대</p>
+                <p class="d-summary">한편 금감원은 올해 재무제표 공시 이후 ▲국외 매출·매출채권 회계처리 ▲재고자산 평가손실 인식 ▲투자부동산 회계처리 ▲충당부채 인식·측정과 우발부채 공시 등 4개 분야를 중심으로 심사 대상 기업을 선정할...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:12
+                  <a href="https://www.dailian.co.kr/news/view/1731094/?sc=Naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="신한은행, 무역보험공사·LIG D&A와 방산 금융지원 협약…2040억원 규모 ...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">신한은행, 무역보험공사·LIG D&A와 방산 금융지원 협약…2040억원 규모 ...</p>
+                <p class="d-summary">부동산 담보대출 중심의 자금 공급에서 벗어나 수출기업과 산업 공급망에 대한 금융지원 비중을 확대할 수 있는 사업모델이기 때문이다. 은행 입장에서는 기업대출뿐 아니라 외환거래와 수출입금융, 기업 자금관리 등...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:11
+                  <a href="https://www.polinews.co.kr/news/articleView.html?idxno=751506" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="한국부동산원, 실거래가 공개 보류 최소화 추진… 신고부터 공개까지 절...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">한국부동산원, 실거래가 공개 보류 최소화 추진… 신고부터 공개까지 절...</p>
+                <p class="d-summary">한국부동산원이 부동산 실거래가 공개 보류를 줄이기 위해 거래 신고부터 정보 공개까지 단계별 개선에 나선다. 신고 정보와 건축물대장 등 공적 장부 간 불일치로 공개가 보류되는 사례를 줄이고, 미공개 거래의 재확인...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:10
+                  <a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=331107" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="홍지선 장관 “한은, 이전 몰랐다는 말 사실 아냐…특공 검토 안 해” [...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">홍지선 장관 “한은, 이전 몰랐다는 말 사실 아냐…특공 검토 안 해” [...</p>
+                <p class="d-summary">이전기관의 대규모 종전부동산은 수도권 주택난 해소를 위한 주택공급 택지로 활용하는 방안을 우선... 이전기관의 종전부동산을 활용한 수도권 주택공급 물량은 어느 정도인가. (홍 장관) 1차 이전 때는 종전부지를...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:10
+                  <a href="https://www.etoday.co.kr/news/view/2664519" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="이지스자산운용, 임직원 대상 생성형 AI 교육 진행">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">이지스자산운용, 임직원 대상 생성형 AI 교육 진행</p>
+                <p class="d-summary">2025년 하반기 만든 사내 학습회에서는 여러 부서 구성원이 모여 AI로 상업용 부동산 재무모델 웹앱을 구현하는 과제를 수행하기도 했다. 사내 지식공유 프로그램 '이지스뷰(IGIS VIEW)'에서도 올해 AI 관련 강연을 세...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:10
+                  <a href="https://www.cstimes.com/news/articleView.html?idxno=733124" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="내년 전국 집값 0.6% 하락·서울 0.5% 상승 전망...전셋값은 오름세 지속">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">내년 전국 집값 0.6% 하락·서울 0.5% 상승 전망...전셋값은 오름세 지속</p>
+                <p class="d-summary">반면 주택담보대출 금리 상승과 강력한 대출 규제, 부동산 관련 세제 강화 등은 주택가격 상승을 억제하는... 연구원은 실거주 1주택 중심의 부동산 정책이 민간 전월세 매물 감소와 주택 공급 위축, 주거 이동의 유연성...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:10
+                  <a href="https://www.m-economynews.com/news/article.html?no=74746" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="李대통령 &quot;전월세 씨 안 말랐다&quot; vs 국힘 &quot;완전 딴 세상 사나, 문제는 가...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">李대통령 "전월세 씨 안 말랐다" vs 국힘 "완전 딴 세상 사나, 문제는 가...</p>
+                <p class="d-summary">것에 "부동산 문제에 대해 완전히 딴 세상에 살고 있다"고 비판했다. 정점식 원내대표는 이날 오전 국회에서... 또한 "한국부동산원에 따르면 올해 들어 이달 14일까지 서울 아파트 전셋값이 9.85% 올라 지난해 같은 기간...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:09
+                  <a href="http://www.joseilbo.com/news/news_read.php?uid=582465&class=32&grp=" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="대출 0.6% 늘었는데 연체 44.7% 폭증…자영업자 ‘빨간불’">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">대출 0.6% 늘었는데 연체 44.7% 폭증…자영업자 ‘빨간불’</p>
+                <p class="d-summary">업종별로는 부동산업의 부실 확대가 두드러졌다. 부동산업 개인사업자 대출 연체잔액은 지난해 말 3259억원에서 올해 11월 말 6826억원으로 109.4% 급증했다. 같은 기간 대출잔액은 오히려 0.4% 감소했지만 연체액은 두 배...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:08
+                  <a href="https://www.ekn.kr/web/view.php?key=20261223023377003" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="양양군, 의기양양 커뮤니티복합센터 건립 본격화…설계 당선작 확정">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">양양군, 의기양양 커뮤니티복합센터 건립 본격화…설계 당선작 확정</p>
+                <p class="d-summary">한국부동산원 공공건축지원센터에 위탁해 진행한 이번 공모에는 89개 업체가 참가 등록했으며, 27개 업체가 최종 작품을 제출했다. 농촌협약사업의 핵심 시설인 커뮤니티복합센터는 양양읍 서문리 기존 양양문화원과...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:08
+                  <a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5098508" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="'굿파트너2' 박태수의 의미심장한 귀띔">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">'굿파트너2' 박태수의 의미심장한 귀띔</p>
+                <p class="d-summary">이날 차은경은 결혼정보회사를 통해 만난 남성 이대준에게 부동산 구입 명목으로 2억 원을 건넸다가 임신 중 연락이 두절된 여성의 사건을 무료로 맡았다. 박태수와 김석훈이 상대측 변호인으로 나선 가운데 강혜성...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:08
+                  <a href="https://www.topstarnews.net/news/articleView.html?idxno=16307656" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="대구 경제계, 2차 공공기관 이전 &quot;환영…경제 회복 기대&quot;">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">대구 경제계, 2차 공공기관 이전 "환영…경제 회복 기대"</p>
+                <p class="d-summary">앞서 2005년 1차 이전 공공기관 중 대구 이전 기관은 한국산업기술기획평가원과 한국산업단지공단, 신용보증기금, 한국지능정보사회진흥원, 한국교육학술진흥원, 한국부동산원, 한국사학진흥재단, 중앙병역판정검사소...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:07
+                  <a href="https://www.news1.kr/local/daegu-gyeongbuk/6396446" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="14년 이어온 재능기부… 한국재능기부협회, 76번째 나눔">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">14년 이어온 재능기부… 한국재능기부협회, 76번째 나눔</p>
+                <p class="d-summary">리얼부동산중개법인 대표이사 ▲이종현 전 늘푸른치과의원 원장 ▲김상현 인천신지식인연합회 수석부회장 ▲정현호 써드베이스 대표이사 ▲윤승호(운수업) ▲남창우 마음이부자인집 대표 ▲나영봉 한국문예작가회...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:04
+                  <a href="https://www.newscj.com/news/articleView.html?idxno=3459891" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="한은 &quot;기준금리 0.75%p 인상 시 2년 뒤 서울 아파트값 11.3% 하락&quot;">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">한은 "기준금리 0.75%p 인상 시 2년 뒤 서울 아파트값 11.3% 하락"</p>
+                <p class="d-summary">금리 인상 초기에는 부동산을 중심으로 자산가격이 먼저 조정되고, 이후 가계를 중심으로 신용 부문의... 한은은 올해 세 차례의 기준금리 인상에 정부의 가계부채 관리 기조와 잇따른 부동산 대책이 더해지면서 금융...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:04
+                  <a href="https://www.youthdaily.co.kr/news/article.html?no=231567" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="공공기관 떠난 땅에 집 짓는다…공급 예정지 5곳 먼저 옮겨[공공기관 이...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">공공기관 떠난 땅에 집 짓는다…공급 예정지 5곳 먼저 옮겨[공공기관 이...</p>
+                <p class="d-summary">종전부동산 활용 방안과 관련해 "규모가 큰 부지에 대해서는 수도권 주택난을 해결하기 위한 주택공급... 정부는 종전부동산을 매각한 뒤 주택공급 부지로 활용하거나 공공리츠에 출자하는 등 다양한 방식을 검토해...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:04
+                  <a href="https://www.newsis.com/view/NISX20261223_0003921042" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="우리자산신탁, 부산 해운대 5800가구 통합재건축 본격화">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">우리자산신탁, 부산 해운대 5800가구 통합재건축 본격화</p>
+                <p class="d-summary">한편, 2000년 설립된 우리자산신탁은 2019년 우리금융그룹에 편입된 부동산신탁 전문회사다. 차입형·관리형 토지신탁을 비롯해 담보신탁, 관리신탁, 처분신탁 등 다양한 부동산신탁 사업을 영위하고 있다. 2021년에는...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:04
+                  <a href="https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065581982137846" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="2027년 서울 집값 0.5% 오를 때 전셋값 3.7% 뛴다… “하반기 매매가 반...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">2027년 서울 집값 0.5% 오를 때 전셋값 3.7% 뛴다… “하반기 매매가 반...</p>
+                <p class="d-summary">지난 21일 서울 시내 한 부동산의 매매정보. 뉴스1 서종대 주산연 원장은 이날 높은 월세 부담에 부모와 함께 살며 독립을 미루는 청년층을 예로 들며 잠재적인 주택 수요가 쌓이고 있다고 진단했다. 서 원장은 “굉장한...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:04
+                  <a href="https://www.segye.com/newsView/20261223507108?OutUrl=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="&quot;내년 전국 집값 하락 전망…서울선 집값·전셋값 동반 상승&quot;">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">"내년 전국 집값 하락 전망…서울선 집값·전셋값 동반 상승"</p>
+                <p class="d-summary">서울 서초구 한 부동산에 매물이 표시돼 있다. (사진=이영훈 기자) 주택산업연구원은 23일 대한상공회의소에서 기자간담회를 열고 이 같은 내용을 담은 ‘2027년 주택시장 전망과 정책방향’을 발표했다. 주산연은 내년...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:03
+                  <a href="https://www.edaily.co.kr/News/Read?newsId=03712966645681472&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="감사 전 재무제표 제출위반 76곳…금감원, 결산 앞두고 주의보">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">감사 전 재무제표 제출위반 76곳…금감원, 결산 앞두고 주의보</p>
+                <p class="d-summary">대상은 △국외 매출·매출채권 회계처리 △재고자산 평가손실 인식의 적정성 △투자부동산 회계처리 △충당부채의 인식·측정과 우발부채 공시다. 금감원 관계자는 "기업은 자체 결산 능력을 높여 경영진 책임 아래...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:02
+                  <a href="https://www.asiatime.co.kr/article/20261223500085" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="횡령 방지 내부통제 공시 전면 시행…금감원, 결산 유의사항 안내">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">횡령 방지 내부통제 공시 전면 시행…금감원, 결산 유의사항 안내</p>
+                <p class="d-summary">앞서 금감원은 지난 6월 올해 재무제표 중점심사 대상으로 △국외 매출·매출채권 회계처리 △재고자산 평가손실 인식의 적정성 △투자부동산 회계처리 △충당부채의 인식·측정과 우발부채 공시 등 4개 회계이슈를...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:02
+                  <a href="https://www.edaily.co.kr/News/Read?newsId=03683446645681472&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="지금의 정국, 정권 위기 넘어 정치 대전환의 서막 될 수도...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">지금의 정국, 정권 위기 넘어 정치 대전환의 서막 될 수도...</p>
+                <p class="d-summary">고환율·고물가가 장기화되고 부동산과 일자리 문제가 악화되는 가운데 국가채무 증가, 기업 투자 위축, 자영업자의 폐업이 이어진다면 국민의 인내심에도 한계가...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:02
+                  <a href="http://www.breaknews.com/1263144" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="주산연 “내년 상반기 서울 집값, 0.5% 하락” 전망… 전세는 年 3.7% 상...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">주산연 “내년 상반기 서울 집값, 0.5% 하락” 전망… 전세는 年 3.7% 상...</p>
+                <p class="d-summary">매년 다음 해 부동산 전망을 발표하는 3대 연구원(한국건설산업연구원·대한건설정책연구원·주택산업연구원) 중 유일한 집값 하락 전망이다. 주택산업연구원이 23일 ‘2027년 주택시장 전망과 정책방향’을 발표했다. 3대...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:01
+                  <a href="https://www.chosun.com/economy/real_estate/2026/12/23/XJXPZIKTP5EK3O5J7AOPQ2MQ6I/?utm_source=naver&utm_medium=referral&utm_campaign=naver-news" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="횡령 예방 활동 공시 전면 확대…“감사 전 재무제표 기한 지켜야”">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">횡령 예방 활동 공시 전면 확대…“감사 전 재무제표 기한 지켜야”</p>
+                <p class="d-summary">금감원은 국외 매출·매출채권 회계처리, 재고자산 평가손실 인식의 적정성, 투자부동산 회계처리, 충당부채의 인식·측정과 우발부채 공시 등을 4대 중점 점검 대상으로 꼽았다. 과거 회계오류를 발견한 기업은 신속...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:01
+                  <a href="https://www.sedaily.com/article/20130115?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="내년 서울 집값 0.5% 오를 때, 전셋값은 3.7% 뛴다…‘2028년이 문제’ ...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">내년 서울 집값 0.5% 오를 때, 전셋값은 3.7% 뛴다…‘2028년이 문제’ ...</p>
+                <p class="d-summary">여기에 대출 규제와 양도소득세 중과·장기보유특별공제 개편·종합부동산세 강화 기조 등이 집값 상승을 억제하는 요인으로 작용할 것이라 설명했다. 반면 높은 경제성장률과 시중 유동성 확대, 주택 수요 증가, 공급...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:01
+                  <a href="https://biz.heraldcorp.com/article/10978444?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="주산연 “내년 서울 집값 상반기 0.5% 내리고 하반기 1% 오른다”">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">주산연 “내년 서울 집값 상반기 0.5% 내리고 하반기 1% 오른다”</p>
+                <p class="d-summary">서 원장은 정부의 부동산 프로젝트파이낸싱(PF) 지원책에도 민간 부동산 개발업체들이 자금 조달에 어려움을 겪고 있다고 지적했다. 그러면서 “택지의 절반가량이라도 민간에 다시 공급하고, 개인·기업 신용과 절연된...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:01
+                  <a href="https://biz.chosun.com/real_estate/real_estate_general/2026/12/23/23HBHQHU4VHNLMUMPYHROZ5IUU/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="토지거래허가제 연장, 전월세 대란엔 무대책..실거주·비거주 차별부터...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">토지거래허가제 연장, 전월세 대란엔 무대책..실거주·비거주 차별부터...</p>
+                <p class="d-summary">토허제 연장은 이재명 정부 부동산 정책의 목표가 강남집값 때려잡기에 있을 뿐... 서민을 위하는 정부라면 당연히 부동산정책의 최우선순위를 전월세 문제에 둬야...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:00
+                  <a href="http://www.breaknews.com/1263148" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="금감원, 올해 결산부터 기업 횡령 방지책 공시 전면 확대">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">금감원, 올해 결산부터 기업 횡령 방지책 공시 전면 확대</p>
+                <p class="d-summary">중점 심사 대상은 ▲국외 매출·매출채권 회계처리 ▲재고자산 평가손실 인식의 적정성 ▲투자부동산 회계처리 ▲충당부채 인식·측정과 우발부채 공시 등이다. 금감원은 기업과 외부감사인이 결산과 감사업무를 수행할...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:00
+                  <a href="https://www.newsis.com/view/NISX20261223_0003920813" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="반도체 인프라·수도권 주택이 건설경기 견인…&quot;완만한 회복&quot;">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">반도체 인프라·수도권 주택이 건설경기 견인…"완만한 회복"</p>
+                <p class="d-summary">금리 상승은 주택 수요를 위축시키고 부동산 프로젝트파이낸싱(PF) 조달비용을 높일 수 있다. 개별 사업장의 분양성과 사업성에 따라 자금조달 여건도 차별화될 전망이다. 한국기업평가는 2027년 건설투자가 주택과...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:00
+                  <a href="https://www.junggi.co.kr/news/articleView.html?idxno=38971" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="&quot;횡령 어떻게 막나&quot; 올해부터 내부회계 의무기업 모두 공시">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">"횡령 어떻게 막나" 올해부터 내부회계 의무기업 모두 공시</p>
+                <p class="d-summary">평가손실 △투자부동산 회계처리 △충당부채 인식·측정과 우발부채 공시 등 4가지를 제시했다. 해외 거래의 수익 인식과 매출채권 손실충당금, 원자재 가격 변동 등에 따른 재고 평가, 부동산 보유 목적에 맞는 분류, 소송...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-23 12:00
+                  <a href="https://www.news1.kr/finance/financial-policy/6396162" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <p class="empty">오늘 수집된 공시가 없습니다.</p>
+          </div>
+        </div>
+        
+  <div class="archive">
+    <a class="today-link" href="/daily-briefing/index.html">오늘 리포트로 돌아가기</a>
+    &nbsp;|&nbsp;
+    <label for="dateSelect">다른 날짜 선택: </label>
+    <select id="dateSelect" onchange="if(this.value) window.location.href = this.value;">
+      <option value="/daily-briefing/index.html">오늘 · 2026-12-23</option><option value="/daily-briefing/archive/2026-12-22.html">2026-12-22</option><option value="/daily-briefing/archive/2026-12-21.html">2026-12-21</option><option value="/daily-briefing/archive/2026-12-20.html">2026-12-20</option><option value="/daily-briefing/archive/2026-12-19.html">2026-12-19</option><option value="/daily-briefing/archive/2026-12-18.html">2026-12-18</option><option value="/daily-briefing/archive/2026-12-17.html">2026-12-17</option><option value="/daily-briefing/archive/2026-12-16.html">2026-12-16</option><option value="/daily-briefing/archive/2026-12-14.html">2026-12-14</option><option value="/daily-briefing/archive/2026-12-13.html">2026-12-13</option><option value="/daily-briefing/archive/2026-12-12.html">2026-12-12</option><option value="/daily-briefing/archive/2026-12-11.html">2026-12-11</option><option value="/daily-briefing/archive/2026-12-10.html">2026-12-10</option><option value="/daily-briefing/archive/2026-12-09.html">2026-12-09</option><option value="/daily-briefing/archive/2026-12-08.html">2026-12-08</option><option value="/daily-briefing/archive/2026-12-07.html">2026-12-07</option><option value="/daily-briefing/archive/2026-12-06.html">2026-12-06</option><option value="/daily-briefing/archive/2026-12-05.html">2026-12-05</option><option value="/daily-briefing/archive/2026-12-04.html">2026-12-04</option><option value="/daily-briefing/archive/2026-12-03.html">2026-12-03</option><option value="/daily-briefing/archive/2026-12-01.html">2026-12-01</option><option value="/daily-briefing/archive/2026-11-30.html">2026-11-30</option><option value="/daily-briefing/archive/2026-11-29.html">2026-11-29</option><option value="/daily-briefing/archive/2026-11-28.html">2026-11-28</option><option value="/daily-briefing/archive/2026-11-27.html">2026-11-27</option><option value="/daily-briefing/archive/2026-11-26.html">2026-11-26</option><option value="/daily-briefing/archive/2026-11-25.html">2026-11-25</option><option value="/daily-briefing/archive/2026-11-24.html">2026-11-24</option><option value="/daily-briefing/archive/2026-11-23.html">2026-11-23</option><option value="/daily-briefing/archive/2026-11-22.html">2026-11-22</option><option value="/daily-briefing/archive/2026-11-21.html">2026-11-21</option><option value="/daily-briefing/archive/2026-11-20.html">2026-11-20</option><option value="/daily-briefing/archive/2026-11-19.html">2026-11-19</option><option value="/daily-briefing/archive/2026-11-18.html">2026-11-18</option><option value="/daily-briefing/archive/2026-11-17.html">2026-11-17</option><option value="/daily-briefing/archive/2026-11-16.html">2026-11-16</option><option value="/daily-briefing/archive/2026-11-15.html">2026-11-15</option><option value="/daily-briefing/archive/2026-11-14.html">2026-11-14</option><option value="/daily-briefing/archive/2026-11-13.html">2026-11-13</option><option value="/daily-briefing/archive/2026-11-12.html">2026-11-12</option><option value="/daily-briefing/archive/2026-11-11.html">2026-11-11</option><option value="/daily-briefing/archive/2026-11-10.html">2026-11-10</option><option value="/daily-briefing/archive/2026-11-09.html">2026-11-09</option><option value="/daily-briefing/archive/2026-11-08.html">2026-11-08</option><option value="/daily-briefing/archive/2026-11-07.html">2026-11-07</option><option value="/daily-briefing/archive/2026-11-06.html">2026-11-06</option><option value="/daily-briefing/archive/2026-11-05.html">2026-11-05</option><option value="/daily-briefing/archive/2026-11-04.html">2026-11-04</option><option value="/daily-briefing/archive/2026-11-03.html">2026-11-03</option><option value="/daily-briefing/archive/2026-11-02.html">2026-11-02</option><option value="/daily-briefing/archive/2026-11-01.html">2026-11-01</option><option value="/daily-briefing/archive/2026-10-31.html">2026-10-31</option><option value="/daily-briefing/archive/2026-10-30.html">2026-10-30</option><option value="/daily-briefing/archive/2026-10-29.html">2026-10-29</option><option value="/daily-briefing/archive/2026-10-28.html">2026-10-28</option><option value="/daily-briefing/archive/2026-10-27.html">2026-10-27</option><option value="/daily-briefing/archive/2026-10-26.html">2026-10-26</option><option value="/daily-briefing/archive/2026-10-25.html">2026-10-25</option><option value="/daily-briefing/archive/2026-10-24.html">2026-10-24</option><option value="/daily-briefing/archive/2026-10-23.html">2026-10-23</option><option value="/daily-briefing/archive/2026-10-22.html">2026-10-22</option><option value="/daily-briefing/archive/2026-10-21.html">2026-10-21</option><option value="/daily-briefing/archive/2026-10-20.html">2026-10-20</option><option value="/daily-briefing/archive/2026-10-19.html">2026-10-19</option><option value="/daily-briefing/archive/2026-10-18.html">2026-10-18</option><option value="/daily-briefing/archive/2026-10-17.html">2026-10-17</option><option value="/daily-briefing/archive/2026-10-16.html">2026-10-16</option><option value="/daily-briefing/archive/2026-10-15.html">2026-10-15</option><option value="/daily-briefing/archive/2026-10-14.html">2026-10-14</option><option value="/daily-briefing/archive/2026-10-13.html">2026-10-13</option><option value="/daily-briefing/archive/2026-10-12.html">2026-10-12</option><option value="/daily-briefing/archive/2026-10-11.html">2026-10-11</option><option value="/daily-briefing/archive/2026-10-10.html">2026-10-10</option><option value="/daily-briefing/archive/2026-10-09.html">2026-10-09</option><option value="/daily-briefing/archive/2026-10-08.html">2026-10-08</option><option value="/daily-briefing/archive/2026-10-07.html">2026-10-07</option><option value="/daily-briefing/archive/2026-10-06.html">2026-10-06</option><option value="/daily-briefing/archive/2026-10-05.html">2026-10-05</option><option value="/daily-briefing/archive/2026-10-04.html">2026-10-04</option><option value="/daily-briefing/archive/2026-10-03.html">2026-10-03</option><option value="/daily-briefing/archive/2026-10-02.html">2026-10-02</option><option value="/daily-briefing/archive/2026-10-01.html">2026-10-01</option><option value="/daily-briefing/archive/2026-09-30.html">2026-09-30</option><option value="/daily-briefing/archive/2026-09-29.html">2026-09-29</option><option value="/daily-briefing/archive/2026-09-28.html">2026-09-28</option><option value="/daily-briefing/archive/2026-09-27.html">2026-09-27</option><option value="/daily-briefing/archive/2026-09-26.html">2026-09-26</option><option value="/daily-briefing/archive/2026-09-25.html">2026-09-25</option><option value="/daily-briefing/archive/2026-09-24.html">2026-09-24</option><option value="/daily-briefing/archive/2026-09-23.html">2026-09-23</option><option value="/daily-briefing/archive/2026-09-22.html">2026-09-22</option><option value="/daily-briefing/archive/2026-09-21.html">2026-09-21</option><option value="/daily-briefing/archive/2026-09-20.html">2026-09-20</option><option value="/daily-briefing/archive/2026-09-19.html">2026-09-19</option><option value="/daily-briefing/archive/2026-09-18.html">2026-09-18</option><option value="/daily-briefing/archive/2026-09-17.html">2026-09-17</option><option value="/daily-briefing/archive/2026-09-16.html">2026-09-16</option><option value="/daily-briefing/archive/2026-09-15.html">2026-09-15</option><option value="/daily-briefing/archive/2026-09-14.html">2026-09-14</option><option value="/daily-briefing/archive/2026-09-13.html">2026-09-13</option><option value="/daily-briefing/archive/2026-09-12.html">2026-09-12</option><option value="/daily-briefing/archive/2026-09-11.html">2026-09-11</option><option value="/daily-briefing/archive/2026-09-10.html">2026-09-10</option><option value="/daily-briefing/archive/2026-09-09.html">2026-09-09</option><option value="/daily-briefing/archive/2026-09-08.html">2026-09-08</option><option value="/daily-briefing/archive/2026-09-07.html">2026-09-07</option><option value="/daily-briefing/archive/2026-09-06.html">2026-09-06</option><option value="/daily-briefing/archive/2026-09-05.html">2026-09-05</option><option value="/daily-briefing/archive/2026-09-04.html">2026-09-04</option><option value="/daily-briefing/archive/2026-09-03.html">2026-09-03</option><option value="/daily-briefing/archive/2026-09-02.html">2026-09-02</option><option value="/daily-briefing/archive/2026-09-01.html">2026-09-01</option><option value="/daily-briefing/archive/2026-08-31.html">2026-08-31</option><option value="/daily-briefing/archive/2026-08-30.html">2026-08-30</option><option value="/daily-briefing/archive/2026-08-29.html">2026-08-29</option><option value="/daily-briefing/archive/2026-08-28.html">2026-08-28</option><option value="/daily-briefing/archive/2026-08-27.html">2026-08-27</option><option value="/daily-briefing/archive/2026-08-26.html">2026-08-26</option><option value="/daily-briefing/archive/2026-08-25.html">2026-08-25</option><option value="/daily-briefing/archive/2026-08-24.html">2026-08-24</option><option value="/daily-briefing/archive/2026-08-23.html">2026-08-23</option><option value="/daily-briefing/archive/2026-08-22.html">2026-08-22</option><option value="/daily-briefing/archive/2026-08-21.html">2026-08-21</option><option value="/daily-briefing/archive/2026-08-20.html">2026-08-20</option><option value="/daily-briefing/archive/2026-08-19.html">2026-08-19</option><option value="/daily-briefing/archive/2026-08-18.html">2026-08-18</option><option value="/daily-briefing/archive/2026-08-17.html">2026-08-17</option><option value="/daily-briefing/archive/2026-08-16.html">2026-08-16</option><option value="/daily-briefing/archive/2026-08-15.html">2026-08-15</option><option value="/daily-briefing/archive/2026-08-14.html">2026-08-14</option><option value="/daily-briefing/archive/2026-08-13.html">2026-08-13</option><option value="/daily-briefing/archive/2026-08-12.html">2026-08-12</option><option value="/daily-briefing/archive/2026-08-11.html">2026-08-11</option><option value="/daily-briefing/archive/2026-08-10.html">2026-08-10</option><option value="/daily-briefing/archive/2026-08-09.html">2026-08-09</option><option value="/daily-briefing/archive/2026-08-08.html">2026-08-08</option><option value="/daily-briefing/archive/2026-08-07.html">2026-08-07</option><option value="/daily-briefing/archive/2026-08-06.html">2026-08-06</option><option value="/daily-briefing/archive/2026-08-05.html">2026-08-05</option><option value="/daily-briefing/archive/2026-08-04.html">2026-08-04</option><option value="/daily-briefing/archive/2026-08-03.html">2026-08-03</option><option value="/daily-briefing/archive/2026-08-02.html">2026-08-02</option><option value="/daily-briefing/archive/2026-08-01.html">2026-08-01</option><option value="/daily-briefing/archive/2026-07-31.html">2026-07-31</option><option value="/daily-briefing/archive/2026-07-30.html">2026-07-30</option><option value="/daily-briefing/archive/2026-07-29.html">2026-07-29</option><option value="/daily-briefing/archive/2026-07-28.html">2026-07-28</option><option value="/daily-briefing/archive/2026-07-27.html">2026-07-27</option><option value="/daily-briefing/archive/2026-07-26.html">2026-07-26</option><option value="/daily-briefing/archive/2026-07-25.html">2026-07-25</option><option value="/daily-briefing/archive/2026-07-24.html">2026-07-24</option><option value="/daily-briefing/archive/2026-07-23.html">2026-07-23</option><option value="/daily-briefing/archive/2026-07-22.html">2026-07-22</option><option value="/daily-briefing/archive/2026-07-21.html">2026-07-21</option><option value="/daily-briefing/archive/2026-07-20.html">2026-07-20</option><option value="/daily-briefing/archive/2026-07-19.html">2026-07-19</option><option value="/daily-briefing/archive/2026-07-18.html">2026-07-18</option><option value="/daily-briefing/archive/2026-07-17.html">2026-07-17</option><option value="/daily-briefing/archive/2026-07-16.html">2026-07-16</option><option value="/daily-briefing/archive/2026-07-15.html">2026-07-15</option><option value="/daily-briefing/archive/2026-07-14.html">2026-07-14</option><option value="/daily-briefing/archive/2026-07-13.html">2026-07-13</option><option value="/daily-briefing/archive/2026-07-12.html">2026-07-12</option><option value="/daily-briefing/archive/2026-07-11.html">2026-07-11</option><option value="/daily-briefing/archive/2026-07-10.html">2026-07-10</option><option value="/daily-briefing/archive/2026-07-09.html">2026-07-09</option><option value="/daily-briefing/archive/2026-07-08.html">2026-07-08</option><option value="/daily-briefing/archive/2026-07-07.html">2026-07-07</option>
+    </select>
+  </div>
+</div>
+<script>
+function showTab(kw) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.kw === kw));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.kw === kw));
+  document.getElementById('search').value = '';
+  filterItems();
+}
+function showView(kw, view) {
+  const panel = document.querySelector('.tab-panel[data-kw="' + kw + '"]');
+  panel.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  panel.querySelector('.summary-view').style.display = view === 'summary' ? 'block' : 'none';
+  panel.querySelector('.full-view').style.display = view === 'full' ? 'block' : 'none';
+  panel.querySelector('.report-view').style.display = view === 'report' ? 'block' : 'none';
+}
+function filterItems() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.tab-panel.active [data-title]').forEach(el => {
+    const match = el.dataset.title.toLowerCase().includes(q);
+    el.style.display = match ? '' : 'none';
+  });
+}
+function requestKeyword(action) {
+  const kw = document.getElementById('kw-input').value.trim();
+  if (!kw) { alert('키워드를 입력해주세요.'); return; }
+  const title = encodeURIComponent(action + ': ' + kw);
+  const url = 'https://github.com/dhur3/daily-briefing/issues/new?title=' + title;
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
