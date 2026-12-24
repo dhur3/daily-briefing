@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>오늘의 부동산 뉴스 — 2026-12-24</title>
+<style>
+body { margin:0; background:#101B24; color:#EDE7D8; font-family: sans-serif; }
+.desk { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+h1 { font-size: 24px; border-bottom: 2px solid #EDE7D8; padding-bottom: 12px; margin-bottom: 18px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 14px; }
+.tab-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8;
+  padding:8px 14px; border-radius:20px; font-size:13.5px; cursor:pointer; }
+.tab-btn.active { background:#C99A3D; color:#16232E; border-color:#C99A3D; font-weight:600; }
+.search-row { margin-bottom: 22px; }
+.search-row input { width:100%; box-sizing:border-box; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:10px 12px; border-radius:6px; font-size:14px; }
+.kw-manage { display:flex; gap:8px; margin-bottom: 26px; flex-wrap:wrap; }
+.kw-manage input { flex:1; min-width:160px; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:9px 12px; border-radius:6px; font-size:13.5px; }
+.kw-manage button { border:none; border-radius:6px; padding:9px 14px; font-size:13px; cursor:pointer; }
+.kw-manage .add-btn { background:#5B8DBE; color:#16232E; }
+.kw-manage .remove-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8; }
+.kw-manage-note { font-size:11.5px; color:#5F5E5A; margin: -18px 0 24px; }
+.view-toggle { display:flex; gap:8px; margin: 6px 0 18px; }
+.view-toggle button { background: transparent; border:1px solid rgba(237,231,216,0.25); color:#93A4AF;
+  padding:6px 12px; border-radius:14px; font-size:12.5px; cursor:pointer; }
+.view-toggle button.active { color:#EDE7D8; border-color:#5B8DBE; }
+.report-box { background: rgba(201,154,61,0.1); border-left:3px solid #C99A3D; padding:16px 18px;
+  font-size:14.5px; line-height:1.8; white-space:pre-wrap; }
+.summary-list { list-style:none; padding:0; margin:0; }
+.summary-list li { padding:9px 0; border-top:1px solid rgba(237,231,216,0.1); font-size:13.5px; }
+.summary-list .tag { display:inline-block; width:34px; font-size:10.5px; color:#16232E; text-align:center;
+  border-radius:2px; margin-right:8px; }
+.summary-list .tag.news { background:#B5D4F4; }
+.summary-list .tag.disclosure { background:#FAC775; }
+.summary-list a { color:#EDE7D8; text-decoration:none; }
+.summary-list a:hover { color:#5B8DBE; }
+.dispatch { display:flex; gap:14px; padding:14px 0; border-top:1px solid rgba(237,231,216,0.12); }
+.stamp { flex-shrink:0; width:56px; text-align:center; font-size:11px; padding:4px 2px; border-radius:2px; color:#16232E; }
+.stamp.news { background:#B5D4F4; }
+.stamp.disclosure { background:#FAC775; }
+.d-title { font-weight:600; margin:0 0 4px; }
+.d-summary { font-size:13.5px; color:#C7CDD1; margin:0 0 6px; }
+.d-meta { font-size:12px; color:#93A4AF; }
+.d-meta a { color:#5B8DBE; margin-left:8px; }
+.empty { color:#93A4AF; font-size:14px; }
+.archive { margin-top:40px; font-size:13px; color:#93A4AF; }
+.archive a { color:#5B8DBE; margin-right:10px; }
+.archive .today-link { color:#C99A3D; font-weight:600; }
+.archive select { background:#16232E; color:#EDE7D8; border:1px solid rgba(237,231,216,0.25);
+  border-radius:6px; padding:6px 10px; font-size:13px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+</style>
+</head>
+<body>
+<div class="desk">
+  <h1>오늘의 부동산 뉴스 — 2026-12-24</h1>
+  <div class="tabs"><button class="tab-btn active" data-kw="부동산" onclick="showTab(this.dataset.kw)">부동산</button></div>
+  <div class="kw-manage">
+    <input id="kw-input" placeholder="키워드 입력 (예: 삼성전자)">
+    <button class="add-btn" onclick="requestKeyword('add')">추가 요청</button>
+    <button class="remove-btn" onclick="requestKeyword('remove')">삭제 요청</button>
+  </div>
+  <p class="kw-manage-note">버튼을 누르면 GitHub 이슈 작성 화면이 열립니다. 거기서 "Submit new issue"만 누르면 자동으로 반영돼요 (GitHub 로그인 필요).</p>
+  <div class="search-row"><input id="search" placeholder="제목으로 검색..." oninput="filterItems()"></div>
+  
+        <div class="tab-panel active" data-kw="부동산">
+          <div class="view-toggle">
+            <button data-view="report" onclick="showView('부동산','report')">데일리 리포트</button>
+            <button class="active" data-view="summary" onclick="showView('부동산','summary')">간단 요약 보기</button>
+            <button data-view="full" onclick="showView('부동산','full')">전체 원문 목록</button>
+          </div>
+          <div class="report-view" style="display:none">
+            <p class="empty">데일리 리포트(AI 요약)를 쓰려면 저장소 Secrets에 ANTHROPIC_API_KEY를 등록해주세요.</p>
+          </div>
+          <div class="summary-view">
+            <ul class="summary-list"><li data-title="자산 불평등 영향 94%는 '부동산'…청년층 순자산 격차 58배"><span class="tag news">뉴스</span><a href="https://www.youthdaily.co.kr/news/article.html?no=231630" target="_blank">자산 불평등 영향 94%는 '부동산'…청년층 순자산 격차 58배</a></li><li data-title="울산시, 내년 불법행위감시단 연중 운영…3120곳 점검"><span class="tag news">뉴스</span><a href="https://www.metroseoul.co.kr/article/20261223501138" target="_blank">울산시, 내년 불법행위감시단 연중 운영…3120곳 점검</a></li><li data-title="공공기관 174곳 지방행…수도권 '알짜부지' 주택공급 카드로 급부상"><span class="tag news">뉴스</span><a href="https://www.newsway.co.kr/news/view?ud=2026122412021744331" target="_blank">공공기관 174곳 지방행…수도권 '알짜부지' 주택공급 카드로 급부상</a></li><li data-title="상위 10%에 순자산 절반 가까이 쏠렸다⋯하위 40% 몫은 4.9%에 불과"><span class="tag news">뉴스</span><a href="https://www.etoday.co.kr/news/view/2665031" target="_blank">상위 10%에 순자산 절반 가까이 쏠렸다⋯하위 40% 몫은 4.9%에 불과</a></li><li data-title="26% &quot;조희대 탄핵 기각해야&quot;... 李 지지율 7%p 급락'취임 후 최저'"><span class="tag news">뉴스</span><a href="https://www.hidomin.com/news/articleView.html?idxno=735281" target="_blank">26% "조희대 탄핵 기각해야"... 李 지지율 7%p 급락'취임 후 최저'</a></li><li data-title="소비심리 석 달째 뒷걸음…9개월 만에 확 꺾인 '이 기대'"><span class="tag news">뉴스</span><a href="https://biz.sbs.co.kr/article_hub/20000354877?division=NAVER" target="_blank">소비심리 석 달째 뒷걸음…9개월 만에 확 꺾인 '이 기대'</a></li><li data-title="“세제 바꾸고 철도 뚫고”…민선 9기 경기도, 출범 6개월 만에 승부수..."><span class="tag news">뉴스</span><a href="https://www.asiatoday.co.kr/kn/view.php?key=20261224010010118" target="_blank">“세제 바꾸고 철도 뚫고”…민선 9기 경기도, 출범 6개월 만에 승부수...</a></li><li data-title="은퇴 1년 뒤, 생활비 10% 줄어 160만원…식비는 늘고 교통·통신비는 줄..."><span class="tag news">뉴스</span><a href="https://www.edaily.co.kr/News/Read?newsId=03598166645681800&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">은퇴 1년 뒤, 생활비 10% 줄어 160만원…식비는 늘고 교통·통신비는 줄...</a></li><li data-title="상위 10%가 순자산 46.1% 차지…자산불평등 키운 부동산"><span class="tag news">뉴스</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4451221" target="_blank">상위 10%가 순자산 46.1% 차지…자산불평등 키운 부동산</a></li><li data-title="민선 9기 경기도 출범 6개월…재정위기 극복·교통혁신·미래산업 육성..."><span class="tag news">뉴스</span><a href="http://www.econonews.co.kr/news/articleView.html?idxno=449153" target="_blank">민선 9기 경기도 출범 6개월…재정위기 극복·교통혁신·미래산업 육성...</a></li><li data-title="2026년 하반기 국세청 적극행정 우수공무원 및 우수사례"><span class="tag news">뉴스</span><a href="https://www.intn.co.kr/news/articleView.html?idxno=3001240" target="_blank">2026년 하반기 국세청 적극행정 우수공무원 및 우수사례</a></li><li data-title="보령, 30년 넘은 원남동 사옥 떠나나…'이전설' 솔솔"><span class="tag news">뉴스</span><a href="https://www.dailypharm.com/user/news/346059?REFERER=NP" target="_blank">보령, 30년 넘은 원남동 사옥 떠나나…'이전설' 솔솔</a></li><li data-title="청년가구 순자산 격차 59배…혼인·주택 보유율도 양극화"><span class="tag news">뉴스</span><a href="https://www.ajunews.com/view/20261224112128846" target="_blank">청년가구 순자산 격차 59배…혼인·주택 보유율도 양극화</a></li><li data-title="청년 상·하위 20% 순자산 격차 58배… 전체 자산불평등 13년 만에 최고"><span class="tag news">뉴스</span><a href="https://biz.chosun.com/policy/policy_sub/2026/12/24/OMTCO63ZQBDKTBVP6VFYVIH66Y/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">청년 상·하위 20% 순자산 격차 58배… 전체 자산불평등 13년 만에 최고</a></li><li data-title="서울 주택공급 책임 놓고 서울시장-영등포구청장 공개 설전"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/AKR20261224080600004?input=1195m" target="_blank">서울 주택공급 책임 놓고 서울시장-영등포구청장 공개 설전</a></li><li data-title="청소년 마약사범 10년새 5배 이상 늘어…촉법소년 비중도 2배로"><span class="tag news">뉴스</span><a href="https://www.donga.com/news/Society/article/all/20261224/135261098/1" target="_blank">청소년 마약사범 10년새 5배 이상 늘어…촉법소년 비중도 2배로</a></li><li data-title="상위 11억, 하위 1900만원... 청년 자산격차 '58배'"><span class="tag news">뉴스</span><a href="https://www.fnnews.com/news/202612241123540973" target="_blank">상위 11억, 하위 1900만원... 청년 자산격차 '58배'</a></li><li data-title="상위 10% 부자와의 순자산 불평등, 지난해 역대 최악이었다"><span class="tag news">뉴스</span><a href="https://www.nocutnews.co.kr/news/6626780?utm_source=naver&utm_medium=article&utm_campaign=20261224120014" target="_blank">상위 10% 부자와의 순자산 불평등, 지난해 역대 최악이었다</a></li><li data-title="부동산이 만든 '금수저 격차'… 청년 순자산 58배 차이"><span class="tag news">뉴스</span><a href="https://www.hankookilbo.com/news/article/A2026122410550001419?did=NA" target="_blank">부동산이 만든 '금수저 격차'… 청년 순자산 58배 차이</a></li><li data-title="“난 서울 집수저, 넌 전세수저”…한국 빈부격차 94%, 부동산이 갈랐다"><span class="tag news">뉴스</span><a href="https://www.mk.co.kr/article/12242069" target="_blank">“난 서울 집수저, 넌 전세수저”…한국 빈부격차 94%, 부동산이 갈랐다</a></li><li data-title="자산 불평등 요인 94%가 부동산…청년도 '자가 보유' 격차 뚜렷"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/AKR20261224078500002?input=1195m" target="_blank">자산 불평등 요인 94%가 부동산…청년도 '자가 보유' 격차 뚜렷</a></li><li data-title="개인사업자 평균 빚 1억7872만원…연체율 4년째 올라 1% 돌파"><span class="tag news">뉴스</span><a href="https://www.newspim.com/news/view/20261224000411" target="_blank">개인사업자 평균 빚 1억7872만원…연체율 4년째 올라 1% 돌파</a></li><li data-title="상위 10%가 순자산 절반 보유…불평등 기여 90%는 부동산"><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20261224_0003922829" target="_blank">상위 10%가 순자산 절반 보유…불평등 기여 90%는 부동산</a></li><li data-title="호남 반도체 국가산단 주변 토지거래허가구역 364㎢→21㎢ 대폭 축소…..."><span class="tag news">뉴스</span><a href="http://www.ttlnews.com/news/articleView.html?idxno=3175617" target="_blank">호남 반도체 국가산단 주변 토지거래허가구역 364㎢→21㎢ 대폭 축소…...</a></li><li data-title="밀양시, 올해 13개 기업과 2546억원 투자협약"><span class="tag news">뉴스</span><a href="https://www.metroseoul.co.kr/article/20261223501128" target="_blank">밀양시, 올해 13개 기업과 2546억원 투자협약</a></li><li data-title="자산 따라 갈린 청년결혼…상위 20%는 4명 중 3명, 하위는 100명 중 8명"><span class="tag news">뉴스</span><a href="https://www.news1.kr/economy/trend/6397664" target="_blank">자산 따라 갈린 청년결혼…상위 20%는 4명 중 3명, 하위는 100명 중 8명</a></li><li data-title="고용률 올랐지만 일자리 질은 뒷걸음…자산 격차도 확대"><span class="tag news">뉴스</span><a href="https://www.dailian.co.kr/news/view/1731658/?sc=Naver" target="_blank">고용률 올랐지만 일자리 질은 뒷걸음…자산 격차도 확대</a></li><li data-title="“두 번째 집, 남편 단독명의로 샀다가”…양도세 2500만원 더 낸다? [DD..."><span class="tag news">뉴스</span><a href="https://www.ddaily.co.kr/page/view/2026122411513623632" target="_blank">“두 번째 집, 남편 단독명의로 샀다가”…양도세 2500만원 더 낸다? [DD...</a></li><li data-title="증권사 '모호한 사유' 계약 해지·마일리지 종료...공정위, 불공정약관..."><span class="tag news">뉴스</span><a href="https://www.thebigdata.co.kr/view.php?ud=202612241025247437d0a8833aad_23" target="_blank">증권사 '모호한 사유' 계약 해지·마일리지 종료...공정위, 불공정약관...</a></li><li data-title="무안군, '토지행정 평가 대상'... 우수기관 총 13회 선정"><span class="tag news">뉴스</span><a href="https://www.newsworker.co.kr/news/articleView.html?idxno=521700" target="_blank">무안군, '토지행정 평가 대상'... 우수기관 총 13회 선정</a></li></ul>
+          </div>
+          <div class="full-view" style="display:none">
+            
+            <div class="dispatch" data-title="자산 불평등 영향 94%는 '부동산'…청년층 순자산 격차 58배">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">자산 불평등 영향 94%는 '부동산'…청년층 순자산 격차 58배</p>
+                <p class="d-summary">부동산자산 불평등 기여율 94.3%…2012년 이후 최고 청년층 자가 보유율, 순자산 1분위 1%·5분위 46.7% '쉬었음' 청년 40만명대…청소년 범죄 증가세도 지속 【 청년일보 】 지난해 우리나라 자산 불평등에 부동산...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:08
+                  <a href="https://www.youthdaily.co.kr/news/article.html?no=231630" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="울산시, 내년 불법행위감시단 연중 운영…3120곳 점검">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">울산시, 내년 불법행위감시단 연중 운영…3120곳 점검</p>
+                <p class="d-summary">점검 분야는 청소년 보호와 원산지, 식품위생, 공중위생, 환경, 부동산 등 6개다. 감시단이 불법행위가 의심되는 사례를 시 민생사법경찰과에 제보하면 담당 공무원이 사실관계를 확인한 뒤 위법 사항에 대해 필요한...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:06
+                  <a href="https://www.metroseoul.co.kr/article/20261223501138" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="공공기관 174곳 지방행…수도권 '알짜부지' 주택공급 카드로 급부상">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">공공기관 174곳 지방행…수도권 '알짜부지' 주택공급 카드로 급부상</p>
+                <p class="d-summary">정부가 2차 공공기관 지방이전 대상 기관을 확정하면서 수도권에 남게 될 종전부동산이 새로운 주택공급... 이들 기관의 종전부동산은 입지 측면에서 활용 가치가 높지만 지방이전 대상에 포함됐다고 해서 기존 사옥과...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:04
+                  <a href="https://www.newsway.co.kr/news/view?ud=2026122412021744331" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="상위 10%에 순자산 절반 가까이 쏠렸다⋯하위 40% 몫은 4.9%에 불과">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">상위 10%에 순자산 절반 가까이 쏠렸다⋯하위 40% 몫은 4.9%에 불과</p>
+                <p class="d-summary">◇ 상위 1% 몫은 커지고 중간층은 줄고⋯자산 격차 중심에 부동산 가계금융복지조사 원자료를 분석한... 보고서는 자산 불평등에 가장 크게 기여하는 요인으로 부동산을 지목했다. 순자산 불평등을 자산·부채...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://www.etoday.co.kr/news/view/2665031" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="26% &quot;조희대 탄핵 기각해야&quot;... 李 지지율 7%p 급락'취임 후 최저'">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">26% "조희대 탄핵 기각해야"... 李 지지율 7%p 급락'취임 후 최저'</p>
+                <p class="d-summary">시급한 과제로는 고용 창출 및 경제 회복(27%), 부동산 및 주거 안정(21%), 권력기관 개혁(16%), 경제적 양극화 해소(14%)가 꼽혔다. 이번 조사는 휴대전화 가상번호(100%)를 이용한 전화면접으로 이뤄졌고...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://www.hidomin.com/news/articleView.html?idxno=735281" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="소비심리 석 달째 뒷걸음…9개월 만에 확 꺾인 '이 기대'">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">소비심리 석 달째 뒷걸음…9개월 만에 확 꺾인 '이 기대'</p>
+                <p class="d-summary">한은은 정부의 부동산 대책과 대출금리 상승 등으로 서울 아파트 가격 하락세가 확대됐다고 분석했습니다. 일자리 전망도 후퇴했는데요. 취업기회전망지수는 3p 내린 80으로 집계됐습니다. 청년 고용 부진이 지속되고...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://biz.sbs.co.kr/article_hub/20000354877?division=NAVER" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="“세제 바꾸고 철도 뚫고”…민선 9기 경기도, 출범 6개월 만에 승부수...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">“세제 바꾸고 철도 뚫고”…민선 9기 경기도, 출범 6개월 만에 승부수...</p>
+                <p class="d-summary">AI와 공인중개사 현장 확인을 결합한 전세사기 예방 서비스 '경기 안심 부동산'을 출범시켰으며, 도내 10개 시 개발제한구역 내 토지거래허가구역 약 89%(324.03㎢)도 해제됐다.돌봄 분야에서는 11월 말 기준 2만9778명이...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261224010010118" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="은퇴 1년 뒤, 생활비 10% 줄어 160만원…식비는 늘고 교통·통신비는 줄...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">은퇴 1년 뒤, 생활비 10% 줄어 160만원…식비는 늘고 교통·통신비는 줄...</p>
+                <p class="d-summary">연구진은 2017년 이후 자산 불평등이 심해졌고, 가장 큰 요인은 부동산 자산이라고 짚었다. 일도 구직도 하지 않고 ‘그냥 쉬었다’는 청년은 2017년께부터 늘기 시작해 최근 40만명대에서 횡보하고 있다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://www.edaily.co.kr/News/Read?newsId=03598166645681800&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="상위 10%가 순자산 46.1% 차지…자산불평등 키운 부동산">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">상위 10%가 순자산 46.1% 차지…자산불평등 키운 부동산</p>
+                <p class="d-summary">자산불평등 2017년부터 심화…부동산 기여율 94.3% 2017년부터 자산불평등 심화…원인은 부동산자산[출처 : 연합뉴스 자료사진] 지난해 국내 순자산 상위 10% 가구가 전체 순자산의 절반 가까이 보유한 것으로...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4451221" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="민선 9기 경기도 출범 6개월…재정위기 극복·교통혁신·미래산업 육성...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">민선 9기 경기도 출범 6개월…재정위기 극복·교통혁신·미래산업 육성...</p>
+                <p class="d-summary">전세사기 예방을 위해 AI 기술과 공인중개사의 전문성을 결합한 '경기 안심 부동산' 서비스도 도입했다. 올해 시범운영을 거쳐 내년부터 정식 운영할 계획이다. 9월15일 오전 수원특례시에서 추미애 경기도지사가...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="http://www.econonews.co.kr/news/articleView.html?idxno=449153" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="2026년 하반기 국세청 적극행정 우수공무원 및 우수사례">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">2026년 하반기 국세청 적극행정 우수공무원 및 우수사례</p>
+                <p class="d-summary">◇ 정책분야(본청) △최우수 ▲류필수 국세조사관(부동산납세과). 부부 공동명의 1주택자에게 가장 유리한 종합부동산세액을 직접 계산해 개별 안내하는 맞춤형 서비스를 최초로 제공, 납세자가 직접 세액의 유불리를...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://www.intn.co.kr/news/articleView.html?idxno=3001240" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="보령, 30년 넘은 원남동 사옥 떠나나…'이전설' 솔솔">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">보령, 30년 넘은 원남동 사옥 떠나나…'이전설' 솔솔</p>
+                <p class="d-summary">2년 만에 다시 매물 나온 보령빌딩…한화갤러리아 인수 추진 23일 제약업계‧부동산업계에 따르면 서울... 당시 매수자이자 현 소유주는 한국토지신탁이 운용하는 ‘케이원제26호종로오피스위탁관리부동산투자회사...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://www.dailypharm.com/user/news/346059?REFERER=NP" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="청년가구 순자산 격차 59배…혼인·주택 보유율도 양극화">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">청년가구 순자산 격차 59배…혼인·주택 보유율도 양극화</p>
+                <p class="d-summary">가계 자산 불평등 최대 요인은 부동산 국내 가계의 자산 불평등은 2017년 이후 심화하는 추세다. 전체... 자산 불평등에 가장 큰 영향을 미친 요인은 부동산이었다. 전체 순자산 불평등에 대한 부동산의...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:02
+                  <a href="https://www.ajunews.com/view/20261224112128846" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="청년 상·하위 20% 순자산 격차 58배… 전체 자산불평등 13년 만에 최고">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">청년 상·하위 20% 순자산 격차 58배… 전체 자산불평등 13년 만에 최고</p>
+                <p class="d-summary">자산 불평등 요인별 분석에서는 부동산자산의 영향(상대기여율)이 2025년 94.3%로 가장 높았다. 1인 가구 주택 소유율 32%… 여성 가사·돌봄 남성의 2.7배 1인 가구 증가에도 주거 여건은 전체 가구보다 열악한...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:01
+                  <a href="https://biz.chosun.com/policy/policy_sub/2026/12/24/OMTCO63ZQBDKTBVP6VFYVIH66Y/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 주택공급 책임 놓고 서울시장-영등포구청장 공개 설전">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 주택공급 책임 놓고 서울시장-영등포구청장 공개 설전</p>
+                <p class="d-summary">백서를 보내드릴 테니, 영등포구에서 반박하는 백서를 만드시라"며 "끝장을 보자. 도대체 어디부터 잘못돼서 지금 부동산 가격이 오르고 있는지 분명히 책임을 묻지 않으면 계속해서 (왜곡된) 주장이 반복될 것"이라고 했다.</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:01
+                  <a href="https://www.yna.co.kr/view/AKR20261224080600004?input=1195m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="청소년 마약사범 10년새 5배 이상 늘어…촉법소년 비중도 2배로">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">청소년 마약사범 10년새 5배 이상 늘어…촉법소년 비중도 2배로</p>
+                <p class="d-summary">1%를 보유한 것으로 조사됐다. 이 비율은 2012년 이후 하락세를 보이며 2017년 41.9%까지 떨어졌는데 다시 2012년 수준으로 높아졌다. 자산 불평등에 가장 크게 기여하는 요인은 부동산으로 분석됐다.</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:01
+                  <a href="https://www.donga.com/news/Society/article/all/20261224/135261098/1" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="상위 11억, 하위 1900만원... 청년 자산격차 '58배'">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">상위 11억, 하위 1900만원... 청년 자산격차 '58배'</p>
+                <p class="d-summary">부동산이 키워 24일 국가데이터처의 '한국의 사회동향 2026'에 따르면 지난해 청년 가구주 가운데 순자산... 자산 상위층이 부동산과 금융자산을 통해 자산을 축적하는 동안 하위층은 자산 형성의 출발점부터 격차를...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:01
+                  <a href="https://www.fnnews.com/news/202612241123540973" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="상위 10% 부자와의 순자산 불평등, 지난해 역대 최악이었다">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">상위 10% 부자와의 순자산 불평등, 지난해 역대 최악이었다</p>
+                <p class="d-summary">특히 우리나라에서 자산 격차를 부채질하는 가장 큰 요인은 부동산인 것으로 나타났다. 韓 재분배 효과, OECD 뒤에서 4등…부동산이 자산 격차 주범 국가데이터처가 24일 발표한 '한국의 사회동향 2026' 보고서에...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:01
+                  <a href="https://www.nocutnews.co.kr/news/6626780?utm_source=naver&utm_medium=article&utm_campaign=20261224120014" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="부동산이 만든 '금수저 격차'… 청년 순자산 58배 차이">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">부동산이 만든 '금수저 격차'… 청년 순자산 58배 차이</p>
+                <p class="d-summary">수도권 집값이 고공행진하면서 부동산을 보유했느냐에 따라 자산 격차가 크게 벌어진 것으로 해석된다.... 자산 불평등을 키운 가장 큰 요인은 부동산이었다. 순자산 불평등 요인별 기여도를 분석한 결과 부동산...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:01
+                  <a href="https://www.hankookilbo.com/news/article/A2026122410550001419?did=NA" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="“난 서울 집수저, 넌 전세수저”…한국 빈부격차 94%, 부동산이 갈랐다">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">“난 서울 집수저, 넌 전세수저”…한국 빈부격차 94%, 부동산이 갈랐다</p>
+                <p class="d-summary">부동산 기여율 1년새 12.6%P 껑충 소득 상·하위 부동산 격차 8.2배 부모 재산격차, 자녀세대에 대물림 자신상위 진입률 10.4% vs 0.2% 지난해 한국 가계의 빈부는 부동산이 가른 것으로 나타났다. 보유한 부동산의 가치...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:01
+                  <a href="https://www.mk.co.kr/article/12242069" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="자산 불평등 요인 94%가 부동산…청년도 '자가 보유' 격차 뚜렷">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">자산 불평등 요인 94%가 부동산…청년도 '자가 보유' 격차 뚜렷</p>
+                <p class="d-summary">데 부동산자산이 94% 넘게 기여한 것으로 나타났다. 취업 이후 자산 축적 기간이 짧은 청년층도 순자산... 이는 부동산 자산의 영향이 컸다. 작년 순자산 불평등에 대한 부동산자산의 상대기여율은 94.3%로...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:00
+                  <a href="https://www.yna.co.kr/view/AKR20261224078500002?input=1195m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="개인사업자 평균 빚 1억7872만원…연체율 4년째 올라 1% 돌파">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">개인사업자 평균 빚 1억7872만원…연체율 4년째 올라 1% 돌파</p>
+                <p class="d-summary">농협은행은 이날부터 11월 30일까지 주택담보대출과 전세대출 등 부동산 관련 대출을 중단한다. 2021.08.24 yooksa@newspim.com ◆ 평균 대출 3년 연속 감소에도 사업자대출 1억 돌파…연체율 4년 새 3.7배 24일...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:00
+                  <a href="https://www.newspim.com/news/view/20261224000411" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="상위 10%가 순자산 절반 보유…불평등 기여 90%는 부동산">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">상위 10%가 순자산 절반 보유…불평등 기여 90%는 부동산</p>
+                <p class="d-summary">2017년 이후 자산불평등이 심화하는 가운데 부동산자산이 불평등에 가장 크게 기여하는 것으로... 순자산은 부동산과 금융자산 등 전체 자산에서 부채를 뺀 금액이다. 상위 10%의 순자산 점유율과 자산불평등...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:00
+                  <a href="https://www.newsis.com/view/NISX20261224_0003922829" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="호남 반도체 국가산단 주변 토지거래허가구역 364㎢→21㎢ 대폭 축소…...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">호남 반도체 국가산단 주변 토지거래허가구역 364㎢→21㎢ 대폭 축소…...</p>
+                <p class="d-summary">앞서 7월 정부는 광주 군공항 부지에 반도체 산업단지를 조성하기로 확정하면서 사업 부지 확장 가능성과 부동산 투기 우려를 감안해 주변 지역까지 폭넓게 토지거래를 제한했다. 이후 12월 15일 국가산단 후보지 변경...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:00
+                  <a href="http://www.ttlnews.com/news/articleView.html?idxno=3175617" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="밀양시, 올해 13개 기업과 2546억원 투자협약">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">밀양시, 올해 13개 기업과 2546억원 투자협약</p>
+                <p class="d-summary">밀양시의회는 지난해 토지보상 업무를 한국부동산원에 위탁하는 방안을 심사했다. 시는 올해 7~8월 1차 토지보상 협의를 진행한 데 이어 내년 1월 2차 보상 협의에 착수할 예정이다.</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:00
+                  <a href="https://www.metroseoul.co.kr/article/20261223501128" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="자산 따라 갈린 청년결혼…상위 20%는 4명 중 3명, 하위는 100명 중 8명">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">자산 따라 갈린 청년결혼…상위 20%는 4명 중 3명, 하위는 100명 중 8명</p>
+                <p class="d-summary">자산 불평등에 가장 큰 영향을 미친 요인은 부동산이었다. 지난해 순자산 불평등에 대한 부동산 자산의 상대기여율은 94.3%에 달했다. 노인가구 소득 따라 월 소비 300만원 차이…은퇴 후 생활비 10.5%↓ 지난해...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:00
+                  <a href="https://www.news1.kr/economy/trend/6397664" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="고용률 올랐지만 일자리 질은 뒷걸음…자산 격차도 확대">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">고용률 올랐지만 일자리 질은 뒷걸음…자산 격차도 확대</p>
+                <p class="d-summary">불평등을 키운 가장 큰 요인은 부동산이었다. 청년층에서는 소득 격차에 비해 자산 격차가 상당히 컸다. 부모 가구와 자녀 가구 사이의 소득·자산 연관성도 청년가구에서 강하게 나타났다. 주거 부담도 확인됐다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 12:00
+                  <a href="https://www.dailian.co.kr/news/view/1731658/?sc=Naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="“두 번째 집, 남편 단독명의로 샀다가”…양도세 2500만원 더 낸다? [DD...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">“두 번째 집, 남편 단독명의로 샀다가”…양도세 2500만원 더 낸다? [DD...</p>
+                <p class="d-summary">23일 부동산 투자·컨설팅 전문기업 밸류업이노베이션은 두 번째 주택을 사려는 부부들에게 계약 전 명의와 예상 양도세를 확인할 것을 당부했다. 첫 번째 집이 누구 명의인지, 어느 집을 먼저 팔 것인지도 함께 따져봐야...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 11:59
+                  <a href="https://www.ddaily.co.kr/page/view/2026122411513623632" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="증권사 '모호한 사유' 계약 해지·마일리지 종료...공정위, 불공정약관...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">증권사 '모호한 사유' 계약 해지·마일리지 종료...공정위, 불공정약관...</p>
+                <p class="d-summary">부동산 관리신탁계약서에서 중도 해지 때 이미 낸 신탁보수를 돌려받을 수 없도록 한 조항도 있었다. 회사 귀책 여부나 실제 처리한 업무 비율을 따지지 않고 남은 기간의 보수까지 반환을 막았다는 판단이다. 이번...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 11:58
+                  <a href="https://www.thebigdata.co.kr/view.php?ud=202612241025247437d0a8833aad_23" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="무안군, '토지행정 평가 대상'... 우수기관 총 13회 선정">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">무안군, '토지행정 평가 대상'... 우수기관 총 13회 선정</p>
+                <p class="d-summary">주요 우수 시책으로는 부동산 전자계약 우수 이용 중개업소 지정을 비롯해 군 공공용지 관리, 무안군 공간정보통합플랫폼과 도로·시설물 데이터베이스 구축 및 정비 등이 꼽혔다. 이와 함께 무안군은 국비 10억 원을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-24 11:56
+                  <a href="https://www.newsworker.co.kr/news/articleView.html?idxno=521700" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <p class="empty">오늘 수집된 공시가 없습니다.</p>
+          </div>
+        </div>
+        
+  <div class="archive">
+    <a class="today-link" href="/daily-briefing/index.html">오늘 리포트로 돌아가기</a>
+    &nbsp;|&nbsp;
+    <label for="dateSelect">다른 날짜 선택: </label>
+    <select id="dateSelect" onchange="if(this.value) window.location.href = this.value;">
+      <option value="/daily-briefing/index.html">오늘 · 2026-12-24</option><option value="/daily-briefing/archive/2026-12-23.html">2026-12-23</option><option value="/daily-briefing/archive/2026-12-22.html">2026-12-22</option><option value="/daily-briefing/archive/2026-12-21.html">2026-12-21</option><option value="/daily-briefing/archive/2026-12-20.html">2026-12-20</option><option value="/daily-briefing/archive/2026-12-19.html">2026-12-19</option><option value="/daily-briefing/archive/2026-12-18.html">2026-12-18</option><option value="/daily-briefing/archive/2026-12-17.html">2026-12-17</option><option value="/daily-briefing/archive/2026-12-16.html">2026-12-16</option><option value="/daily-briefing/archive/2026-12-14.html">2026-12-14</option><option value="/daily-briefing/archive/2026-12-13.html">2026-12-13</option><option value="/daily-briefing/archive/2026-12-12.html">2026-12-12</option><option value="/daily-briefing/archive/2026-12-11.html">2026-12-11</option><option value="/daily-briefing/archive/2026-12-10.html">2026-12-10</option><option value="/daily-briefing/archive/2026-12-09.html">2026-12-09</option><option value="/daily-briefing/archive/2026-12-08.html">2026-12-08</option><option value="/daily-briefing/archive/2026-12-07.html">2026-12-07</option><option value="/daily-briefing/archive/2026-12-06.html">2026-12-06</option><option value="/daily-briefing/archive/2026-12-05.html">2026-12-05</option><option value="/daily-briefing/archive/2026-12-04.html">2026-12-04</option><option value="/daily-briefing/archive/2026-12-03.html">2026-12-03</option><option value="/daily-briefing/archive/2026-12-01.html">2026-12-01</option><option value="/daily-briefing/archive/2026-11-30.html">2026-11-30</option><option value="/daily-briefing/archive/2026-11-29.html">2026-11-29</option><option value="/daily-briefing/archive/2026-11-28.html">2026-11-28</option><option value="/daily-briefing/archive/2026-11-27.html">2026-11-27</option><option value="/daily-briefing/archive/2026-11-26.html">2026-11-26</option><option value="/daily-briefing/archive/2026-11-25.html">2026-11-25</option><option value="/daily-briefing/archive/2026-11-24.html">2026-11-24</option><option value="/daily-briefing/archive/2026-11-23.html">2026-11-23</option><option value="/daily-briefing/archive/2026-11-22.html">2026-11-22</option><option value="/daily-briefing/archive/2026-11-21.html">2026-11-21</option><option value="/daily-briefing/archive/2026-11-20.html">2026-11-20</option><option value="/daily-briefing/archive/2026-11-19.html">2026-11-19</option><option value="/daily-briefing/archive/2026-11-18.html">2026-11-18</option><option value="/daily-briefing/archive/2026-11-17.html">2026-11-17</option><option value="/daily-briefing/archive/2026-11-16.html">2026-11-16</option><option value="/daily-briefing/archive/2026-11-15.html">2026-11-15</option><option value="/daily-briefing/archive/2026-11-14.html">2026-11-14</option><option value="/daily-briefing/archive/2026-11-13.html">2026-11-13</option><option value="/daily-briefing/archive/2026-11-12.html">2026-11-12</option><option value="/daily-briefing/archive/2026-11-11.html">2026-11-11</option><option value="/daily-briefing/archive/2026-11-10.html">2026-11-10</option><option value="/daily-briefing/archive/2026-11-09.html">2026-11-09</option><option value="/daily-briefing/archive/2026-11-08.html">2026-11-08</option><option value="/daily-briefing/archive/2026-11-07.html">2026-11-07</option><option value="/daily-briefing/archive/2026-11-06.html">2026-11-06</option><option value="/daily-briefing/archive/2026-11-05.html">2026-11-05</option><option value="/daily-briefing/archive/2026-11-04.html">2026-11-04</option><option value="/daily-briefing/archive/2026-11-03.html">2026-11-03</option><option value="/daily-briefing/archive/2026-11-02.html">2026-11-02</option><option value="/daily-briefing/archive/2026-11-01.html">2026-11-01</option><option value="/daily-briefing/archive/2026-10-31.html">2026-10-31</option><option value="/daily-briefing/archive/2026-10-30.html">2026-10-30</option><option value="/daily-briefing/archive/2026-10-29.html">2026-10-29</option><option value="/daily-briefing/archive/2026-10-28.html">2026-10-28</option><option value="/daily-briefing/archive/2026-10-27.html">2026-10-27</option><option value="/daily-briefing/archive/2026-10-26.html">2026-10-26</option><option value="/daily-briefing/archive/2026-10-25.html">2026-10-25</option><option value="/daily-briefing/archive/2026-10-24.html">2026-10-24</option><option value="/daily-briefing/archive/2026-10-23.html">2026-10-23</option><option value="/daily-briefing/archive/2026-10-22.html">2026-10-22</option><option value="/daily-briefing/archive/2026-10-21.html">2026-10-21</option><option value="/daily-briefing/archive/2026-10-20.html">2026-10-20</option><option value="/daily-briefing/archive/2026-10-19.html">2026-10-19</option><option value="/daily-briefing/archive/2026-10-18.html">2026-10-18</option><option value="/daily-briefing/archive/2026-10-17.html">2026-10-17</option><option value="/daily-briefing/archive/2026-10-16.html">2026-10-16</option><option value="/daily-briefing/archive/2026-10-15.html">2026-10-15</option><option value="/daily-briefing/archive/2026-10-14.html">2026-10-14</option><option value="/daily-briefing/archive/2026-10-13.html">2026-10-13</option><option value="/daily-briefing/archive/2026-10-12.html">2026-10-12</option><option value="/daily-briefing/archive/2026-10-11.html">2026-10-11</option><option value="/daily-briefing/archive/2026-10-10.html">2026-10-10</option><option value="/daily-briefing/archive/2026-10-09.html">2026-10-09</option><option value="/daily-briefing/archive/2026-10-08.html">2026-10-08</option><option value="/daily-briefing/archive/2026-10-07.html">2026-10-07</option><option value="/daily-briefing/archive/2026-10-06.html">2026-10-06</option><option value="/daily-briefing/archive/2026-10-05.html">2026-10-05</option><option value="/daily-briefing/archive/2026-10-04.html">2026-10-04</option><option value="/daily-briefing/archive/2026-10-03.html">2026-10-03</option><option value="/daily-briefing/archive/2026-10-02.html">2026-10-02</option><option value="/daily-briefing/archive/2026-10-01.html">2026-10-01</option><option value="/daily-briefing/archive/2026-09-30.html">2026-09-30</option><option value="/daily-briefing/archive/2026-09-29.html">2026-09-29</option><option value="/daily-briefing/archive/2026-09-28.html">2026-09-28</option><option value="/daily-briefing/archive/2026-09-27.html">2026-09-27</option><option value="/daily-briefing/archive/2026-09-26.html">2026-09-26</option><option value="/daily-briefing/archive/2026-09-25.html">2026-09-25</option><option value="/daily-briefing/archive/2026-09-24.html">2026-09-24</option><option value="/daily-briefing/archive/2026-09-23.html">2026-09-23</option><option value="/daily-briefing/archive/2026-09-22.html">2026-09-22</option><option value="/daily-briefing/archive/2026-09-21.html">2026-09-21</option><option value="/daily-briefing/archive/2026-09-20.html">2026-09-20</option><option value="/daily-briefing/archive/2026-09-19.html">2026-09-19</option><option value="/daily-briefing/archive/2026-09-18.html">2026-09-18</option><option value="/daily-briefing/archive/2026-09-17.html">2026-09-17</option><option value="/daily-briefing/archive/2026-09-16.html">2026-09-16</option><option value="/daily-briefing/archive/2026-09-15.html">2026-09-15</option><option value="/daily-briefing/archive/2026-09-14.html">2026-09-14</option><option value="/daily-briefing/archive/2026-09-13.html">2026-09-13</option><option value="/daily-briefing/archive/2026-09-12.html">2026-09-12</option><option value="/daily-briefing/archive/2026-09-11.html">2026-09-11</option><option value="/daily-briefing/archive/2026-09-10.html">2026-09-10</option><option value="/daily-briefing/archive/2026-09-09.html">2026-09-09</option><option value="/daily-briefing/archive/2026-09-08.html">2026-09-08</option><option value="/daily-briefing/archive/2026-09-07.html">2026-09-07</option><option value="/daily-briefing/archive/2026-09-06.html">2026-09-06</option><option value="/daily-briefing/archive/2026-09-05.html">2026-09-05</option><option value="/daily-briefing/archive/2026-09-04.html">2026-09-04</option><option value="/daily-briefing/archive/2026-09-03.html">2026-09-03</option><option value="/daily-briefing/archive/2026-09-02.html">2026-09-02</option><option value="/daily-briefing/archive/2026-09-01.html">2026-09-01</option><option value="/daily-briefing/archive/2026-08-31.html">2026-08-31</option><option value="/daily-briefing/archive/2026-08-30.html">2026-08-30</option><option value="/daily-briefing/archive/2026-08-29.html">2026-08-29</option><option value="/daily-briefing/archive/2026-08-28.html">2026-08-28</option><option value="/daily-briefing/archive/2026-08-27.html">2026-08-27</option><option value="/daily-briefing/archive/2026-08-26.html">2026-08-26</option><option value="/daily-briefing/archive/2026-08-25.html">2026-08-25</option><option value="/daily-briefing/archive/2026-08-24.html">2026-08-24</option><option value="/daily-briefing/archive/2026-08-23.html">2026-08-23</option><option value="/daily-briefing/archive/2026-08-22.html">2026-08-22</option><option value="/daily-briefing/archive/2026-08-21.html">2026-08-21</option><option value="/daily-briefing/archive/2026-08-20.html">2026-08-20</option><option value="/daily-briefing/archive/2026-08-19.html">2026-08-19</option><option value="/daily-briefing/archive/2026-08-18.html">2026-08-18</option><option value="/daily-briefing/archive/2026-08-17.html">2026-08-17</option><option value="/daily-briefing/archive/2026-08-16.html">2026-08-16</option><option value="/daily-briefing/archive/2026-08-15.html">2026-08-15</option><option value="/daily-briefing/archive/2026-08-14.html">2026-08-14</option><option value="/daily-briefing/archive/2026-08-13.html">2026-08-13</option><option value="/daily-briefing/archive/2026-08-12.html">2026-08-12</option><option value="/daily-briefing/archive/2026-08-11.html">2026-08-11</option><option value="/daily-briefing/archive/2026-08-10.html">2026-08-10</option><option value="/daily-briefing/archive/2026-08-09.html">2026-08-09</option><option value="/daily-briefing/archive/2026-08-08.html">2026-08-08</option><option value="/daily-briefing/archive/2026-08-07.html">2026-08-07</option><option value="/daily-briefing/archive/2026-08-06.html">2026-08-06</option><option value="/daily-briefing/archive/2026-08-05.html">2026-08-05</option><option value="/daily-briefing/archive/2026-08-04.html">2026-08-04</option><option value="/daily-briefing/archive/2026-08-03.html">2026-08-03</option><option value="/daily-briefing/archive/2026-08-02.html">2026-08-02</option><option value="/daily-briefing/archive/2026-08-01.html">2026-08-01</option><option value="/daily-briefing/archive/2026-07-31.html">2026-07-31</option><option value="/daily-briefing/archive/2026-07-30.html">2026-07-30</option><option value="/daily-briefing/archive/2026-07-29.html">2026-07-29</option><option value="/daily-briefing/archive/2026-07-28.html">2026-07-28</option><option value="/daily-briefing/archive/2026-07-27.html">2026-07-27</option><option value="/daily-briefing/archive/2026-07-26.html">2026-07-26</option><option value="/daily-briefing/archive/2026-07-25.html">2026-07-25</option><option value="/daily-briefing/archive/2026-07-24.html">2026-07-24</option><option value="/daily-briefing/archive/2026-07-23.html">2026-07-23</option><option value="/daily-briefing/archive/2026-07-22.html">2026-07-22</option><option value="/daily-briefing/archive/2026-07-21.html">2026-07-21</option><option value="/daily-briefing/archive/2026-07-20.html">2026-07-20</option><option value="/daily-briefing/archive/2026-07-19.html">2026-07-19</option><option value="/daily-briefing/archive/2026-07-18.html">2026-07-18</option><option value="/daily-briefing/archive/2026-07-17.html">2026-07-17</option><option value="/daily-briefing/archive/2026-07-16.html">2026-07-16</option><option value="/daily-briefing/archive/2026-07-15.html">2026-07-15</option><option value="/daily-briefing/archive/2026-07-14.html">2026-07-14</option><option value="/daily-briefing/archive/2026-07-13.html">2026-07-13</option><option value="/daily-briefing/archive/2026-07-12.html">2026-07-12</option><option value="/daily-briefing/archive/2026-07-11.html">2026-07-11</option><option value="/daily-briefing/archive/2026-07-10.html">2026-07-10</option><option value="/daily-briefing/archive/2026-07-09.html">2026-07-09</option><option value="/daily-briefing/archive/2026-07-08.html">2026-07-08</option><option value="/daily-briefing/archive/2026-07-07.html">2026-07-07</option>
+    </select>
+  </div>
+</div>
+<script>
+function showTab(kw) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.kw === kw));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.kw === kw));
+  document.getElementById('search').value = '';
+  filterItems();
+}
+function showView(kw, view) {
+  const panel = document.querySelector('.tab-panel[data-kw="' + kw + '"]');
+  panel.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  panel.querySelector('.summary-view').style.display = view === 'summary' ? 'block' : 'none';
+  panel.querySelector('.full-view').style.display = view === 'full' ? 'block' : 'none';
+  panel.querySelector('.report-view').style.display = view === 'report' ? 'block' : 'none';
+}
+function filterItems() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.tab-panel.active [data-title]').forEach(el => {
+    const match = el.dataset.title.toLowerCase().includes(q);
+    el.style.display = match ? '' : 'none';
+  });
+}
+function requestKeyword(action) {
+  const kw = document.getElementById('kw-input').value.trim();
+  if (!kw) { alert('키워드를 입력해주세요.'); return; }
+  const title = encodeURIComponent(action + ': ' + kw);
+  const url = 'https://github.com/dhur3/daily-briefing/issues/new?title=' + title;
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
