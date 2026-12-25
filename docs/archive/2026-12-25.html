@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>오늘의 부동산 뉴스 — 2026-12-25</title>
+<style>
+body { margin:0; background:#101B24; color:#EDE7D8; font-family: sans-serif; }
+.desk { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+h1 { font-size: 24px; border-bottom: 2px solid #EDE7D8; padding-bottom: 12px; margin-bottom: 18px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 14px; }
+.tab-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8;
+  padding:8px 14px; border-radius:20px; font-size:13.5px; cursor:pointer; }
+.tab-btn.active { background:#C99A3D; color:#16232E; border-color:#C99A3D; font-weight:600; }
+.search-row { margin-bottom: 22px; }
+.search-row input { width:100%; box-sizing:border-box; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:10px 12px; border-radius:6px; font-size:14px; }
+.kw-manage { display:flex; gap:8px; margin-bottom: 26px; flex-wrap:wrap; }
+.kw-manage input { flex:1; min-width:160px; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:9px 12px; border-radius:6px; font-size:13.5px; }
+.kw-manage button { border:none; border-radius:6px; padding:9px 14px; font-size:13px; cursor:pointer; }
+.kw-manage .add-btn { background:#5B8DBE; color:#16232E; }
+.kw-manage .remove-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8; }
+.kw-manage-note { font-size:11.5px; color:#5F5E5A; margin: -18px 0 24px; }
+.view-toggle { display:flex; gap:8px; margin: 6px 0 18px; }
+.view-toggle button { background: transparent; border:1px solid rgba(237,231,216,0.25); color:#93A4AF;
+  padding:6px 12px; border-radius:14px; font-size:12.5px; cursor:pointer; }
+.view-toggle button.active { color:#EDE7D8; border-color:#5B8DBE; }
+.report-box { background: rgba(201,154,61,0.1); border-left:3px solid #C99A3D; padding:16px 18px;
+  font-size:14.5px; line-height:1.8; white-space:pre-wrap; }
+.summary-list { list-style:none; padding:0; margin:0; }
+.summary-list li { padding:9px 0; border-top:1px solid rgba(237,231,216,0.1); font-size:13.5px; }
+.summary-list .tag { display:inline-block; width:34px; font-size:10.5px; color:#16232E; text-align:center;
+  border-radius:2px; margin-right:8px; }
+.summary-list .tag.news { background:#B5D4F4; }
+.summary-list .tag.disclosure { background:#FAC775; }
+.summary-list a { color:#EDE7D8; text-decoration:none; }
+.summary-list a:hover { color:#5B8DBE; }
+.dispatch { display:flex; gap:14px; padding:14px 0; border-top:1px solid rgba(237,231,216,0.12); }
+.stamp { flex-shrink:0; width:56px; text-align:center; font-size:11px; padding:4px 2px; border-radius:2px; color:#16232E; }
+.stamp.news { background:#B5D4F4; }
+.stamp.disclosure { background:#FAC775; }
+.d-title { font-weight:600; margin:0 0 4px; }
+.d-summary { font-size:13.5px; color:#C7CDD1; margin:0 0 6px; }
+.d-meta { font-size:12px; color:#93A4AF; }
+.d-meta a { color:#5B8DBE; margin-left:8px; }
+.empty { color:#93A4AF; font-size:14px; }
+.archive { margin-top:40px; font-size:13px; color:#93A4AF; }
+.archive a { color:#5B8DBE; margin-right:10px; }
+.archive .today-link { color:#C99A3D; font-weight:600; }
+.archive select { background:#16232E; color:#EDE7D8; border:1px solid rgba(237,231,216,0.25);
+  border-radius:6px; padding:6px 10px; font-size:13px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+</style>
+</head>
+<body>
+<div class="desk">
+  <h1>오늘의 부동산 뉴스 — 2026-12-25</h1>
+  <div class="tabs"><button class="tab-btn active" data-kw="부동산" onclick="showTab(this.dataset.kw)">부동산</button></div>
+  <div class="kw-manage">
+    <input id="kw-input" placeholder="키워드 입력 (예: 삼성전자)">
+    <button class="add-btn" onclick="requestKeyword('add')">추가 요청</button>
+    <button class="remove-btn" onclick="requestKeyword('remove')">삭제 요청</button>
+  </div>
+  <p class="kw-manage-note">버튼을 누르면 GitHub 이슈 작성 화면이 열립니다. 거기서 "Submit new issue"만 누르면 자동으로 반영돼요 (GitHub 로그인 필요).</p>
+  <div class="search-row"><input id="search" placeholder="제목으로 검색..." oninput="filterItems()"></div>
+  
+        <div class="tab-panel active" data-kw="부동산">
+          <div class="view-toggle">
+            <button data-view="report" onclick="showView('부동산','report')">데일리 리포트</button>
+            <button class="active" data-view="summary" onclick="showView('부동산','summary')">간단 요약 보기</button>
+            <button data-view="full" onclick="showView('부동산','full')">전체 원문 목록</button>
+          </div>
+          <div class="report-view" style="display:none">
+            <p class="empty">데일리 리포트(AI 요약)를 쓰려면 저장소 Secrets에 ANTHROPIC_API_KEY를 등록해주세요.</p>
+          </div>
+          <div class="summary-view">
+            <ul class="summary-list"><li data-title="강남 매수심리 꺾이고 증여 늘었다…서울 아파트 시장 '온도 차'"><span class="tag news">뉴스</span><a href="http://www.hansbiz.co.kr/news/articleView.html?idxno=898403" target="_blank">강남 매수심리 꺾이고 증여 늘었다…서울 아파트 시장 '온도 차'</a></li><li data-title="서울 아파트 매매수급 균형 근접…전세는 공급 부족"><span class="tag news">뉴스</span><a href="http://www.yonhapnewstv.co.kr/news/MYH20261225115044vJp" target="_blank">서울 아파트 매매수급 균형 근접…전세는 공급 부족</a></li><li data-title="[인사] 우리은행"><span class="tag news">뉴스</span><a href="https://www.inthenews.co.kr/news/article.html?no=96408" target="_blank">[인사] 우리은행</a></li><li data-title="부산 범천1-1구역, '힐스테이트 아이코닉' 분양 홍보관 개관"><span class="tag news">뉴스</span><a href="https://www.getnews.co.kr/news/articleView.html?idxno=891987" target="_blank">부산 범천1-1구역, '힐스테이트 아이코닉' 분양 홍보관 개관</a></li><li data-title="왜 유독 30대일까?…부동산 보유가구 비중 56.7%→44.5% ‘뚝’"><span class="tag news">뉴스</span><a href="https://biz.heraldcorp.com/article/10980295?ref=naver" target="_blank">왜 유독 30대일까?…부동산 보유가구 비중 56.7%→44.5% ‘뚝’</a></li><li data-title="30대 중반 아들과 한 침대서 잔 예비 시모...급기야 &quot;엄마 선택할래, 여..."><span class="tag news">뉴스</span><a href="https://www.insight.co.kr/news/587509" target="_blank">30대 중반 아들과 한 침대서 잔 예비 시모...급기야 "엄마 선택할래, 여...</a></li><li data-title="여야, 성탄절 맞아 사랑과 평화 기원...민생·통합 한목소리"><span class="tag news">뉴스</span><a href="https://www.m-economynews.com/news/article.html?no=74800" target="_blank">여야, 성탄절 맞아 사랑과 평화 기원...민생·통합 한목소리</a></li><li data-title="[인사] KB증권"><span class="tag news">뉴스</span><a href="https://www.apnews.kr/news/articleView.html?idxno=3054597" target="_blank">[인사] KB증권</a></li><li data-title="서울 아파트 매매 수급 균형 눈앞...강남 매수세 2년11개월만에 최저"><span class="tag news">뉴스</span><a href="https://www.mk.co.kr/article/12242755" target="_blank">서울 아파트 매매 수급 균형 눈앞...강남 매수세 2년11개월만에 최저</a></li><li data-title="1만7000명 오는 세종, 아파트 전셋값 0.23% 올라 전국 1위"><span class="tag news">뉴스</span><a href="https://www.mk.co.kr/article/12242754" target="_blank">1만7000명 오는 세종, 아파트 전셋값 0.23% 올라 전국 1위</a></li><li data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/PYH20261225017800013?input=1196m" target="_blank">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</a></li><li data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/PYH20261225017400013?input=1196m" target="_blank">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</a></li><li data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/PYH20261225018100013?input=1196m" target="_blank">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</a></li><li data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/PYH20261225017500013?input=1196m" target="_blank">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</a></li><li data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/PYH20261225017200013?input=1196m" target="_blank">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</a></li><li data-title="'월급 200만원' 30대 간호사…4년 만에 27억 모은 비결"><span class="tag news">뉴스</span><a href="https://www.hankyung.com/article/2026122519847" target="_blank">'월급 200만원' 30대 간호사…4년 만에 27억 모은 비결</a></li><li data-title="성탄절 엇갈린 정치권…민주당 '대화·협력' vs 국민의힘 '탄핵 규탄'"><span class="tag news">뉴스</span><a href="https://www.daejonilbo.com/news/articleView.html?idxno=2323081" target="_blank">성탄절 엇갈린 정치권…민주당 '대화·협력' vs 국민의힘 '탄핵 규탄'</a></li><li data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/PYH20261225017600013?input=1196m" target="_blank">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</a></li><li data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/PYH20261225017300013?input=1196m" target="_blank">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</a></li><li data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접"><span class="tag news">뉴스</span><a href="https://www.yna.co.kr/view/PYH20261225017700013?input=1196m" target="_blank">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</a></li><li data-title="2027년부터 달라지는 부동산 세금…우리 집도 상속세 대상일까?? [진중한..."><span class="tag news">뉴스</span><a href="https://news.skbroadband.com/news/articleView.html?idxno=247005" target="_blank">2027년부터 달라지는 부동산 세금…우리 집도 상속세 대상일까?? [진중한...</a></li><li data-title="4대 금융지주 조직개편…핵심 키워드는 ‘포용 금융’ ‘디지털 보안’"><span class="tag news">뉴스</span><a href="https://www.seoul.co.kr/news/economy/finance/2026/12/25/20261225500081?wlog_tag3=naver" target="_blank">4대 금융지주 조직개편…핵심 키워드는 ‘포용 금융’ ‘디지털 보안’</a></li><li data-title="서울 아파트값 한달째 하락세.. 제주보다 큰 낙폭, 전국 최대"><span class="tag news">뉴스</span><a href="https://www.jibs.co.kr/news/articles/articlesDetail/69138?feed=na" target="_blank">서울 아파트값 한달째 하락세.. 제주보다 큰 낙폭, 전국 최대</a></li><li data-title="[인사] 우리금융그룹"><span class="tag news">뉴스</span><a href="https://www.getnews.co.kr/news/articleView.html?idxno=892009" target="_blank">[인사] 우리금융그룹</a></li><li data-title="[서학개미 레이더] 서비스나우 주가 반등에도…200일선 27.5% 아래 갇혔다"><span class="tag news">뉴스</span><a href="http://coinreaders.com/281152" target="_blank">[서학개미 레이더] 서비스나우 주가 반등에도…200일선 27.5% 아래 갇혔다</a></li><li data-title="&quot;월 2800만원 적자&quot;...이정재 청담동 건물 또 샀다, 왜?"><span class="tag news">뉴스</span><a href="https://www.mt.co.kr/entertainment/2026/12/25/2026122510331440079" target="_blank">"월 2800만원 적자"...이정재 청담동 건물 또 샀다, 왜?</a></li><li data-title="KB금융, 7개 사업부문총괄 신설…AI·디지털자산 경쟁력 강화"><span class="tag news">뉴스</span><a href="https://www.kbmaeil.com/article/20261225500059" target="_blank">KB금융, 7개 사업부문총괄 신설…AI·디지털자산 경쟁력 강화</a></li><li data-title="군산조선소 매각 돌연 3개월 연기"><span class="tag news">뉴스</span><a href="https://www.naeil.com/news/read/613641?ref=naver" target="_blank">군산조선소 매각 돌연 3개월 연기</a></li><li data-title="대법원장 한 사람의 시계를 멈추고, 686만 건의 기다림에 응답하는 사법..."><span class="tag news">뉴스</span><a href="http://www.breaknews.com/1264091" target="_blank">대법원장 한 사람의 시계를 멈추고, 686만 건의 기다림에 응답하는 사법...</a></li><li data-title="국민의힘, 성탄절 맞아 &quot;정부·여당, 국민 섬기는 본연의 자리로&quot;"><span class="tag news">뉴스</span><a href="https://news.tvchosun.com/site/data/html_dir/2026/12/25/2026122590043.html" target="_blank">국민의힘, 성탄절 맞아 "정부·여당, 국민 섬기는 본연의 자리로"</a></li></ul>
+          </div>
+          <div class="full-view" style="display:none">
+            
+            <div class="dispatch" data-title="강남 매수심리 꺾이고 증여 늘었다…서울 아파트 시장 '온도 차'">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">강남 매수심리 꺾이고 증여 늘었다…서울 아파트 시장 '온도 차'</p>
+                <p class="d-summary">한국부동산원에 따르면 12월 셋째 주 기준 서울 아파트 매매수급지수는 100.8로 집계됐다. 수급 균형 기준선인 100에 근접한 수준으로, 지난해 9월 셋째 주(100.8) 이후 15개월 만에 가장 낮다. 매매수급지수는 부동산...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:56
+                  <a href="http://www.hansbiz.co.kr/news/articleView.html?idxno=898403" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 매매수급 균형 근접…전세는 공급 부족">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 매매수급 균형 근접…전세는 공급 부족</p>
+                <p class="d-summary">한국부동산원에 따르면 이달 셋째 주 서울 아파트 매매수급지수는 100.8로, 지난해 9월 셋째 주 이후 가장 낮았습니다. 수급지수가 100을 넘으면 공급보다 수요가 많다는 뜻입니다. 특히 강남 3구와 강동구가 속한...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:51
+                  <a href="http://www.yonhapnewstv.co.kr/news/MYH20261225115044vJp" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[인사] 우리은행">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[인사] 우리은행</p>
+                <p class="d-summary">대우 ▲부동산금융디지털센터 신진희 ▲부동산금융디지털센터 성기완 ▲부동산금융디지털센터 이정현 ▲부동산금융디지털센터 이상표 ▲부동산금융디지털센터 한성일 ◇기업영업본부 기업지점장...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:50
+                  <a href="https://www.inthenews.co.kr/news/article.html?no=96408" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="부산 범천1-1구역, '힐스테이트 아이코닉' 분양 홍보관 개관">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">부산 범천1-1구역, '힐스테이트 아이코닉' 분양 홍보관 개관</p>
+                <p class="d-summary">한편, 이경익 범천1-1구역 조합장은 "어려운 부동산 시장 여건 속에서도 유동 인구가 많은 BIFC 인근에 홍보관을 마련했다"며 "현재 시공사가 공사를 진행 중이며 "성공적인 일반분양과 사업 완수를 위해 혼신의 힘을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:50
+                  <a href="https://www.getnews.co.kr/news/articleView.html?idxno=891987" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="왜 유독 30대일까?…부동산 보유가구 비중 56.7%→44.5% ‘뚝’">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">왜 유독 30대일까?…부동산 보유가구 비중 56.7%→44.5% ‘뚝’</p>
+                <p class="d-summary">가구주가 30대인 가구의 부동산 보유 비중이 4년 새 절반 아래로 떨어진 것으로 나타났다. 하락 폭은 30대를 제외한 전체 가구의 15배에 달했다. 상대적으로 부동산자산 규모가 작은 1인 가구의 비중이 빠르게...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:46
+                  <a href="https://biz.heraldcorp.com/article/10980295?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="30대 중반 아들과 한 침대서 잔 예비 시모...급기야 &quot;엄마 선택할래, 여...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">30대 중반 아들과 한 침대서 잔 예비 시모...급기야 "엄마 선택할래, 여...</p>
+                <p class="d-summary">하지만 한 달여가 지난 뒤 B 씨의 어머니는 사전 연락도 없이 타지에서 내려와 두 사람을 부동산중개업소로 불러냈다. 아파트를 둘러본 그는 원하던 집이라며 즉시 계약을 추진했다. A 씨가 대출 이자 부담을 이유로 1시간...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:42
+                  <a href="https://www.insight.co.kr/news/587509" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="여야, 성탄절 맞아 사랑과 평화 기원...민생·통합 한목소리">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">여야, 성탄절 맞아 사랑과 평화 기원...민생·통합 한목소리</p>
+                <p class="d-summary">최 원내수석대변인은 고물가와 내수경제 침체, 불안정한 부동산 시장으로 서민과 청년들의 어려움이 커지고 있다며 이재명 정부의 정책이 민생의 고통을 덜어주지 못하고 있다고 지적했다. 특히 조희대 대법원장...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:40
+                  <a href="https://www.m-economynews.com/news/article.html?no=74800" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[인사] KB증권">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[인사] KB증권</p>
+                <p class="d-summary">◆ 승진 △연금그룹장 양창호 △Tech그룹장 겸 IT본부장 이동윤 △패시브영업본부장 김병구 ◆ 신규 선임 [전무] △소비자보호본부장 이윤석 [상무] △부동산/실물금융본부장 박준호 △연금2본부장 정세화...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:34
+                  <a href="https://www.apnews.kr/news/articleView.html?idxno=3054597" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 매매 수급 균형 눈앞...강남 매수세 2년11개월만에 최저">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 매매 수급 균형 눈앞...강남 매수세 2년11개월만에 최저</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 12월 셋째 주(21일 기준) 서울 아파트 매매수급지수는 100.8로 10주 연속 하락했다. 지난해 9월 셋째 주(100.8) 이후 가장 낮은 수준이다. 매매수급지수는 100을 웃돌면 집을 사려는 사람이...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:34
+                  <a href="https://www.mk.co.kr/article/12242755" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="1만7000명 오는 세종, 아파트 전셋값 0.23% 올라 전국 1위">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">1만7000명 오는 세종, 아파트 전셋값 0.23% 올라 전국 1위</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 12월 셋째 주(21일 기준) 세종 아파트 전세가격은 전주보다 0.23% 상승했다. 16개 시도 중 가장 높은 상승률로, 전국 평균(0.05%)을 웃돌았다. 한국부동산원은 종촌·한솔동 대단지 위주로...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:34
+                  <a href="https://www.mk.co.kr/article/12242754" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 최근 조사 시점인 12월 셋째 주 기준 서울 아파트 매매수급지수는 평균 100.8을 기록해 수급 일치 기준선인 100에 근접했다. 수급지수는 수요와 공급 비중을 점수화한 수치로, 100을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.yna.co.kr/view/PYH20261225017800013?input=1196m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 최근 조사 시점인 12월 셋째 주 기준 서울 아파트 매매수급지수는 평균 100.8을 기록해 수급 일치 기준선인 100에 근접했다. 수급지수는 수요와 공급 비중을 점수화한 수치로, 100을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.yna.co.kr/view/PYH20261225017400013?input=1196m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 최근 조사 시점인 12월 셋째 주 기준 서울 아파트 매매수급지수는 평균 100.8을 기록해 수급 일치 기준선인 100에 근접했다. 수급지수는 수요와 공급 비중을 점수화한 수치로, 100을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.yna.co.kr/view/PYH20261225018100013?input=1196m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 최근 조사 시점인 12월 셋째 주 기준 서울 아파트 매매수급지수는 평균 100.8을 기록해 수급 일치 기준선인 100에 근접했다. 수급지수는 수요와 공급 비중을 점수화한 수치로, 100을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.yna.co.kr/view/PYH20261225017500013?input=1196m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 최근 조사 시점인 12월 셋째 주 기준 서울 아파트 매매수급지수는 평균 100.8을 기록해 수급 일치 기준선인 100에 근접했다. 수급지수는 수요와 공급 비중을 점수화한 수치로, 100을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.yna.co.kr/view/PYH20261225017200013?input=1196m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="'월급 200만원' 30대 간호사…4년 만에 27억 모은 비결">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">'월급 200만원' 30대 간호사…4년 만에 27억 모은 비결</p>
+                <p class="d-summary">월급 200만원 안팎을 받으며 사회생활을 시작한 30대 간호사가 부동산 투자를 통해 4년 만에 27억원의 자산을... 월급을 아끼고 저축하는 것만으로는 원하는 수준의 자산을 만들기 어렵다고 판단해 부동산 투자에 관심을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.hankyung.com/article/2026122519847" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="성탄절 엇갈린 정치권…민주당 '대화·협력' vs 국민의힘 '탄핵 규탄'">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">성탄절 엇갈린 정치권…민주당 '대화·협력' vs 국민의힘 '탄핵 규탄'</p>
+                <p class="d-summary">최수진 원내수석대변인은 논평에서 "고물가와 내수경제 침체, 불안정한 부동산 시장 앞에 서민과 청년의 시름은 깊어진다"며 "이재명정부의 정책은 신뢰를 잃고 민생의 고통을 덜어주지 못하고 있어 안타깝다"고 날을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.daejonilbo.com/news/articleView.html?idxno=2323081" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 최근 조사 시점인 12월 셋째 주 기준 서울 아파트 매매수급지수는 평균 100.8을 기록해 수급 일치 기준선인 100에 근접했다. 수급지수는 수요와 공급 비중을 점수화한 수치로, 100을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.yna.co.kr/view/PYH20261225017600013?input=1196m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 최근 조사 시점인 12월 셋째 주 기준 서울 아파트 매매수급지수는 평균 100.8을 기록해 수급 일치 기준선인 100에 근접했다. 수급지수는 수요와 공급 비중을 점수화한 수치로, 100을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.yna.co.kr/view/PYH20261225017300013?input=1196m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접</p>
+                <p class="d-summary">25일 한국부동산원에 따르면 최근 조사 시점인 12월 셋째 주 기준 서울 아파트 매매수급지수는 평균 100.8을 기록해 수급 일치 기준선인 100에 근접했다. 수급지수는 수요와 공급 비중을 점수화한 수치로, 100을...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:31
+                  <a href="https://www.yna.co.kr/view/PYH20261225017700013?input=1196m" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="2027년부터 달라지는 부동산 세금…우리 집도 상속세 대상일까?? [진중한...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">2027년부터 달라지는 부동산 세금…우리 집도 상속세 대상일까?? [진중한...</p>
+                <p class="d-summary">주식이 쌀 때 주식을 증여하고, 부동산도 쌀 때 자녀에게 줘서 증여세를 내는 거죠. 가격 상승까지 생각하면... 05부동산에 쏠린 부 부모 세대 자산의 가장 큰 몫은 집입니다. 첫 편에서 한 어머니는 "부동산은 팔지 않으면...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:30
+                  <a href="https://news.skbroadband.com/news/articleView.html?idxno=247005" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="4대 금융지주 조직개편…핵심 키워드는 ‘포용 금융’ ‘디지털 보안’">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">4대 금융지주 조직개편…핵심 키워드는 ‘포용 금융’ ‘디지털 보안’</p>
+                <p class="d-summary">정부가 금융 취약계층을 위한 지원 정책과 부동산·담보 대출 등에 쏠린 자금을 스타트업 등에 돌게 하는 생산적 금융 정책 기조를 펴고 있는 것에 발을 맞추기 위함이다. 또 AI와 양자컴퓨터 등 기술의 급격한 발전으로...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:29
+                  <a href="https://www.seoul.co.kr/news/economy/finance/2026/12/25/20261225500081?wlog_tag3=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 아파트값 한달째 하락세.. 제주보다 큰 낙폭, 전국 최대">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 아파트값 한달째 하락세.. 제주보다 큰 낙폭, 전국 최대</p>
+                <p class="d-summary">오늘(25일) 한국부동산원에 따르면, 전날 공개된 12월 3주 차(21일 기준) 전국 주간 아파트 가격동향 조사... 한국부동산원은 "시장 관망 분위기가 유지되는 가운데 일부 선호단지는 상승했으며, 구축 및 주요...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:27
+                  <a href="https://www.jibs.co.kr/news/articles/articlesDetail/69138?feed=na" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[인사] 우리금융그룹">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[인사] 우리금융그룹</p>
+                <p class="d-summary">대우 ▲ 부동산금융디지털센터 신진희 ▲ 부동산금융디지털센터 성기완 ▲ 부동산금융디지털센터 이정현 ▲ 부동산금융디지털센터 이상표 ▲ 부동산금융디지털센터 한성일 ◇ 기업영업본부 기업지점장...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:26
+                  <a href="https://www.getnews.co.kr/news/articleView.html?idxno=892009" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[서학개미 레이더] 서비스나우 주가 반등에도…200일선 27.5% 아래 갇혔다">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[서학개미 레이더] 서비스나우 주가 반등에도…200일선 27.5% 아래 갇혔다</p>
+                <p class="d-summary">07%, 부동산 업종이 1.04% 올라 상승을 이끌었다. 특정 업종에 쏠리지 않고 시장 전반에 매수세가 퍼졌다는 설명이다. 서비스나우 주가는 벤징가 프로 데이터 기준 기사 작성 시점에 80.15달러를 기록했다....</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:26
+                  <a href="http://coinreaders.com/281152" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="&quot;월 2800만원 적자&quot;...이정재 청담동 건물 또 샀다, 왜?">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">"월 2800만원 적자"...이정재 청담동 건물 또 샀다, 왜?</p>
+                <p class="d-summary">지난 5일 강우진 K2부동산컨설팅 대표는 한 유튜브 채널에서 이정재와 정우성이 보유한 청담동 빌딩의 투자 수익성과 향후 가치를 분석했다. 이정재와 정우성은 2020년 5월 서울 강남구 청담동 도산대로에 위치한...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:22
+                  <a href="https://www.mt.co.kr/entertainment/2026/12/25/2026122510331440079" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="KB금융, 7개 사업부문총괄 신설…AI·디지털자산 경쟁력 강화">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">KB금융, 7개 사업부문총괄 신설…AI·디지털자산 경쟁력 강화</p>
+                <p class="d-summary">KB스타뱅킹은 KB부동산과 리브모바일 등 생활서비스와의 연계를 확대해 슈퍼앱으로 고도화할 계획이다. 기업금융 부문에서는 기업디지털영업본부와 외환사업본부를 글로벌TB본부로 통합해 국내외 결제와...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:22
+                  <a href="https://www.kbmaeil.com/article/20261225500059" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="군산조선소 매각 돌연 3개월 연기">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">군산조선소 매각 돌연 3개월 연기</p>
+                <p class="d-summary">7800억원 규모 처분 자산은 군산조선소 공장과 기숙사, 기술교육원의 부동산 및 동산 등 기타 일체 유형자산이다. 거래 상대방 제이오션중공업은 HJ중공업(부산 영도)의 최대주주인 에코프라임마린퍼시픽이 군산조선소...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:22
+                  <a href="https://www.naeil.com/news/read/613641?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="대법원장 한 사람의 시계를 멈추고, 686만 건의 기다림에 응답하는 사법...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">대법원장 한 사람의 시계를 멈추고, 686만 건의 기다림에 응답하는 사법...</p>
+                <p class="d-summary">부동산 경매 접수 역시 2021년 7만 8,885건에서 2025년 12만 1,261건으로 약 54% 증가했다. 주목할 사실은 개인회생 신청자 가운데 50대 이상 중장년층 비중이 꾸준히 확대되는 흐름을 보이고...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:22
+                  <a href="http://www.breaknews.com/1264091" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="국민의힘, 성탄절 맞아 &quot;정부·여당, 국민 섬기는 본연의 자리로&quot;">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">국민의힘, 성탄절 맞아 "정부·여당, 국민 섬기는 본연의 자리로"</p>
+                <p class="d-summary">최 원내수석대변인은 "기쁨으로 맞아야 할 성탄절이지만 민생의 겨울은 유난히 춥고 길다"며 "고물가와 내수경제 침체, 불안정한 부동산 시장 앞에 서민과 청년의 시름은 깊어지고 장바구니를 든 국민의 한숨은 그칠 줄...</p>
+                <div class="d-meta">네이버뉴스 · 2026-12-25 11:17
+                  <a href="https://news.tvchosun.com/site/data/html_dir/2026/12/25/2026122590043.html" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <p class="empty">오늘 수집된 공시가 없습니다.</p>
+          </div>
+        </div>
+        
+  <div class="archive">
+    <a class="today-link" href="/daily-briefing/index.html">오늘 리포트로 돌아가기</a>
+    &nbsp;|&nbsp;
+    <label for="dateSelect">다른 날짜 선택: </label>
+    <select id="dateSelect" onchange="if(this.value) window.location.href = this.value;">
+      <option value="/daily-briefing/index.html">오늘 · 2026-12-25</option><option value="/daily-briefing/archive/2026-12-24.html">2026-12-24</option><option value="/daily-briefing/archive/2026-12-23.html">2026-12-23</option><option value="/daily-briefing/archive/2026-12-22.html">2026-12-22</option><option value="/daily-briefing/archive/2026-12-21.html">2026-12-21</option><option value="/daily-briefing/archive/2026-12-20.html">2026-12-20</option><option value="/daily-briefing/archive/2026-12-19.html">2026-12-19</option><option value="/daily-briefing/archive/2026-12-18.html">2026-12-18</option><option value="/daily-briefing/archive/2026-12-17.html">2026-12-17</option><option value="/daily-briefing/archive/2026-12-16.html">2026-12-16</option><option value="/daily-briefing/archive/2026-12-14.html">2026-12-14</option><option value="/daily-briefing/archive/2026-12-13.html">2026-12-13</option><option value="/daily-briefing/archive/2026-12-12.html">2026-12-12</option><option value="/daily-briefing/archive/2026-12-11.html">2026-12-11</option><option value="/daily-briefing/archive/2026-12-10.html">2026-12-10</option><option value="/daily-briefing/archive/2026-12-09.html">2026-12-09</option><option value="/daily-briefing/archive/2026-12-08.html">2026-12-08</option><option value="/daily-briefing/archive/2026-12-07.html">2026-12-07</option><option value="/daily-briefing/archive/2026-12-06.html">2026-12-06</option><option value="/daily-briefing/archive/2026-12-05.html">2026-12-05</option><option value="/daily-briefing/archive/2026-12-04.html">2026-12-04</option><option value="/daily-briefing/archive/2026-12-03.html">2026-12-03</option><option value="/daily-briefing/archive/2026-12-01.html">2026-12-01</option><option value="/daily-briefing/archive/2026-11-30.html">2026-11-30</option><option value="/daily-briefing/archive/2026-11-29.html">2026-11-29</option><option value="/daily-briefing/archive/2026-11-28.html">2026-11-28</option><option value="/daily-briefing/archive/2026-11-27.html">2026-11-27</option><option value="/daily-briefing/archive/2026-11-26.html">2026-11-26</option><option value="/daily-briefing/archive/2026-11-25.html">2026-11-25</option><option value="/daily-briefing/archive/2026-11-24.html">2026-11-24</option><option value="/daily-briefing/archive/2026-11-23.html">2026-11-23</option><option value="/daily-briefing/archive/2026-11-22.html">2026-11-22</option><option value="/daily-briefing/archive/2026-11-21.html">2026-11-21</option><option value="/daily-briefing/archive/2026-11-20.html">2026-11-20</option><option value="/daily-briefing/archive/2026-11-19.html">2026-11-19</option><option value="/daily-briefing/archive/2026-11-18.html">2026-11-18</option><option value="/daily-briefing/archive/2026-11-17.html">2026-11-17</option><option value="/daily-briefing/archive/2026-11-16.html">2026-11-16</option><option value="/daily-briefing/archive/2026-11-15.html">2026-11-15</option><option value="/daily-briefing/archive/2026-11-14.html">2026-11-14</option><option value="/daily-briefing/archive/2026-11-13.html">2026-11-13</option><option value="/daily-briefing/archive/2026-11-12.html">2026-11-12</option><option value="/daily-briefing/archive/2026-11-11.html">2026-11-11</option><option value="/daily-briefing/archive/2026-11-10.html">2026-11-10</option><option value="/daily-briefing/archive/2026-11-09.html">2026-11-09</option><option value="/daily-briefing/archive/2026-11-08.html">2026-11-08</option><option value="/daily-briefing/archive/2026-11-07.html">2026-11-07</option><option value="/daily-briefing/archive/2026-11-06.html">2026-11-06</option><option value="/daily-briefing/archive/2026-11-05.html">2026-11-05</option><option value="/daily-briefing/archive/2026-11-04.html">2026-11-04</option><option value="/daily-briefing/archive/2026-11-03.html">2026-11-03</option><option value="/daily-briefing/archive/2026-11-02.html">2026-11-02</option><option value="/daily-briefing/archive/2026-11-01.html">2026-11-01</option><option value="/daily-briefing/archive/2026-10-31.html">2026-10-31</option><option value="/daily-briefing/archive/2026-10-30.html">2026-10-30</option><option value="/daily-briefing/archive/2026-10-29.html">2026-10-29</option><option value="/daily-briefing/archive/2026-10-28.html">2026-10-28</option><option value="/daily-briefing/archive/2026-10-27.html">2026-10-27</option><option value="/daily-briefing/archive/2026-10-26.html">2026-10-26</option><option value="/daily-briefing/archive/2026-10-25.html">2026-10-25</option><option value="/daily-briefing/archive/2026-10-24.html">2026-10-24</option><option value="/daily-briefing/archive/2026-10-23.html">2026-10-23</option><option value="/daily-briefing/archive/2026-10-22.html">2026-10-22</option><option value="/daily-briefing/archive/2026-10-21.html">2026-10-21</option><option value="/daily-briefing/archive/2026-10-20.html">2026-10-20</option><option value="/daily-briefing/archive/2026-10-19.html">2026-10-19</option><option value="/daily-briefing/archive/2026-10-18.html">2026-10-18</option><option value="/daily-briefing/archive/2026-10-17.html">2026-10-17</option><option value="/daily-briefing/archive/2026-10-16.html">2026-10-16</option><option value="/daily-briefing/archive/2026-10-15.html">2026-10-15</option><option value="/daily-briefing/archive/2026-10-14.html">2026-10-14</option><option value="/daily-briefing/archive/2026-10-13.html">2026-10-13</option><option value="/daily-briefing/archive/2026-10-12.html">2026-10-12</option><option value="/daily-briefing/archive/2026-10-11.html">2026-10-11</option><option value="/daily-briefing/archive/2026-10-10.html">2026-10-10</option><option value="/daily-briefing/archive/2026-10-09.html">2026-10-09</option><option value="/daily-briefing/archive/2026-10-08.html">2026-10-08</option><option value="/daily-briefing/archive/2026-10-07.html">2026-10-07</option><option value="/daily-briefing/archive/2026-10-06.html">2026-10-06</option><option value="/daily-briefing/archive/2026-10-05.html">2026-10-05</option><option value="/daily-briefing/archive/2026-10-04.html">2026-10-04</option><option value="/daily-briefing/archive/2026-10-03.html">2026-10-03</option><option value="/daily-briefing/archive/2026-10-02.html">2026-10-02</option><option value="/daily-briefing/archive/2026-10-01.html">2026-10-01</option><option value="/daily-briefing/archive/2026-09-30.html">2026-09-30</option><option value="/daily-briefing/archive/2026-09-29.html">2026-09-29</option><option value="/daily-briefing/archive/2026-09-28.html">2026-09-28</option><option value="/daily-briefing/archive/2026-09-27.html">2026-09-27</option><option value="/daily-briefing/archive/2026-09-26.html">2026-09-26</option><option value="/daily-briefing/archive/2026-09-25.html">2026-09-25</option><option value="/daily-briefing/archive/2026-09-24.html">2026-09-24</option><option value="/daily-briefing/archive/2026-09-23.html">2026-09-23</option><option value="/daily-briefing/archive/2026-09-22.html">2026-09-22</option><option value="/daily-briefing/archive/2026-09-21.html">2026-09-21</option><option value="/daily-briefing/archive/2026-09-20.html">2026-09-20</option><option value="/daily-briefing/archive/2026-09-19.html">2026-09-19</option><option value="/daily-briefing/archive/2026-09-18.html">2026-09-18</option><option value="/daily-briefing/archive/2026-09-17.html">2026-09-17</option><option value="/daily-briefing/archive/2026-09-16.html">2026-09-16</option><option value="/daily-briefing/archive/2026-09-15.html">2026-09-15</option><option value="/daily-briefing/archive/2026-09-14.html">2026-09-14</option><option value="/daily-briefing/archive/2026-09-13.html">2026-09-13</option><option value="/daily-briefing/archive/2026-09-12.html">2026-09-12</option><option value="/daily-briefing/archive/2026-09-11.html">2026-09-11</option><option value="/daily-briefing/archive/2026-09-10.html">2026-09-10</option><option value="/daily-briefing/archive/2026-09-09.html">2026-09-09</option><option value="/daily-briefing/archive/2026-09-08.html">2026-09-08</option><option value="/daily-briefing/archive/2026-09-07.html">2026-09-07</option><option value="/daily-briefing/archive/2026-09-06.html">2026-09-06</option><option value="/daily-briefing/archive/2026-09-05.html">2026-09-05</option><option value="/daily-briefing/archive/2026-09-04.html">2026-09-04</option><option value="/daily-briefing/archive/2026-09-03.html">2026-09-03</option><option value="/daily-briefing/archive/2026-09-02.html">2026-09-02</option><option value="/daily-briefing/archive/2026-09-01.html">2026-09-01</option><option value="/daily-briefing/archive/2026-08-31.html">2026-08-31</option><option value="/daily-briefing/archive/2026-08-30.html">2026-08-30</option><option value="/daily-briefing/archive/2026-08-29.html">2026-08-29</option><option value="/daily-briefing/archive/2026-08-28.html">2026-08-28</option><option value="/daily-briefing/archive/2026-08-27.html">2026-08-27</option><option value="/daily-briefing/archive/2026-08-26.html">2026-08-26</option><option value="/daily-briefing/archive/2026-08-25.html">2026-08-25</option><option value="/daily-briefing/archive/2026-08-24.html">2026-08-24</option><option value="/daily-briefing/archive/2026-08-23.html">2026-08-23</option><option value="/daily-briefing/archive/2026-08-22.html">2026-08-22</option><option value="/daily-briefing/archive/2026-08-21.html">2026-08-21</option><option value="/daily-briefing/archive/2026-08-20.html">2026-08-20</option><option value="/daily-briefing/archive/2026-08-19.html">2026-08-19</option><option value="/daily-briefing/archive/2026-08-18.html">2026-08-18</option><option value="/daily-briefing/archive/2026-08-17.html">2026-08-17</option><option value="/daily-briefing/archive/2026-08-16.html">2026-08-16</option><option value="/daily-briefing/archive/2026-08-15.html">2026-08-15</option><option value="/daily-briefing/archive/2026-08-14.html">2026-08-14</option><option value="/daily-briefing/archive/2026-08-13.html">2026-08-13</option><option value="/daily-briefing/archive/2026-08-12.html">2026-08-12</option><option value="/daily-briefing/archive/2026-08-11.html">2026-08-11</option><option value="/daily-briefing/archive/2026-08-10.html">2026-08-10</option><option value="/daily-briefing/archive/2026-08-09.html">2026-08-09</option><option value="/daily-briefing/archive/2026-08-08.html">2026-08-08</option><option value="/daily-briefing/archive/2026-08-07.html">2026-08-07</option><option value="/daily-briefing/archive/2026-08-06.html">2026-08-06</option><option value="/daily-briefing/archive/2026-08-05.html">2026-08-05</option><option value="/daily-briefing/archive/2026-08-04.html">2026-08-04</option><option value="/daily-briefing/archive/2026-08-03.html">2026-08-03</option><option value="/daily-briefing/archive/2026-08-02.html">2026-08-02</option><option value="/daily-briefing/archive/2026-08-01.html">2026-08-01</option><option value="/daily-briefing/archive/2026-07-31.html">2026-07-31</option><option value="/daily-briefing/archive/2026-07-30.html">2026-07-30</option><option value="/daily-briefing/archive/2026-07-29.html">2026-07-29</option><option value="/daily-briefing/archive/2026-07-28.html">2026-07-28</option><option value="/daily-briefing/archive/2026-07-27.html">2026-07-27</option><option value="/daily-briefing/archive/2026-07-26.html">2026-07-26</option><option value="/daily-briefing/archive/2026-07-25.html">2026-07-25</option><option value="/daily-briefing/archive/2026-07-24.html">2026-07-24</option><option value="/daily-briefing/archive/2026-07-23.html">2026-07-23</option><option value="/daily-briefing/archive/2026-07-22.html">2026-07-22</option><option value="/daily-briefing/archive/2026-07-21.html">2026-07-21</option><option value="/daily-briefing/archive/2026-07-20.html">2026-07-20</option><option value="/daily-briefing/archive/2026-07-19.html">2026-07-19</option><option value="/daily-briefing/archive/2026-07-18.html">2026-07-18</option><option value="/daily-briefing/archive/2026-07-17.html">2026-07-17</option><option value="/daily-briefing/archive/2026-07-16.html">2026-07-16</option><option value="/daily-briefing/archive/2026-07-15.html">2026-07-15</option><option value="/daily-briefing/archive/2026-07-14.html">2026-07-14</option><option value="/daily-briefing/archive/2026-07-13.html">2026-07-13</option><option value="/daily-briefing/archive/2026-07-12.html">2026-07-12</option><option value="/daily-briefing/archive/2026-07-11.html">2026-07-11</option><option value="/daily-briefing/archive/2026-07-10.html">2026-07-10</option><option value="/daily-briefing/archive/2026-07-09.html">2026-07-09</option><option value="/daily-briefing/archive/2026-07-08.html">2026-07-08</option><option value="/daily-briefing/archive/2026-07-07.html">2026-07-07</option>
+    </select>
+  </div>
+</div>
+<script>
+function showTab(kw) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.kw === kw));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.kw === kw));
+  document.getElementById('search').value = '';
+  filterItems();
+}
+function showView(kw, view) {
+  const panel = document.querySelector('.tab-panel[data-kw="' + kw + '"]');
+  panel.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  panel.querySelector('.summary-view').style.display = view === 'summary' ? 'block' : 'none';
+  panel.querySelector('.full-view').style.display = view === 'full' ? 'block' : 'none';
+  panel.querySelector('.report-view').style.display = view === 'report' ? 'block' : 'none';
+}
+function filterItems() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.tab-panel.active [data-title]').forEach(el => {
+    const match = el.dataset.title.toLowerCase().includes(q);
+    el.style.display = match ? '' : 'none';
+  });
+}
+function requestKeyword(action) {
+  const kw = document.getElementById('kw-input').value.trim();
+  if (!kw) { alert('키워드를 입력해주세요.'); return; }
+  const title = encodeURIComponent(action + ': ' + kw);
+  const url = 'https://github.com/dhur3/daily-briefing/issues/new?title=' + title;
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
