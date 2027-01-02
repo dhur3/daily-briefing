@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>오늘의 부동산 뉴스 — 2027-01-02</title>
+<style>
+body { margin:0; background:#101B24; color:#EDE7D8; font-family: sans-serif; }
+.desk { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+h1 { font-size: 24px; border-bottom: 2px solid #EDE7D8; padding-bottom: 12px; margin-bottom: 18px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 14px; }
+.tab-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8;
+  padding:8px 14px; border-radius:20px; font-size:13.5px; cursor:pointer; }
+.tab-btn.active { background:#C99A3D; color:#16232E; border-color:#C99A3D; font-weight:600; }
+.search-row { margin-bottom: 22px; }
+.search-row input { width:100%; box-sizing:border-box; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:10px 12px; border-radius:6px; font-size:14px; }
+.kw-manage { display:flex; gap:8px; margin-bottom: 26px; flex-wrap:wrap; }
+.kw-manage input { flex:1; min-width:160px; background:#16232E; border:1px solid rgba(237,231,216,0.2);
+  color:#EDE7D8; padding:9px 12px; border-radius:6px; font-size:13.5px; }
+.kw-manage button { border:none; border-radius:6px; padding:9px 14px; font-size:13px; cursor:pointer; }
+.kw-manage .add-btn { background:#5B8DBE; color:#16232E; }
+.kw-manage .remove-btn { background: transparent; border:1px solid rgba(237,231,216,0.3); color:#EDE7D8; }
+.kw-manage-note { font-size:11.5px; color:#5F5E5A; margin: -18px 0 24px; }
+.view-toggle { display:flex; gap:8px; margin: 6px 0 18px; }
+.view-toggle button { background: transparent; border:1px solid rgba(237,231,216,0.25); color:#93A4AF;
+  padding:6px 12px; border-radius:14px; font-size:12.5px; cursor:pointer; }
+.view-toggle button.active { color:#EDE7D8; border-color:#5B8DBE; }
+.report-box { background: rgba(201,154,61,0.1); border-left:3px solid #C99A3D; padding:16px 18px;
+  font-size:14.5px; line-height:1.8; white-space:pre-wrap; }
+.summary-list { list-style:none; padding:0; margin:0; }
+.summary-list li { padding:9px 0; border-top:1px solid rgba(237,231,216,0.1); font-size:13.5px; }
+.summary-list .tag { display:inline-block; width:34px; font-size:10.5px; color:#16232E; text-align:center;
+  border-radius:2px; margin-right:8px; }
+.summary-list .tag.news { background:#B5D4F4; }
+.summary-list .tag.disclosure { background:#FAC775; }
+.summary-list a { color:#EDE7D8; text-decoration:none; }
+.summary-list a:hover { color:#5B8DBE; }
+.dispatch { display:flex; gap:14px; padding:14px 0; border-top:1px solid rgba(237,231,216,0.12); }
+.stamp { flex-shrink:0; width:56px; text-align:center; font-size:11px; padding:4px 2px; border-radius:2px; color:#16232E; }
+.stamp.news { background:#B5D4F4; }
+.stamp.disclosure { background:#FAC775; }
+.d-title { font-weight:600; margin:0 0 4px; }
+.d-summary { font-size:13.5px; color:#C7CDD1; margin:0 0 6px; }
+.d-meta { font-size:12px; color:#93A4AF; }
+.d-meta a { color:#5B8DBE; margin-left:8px; }
+.empty { color:#93A4AF; font-size:14px; }
+.archive { margin-top:40px; font-size:13px; color:#93A4AF; }
+.archive a { color:#5B8DBE; margin-right:10px; }
+.archive .today-link { color:#C99A3D; font-weight:600; }
+.archive select { background:#16232E; color:#EDE7D8; border:1px solid rgba(237,231,216,0.25);
+  border-radius:6px; padding:6px 10px; font-size:13px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+</style>
+</head>
+<body>
+<div class="desk">
+  <h1>오늘의 부동산 뉴스 — 2027-01-02</h1>
+  <div class="tabs"><button class="tab-btn active" data-kw="부동산" onclick="showTab(this.dataset.kw)">부동산</button></div>
+  <div class="kw-manage">
+    <input id="kw-input" placeholder="키워드 입력 (예: 삼성전자)">
+    <button class="add-btn" onclick="requestKeyword('add')">추가 요청</button>
+    <button class="remove-btn" onclick="requestKeyword('remove')">삭제 요청</button>
+  </div>
+  <p class="kw-manage-note">버튼을 누르면 GitHub 이슈 작성 화면이 열립니다. 거기서 "Submit new issue"만 누르면 자동으로 반영돼요 (GitHub 로그인 필요).</p>
+  <div class="search-row"><input id="search" placeholder="제목으로 검색..." oninput="filterItems()"></div>
+  
+        <div class="tab-panel active" data-kw="부동산">
+          <div class="view-toggle">
+            <button data-view="report" onclick="showView('부동산','report')">데일리 리포트</button>
+            <button class="active" data-view="summary" onclick="showView('부동산','summary')">간단 요약 보기</button>
+            <button data-view="full" onclick="showView('부동산','full')">전체 원문 목록</button>
+          </div>
+          <div class="report-view" style="display:none">
+            <p class="empty">데일리 리포트(AI 요약)를 쓰려면 저장소 Secrets에 ANTHROPIC_API_KEY를 등록해주세요.</p>
+          </div>
+          <div class="summary-view">
+            <ul class="summary-list"><li data-title="김장훈의 행복론 &quot;나눔은 영혼의 보험&quot;…200억 기부→제주 도시락 200인..."><span class="tag news">뉴스</span><a href="https://www.topstarnews.net/news/articleView.html?idxno=16316375" target="_blank">김장훈의 행복론 "나눔은 영혼의 보험"…200억 기부→제주 도시락 200인...</a></li><li data-title="中경제, '추락 신호' 경고…국채금리, 대출증가세 '하락'"><span class="tag news">뉴스</span><a href="https://biz.sbs.co.kr/article_hub/20000355356?division=NAVER" target="_blank">中경제, '추락 신호' 경고…국채금리, 대출증가세 '하락'</a></li><li data-title="덴버 ‘스노 앤젤스’ 봉사, 온라인 신청으로 참여"><span class="tag news">뉴스</span><a href="https://www.vegannews.co.kr/news/article.html?no=435606" target="_blank">덴버 ‘스노 앤젤스’ 봉사, 온라인 신청으로 참여</a></li><li data-title="OECD 평균 1.5배 자영업 과잉 … 내수·고용·성장잠재력 갉아먹는 '경제..."><span class="tag news">뉴스</span><a href="https://biz.newdaily.co.kr/site/data/html/2026/12/27/2026122750034.html" target="_blank">OECD 평균 1.5배 자영업 과잉 … 내수·고용·성장잠재력 갉아먹는 '경제...</a></li><li data-title="[새해 집값 향방] '팔고' vs '버티고'…2027년 집값 가를 세금·전세난"><span class="tag news">뉴스</span><a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=519936" target="_blank">[새해 집값 향방] '팔고' vs '버티고'…2027년 집값 가를 세금·전세난</a></li><li data-title="프랑스 국가 신분증 발급기관 해킹…1억 2,042만 건 행정정보 탈취 주장"><span class="tag news">뉴스</span><a href="https://www.jemin.com/news/articleView.html?idxno=856876" target="_blank">프랑스 국가 신분증 발급기관 해킹…1억 2,042만 건 행정정보 탈취 주장</a></li><li data-title="[부동산 캘린더] 새해 첫주 전국 2083가구 청약…디에이치 반포124 등"><span class="tag news">뉴스</span><a href="https://www.jasm.co.kr/news/view/329739/?sc=Naver" target="_blank">[부동산 캘린더] 새해 첫주 전국 2083가구 청약…디에이치 반포124 등</a></li><li data-title="새해 은행 대출 한도 늘어난다…내 연봉이면 얼마까지?"><span class="tag news">뉴스</span><a href="https://theopiniontimes.news/%ec%83%88%ed%95%b4-%ec%9d%80%ed%96%89-%eb%8c%80%ec%b6%9c-%ed%95%9c%eb%8f%84-%eb%8a%98%ec%96%b4%eb%82%9c%eb%8b%a4-%eb%82%b4-%ec%97%b0%eb%b4%89%ec%9d%b4%eb%a9%b4-%ec%96%bc%eb%a7%88%ea%b9%8c%ec%a7%80/" target="_blank">새해 은행 대출 한도 늘어난다…내 연봉이면 얼마까지?</a></li><li data-title="중국 부동산 위기 상징 '헝다' 파산 선고…채권액만 240조원"><span class="tag news">뉴스</span><a href="https://www.jnilbo.com/news/articleView.html?idxno=90000102503" target="_blank">중국 부동산 위기 상징 '헝다' 파산 선고…채권액만 240조원</a></li><li data-title="월세만 1년에 무려 ‘4억8000만원’…서울 최고가 찍은 아파트 어디길래"><span class="tag news">뉴스</span><a href="https://www.sedaily.com/article/20133493?ref=naver" target="_blank">월세만 1년에 무려 ‘4억8000만원’…서울 최고가 찍은 아파트 어디길래</a></li><li data-title="평택은 입주 폭탄, 광명은 전월세 가뭄… 경기 임대차 ‘온도차’"><span class="tag news">뉴스</span><a href="https://www.kyeongin.com/article/1778101" target="_blank">평택은 입주 폭탄, 광명은 전월세 가뭄… 경기 임대차 ‘온도차’</a></li><li data-title="올해 강남 급매 늘고 내년엔 잠긴다? 종부세보다 큰 변수 ‘장특공 축소..."><span class="tag news">뉴스</span><a href="https://biz.heraldcorp.com/article/10986079?ref=naver" target="_blank">올해 강남 급매 늘고 내년엔 잠긴다? 종부세보다 큰 변수 ‘장특공 축소...</a></li><li data-title="中 부동산 위기 상징 '헝다' 핵심 자회사 파산 … 채권액만 240조원"><span class="tag news">뉴스</span><a href="https://www.newdaily.co.kr/site/data/html/2027/01/02/2027010250021.html" target="_blank">中 부동산 위기 상징 '헝다' 핵심 자회사 파산 … 채권액만 240조원</a></li><li data-title="국힘, 이 대통령 전작권 조기 환수 방침에 &quot;안보 자해&quot;"><span class="tag news">뉴스</span><a href="https://www.news1.kr/politics/assembly/6405575" target="_blank">국힘, 이 대통령 전작권 조기 환수 방침에 "안보 자해"</a></li><li data-title="새해 첫주 디에이치 반포124 등 전국 2천여가구 청약"><span class="tag news">뉴스</span><a href="https://biz.sbs.co.kr/article_hub/20000356297?division=NAVER" target="_blank">새해 첫주 디에이치 반포124 등 전국 2천여가구 청약</a></li><li data-title="中 헝다부동산 끝내 파산 선고…신고 채권 240조원에 현금은 760억원뿐"><span class="tag news">뉴스</span><a href="https://www.youthdaily.co.kr/news/article.html?no=231902" target="_blank">中 헝다부동산 끝내 파산 선고…신고 채권 240조원에 현금은 760억원뿐</a></li><li data-title="‘양극화’ 심화된 2026년 정비사업…내년 전망은[똑똑한부동산]"><span class="tag news">뉴스</span><a href="https://www.edaily.co.kr/News/Read?newsId=01315286648593784&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">‘양극화’ 심화된 2026년 정비사업…내년 전망은[똑똑한부동산]</a></li><li data-title="[2027 분양시장 전망] 민간아파트 18만6000가구 공급 예정…금리·분양가..."><span class="tag news">뉴스</span><a href="https://daily.hankooki.com/news/articleView.html?idxno=1439928" target="_blank">[2027 분양시장 전망] 민간아파트 18만6000가구 공급 예정…금리·분양가...</a></li><li data-title="[고금리 공습/下] '조달비용·건전성' 이중고에···은행권 자금운용 궤..."><span class="tag news">뉴스</span><a href="https://www.seoulfn.com/news/articleView.html?idxno=647167" target="_blank">[고금리 공습/下] '조달비용·건전성' 이중고에···은행권 자금운용 궤...</a></li><li data-title="서울 상권 ‘극단적 양극화’…명동 1층 공실률 1.1%·외국인 매출 53% v..."><span class="tag news">뉴스</span><a href="https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065577100631323" target="_blank">서울 상권 ‘극단적 양극화’…명동 1층 공실률 1.1%·외국인 매출 53% v...</a></li><li data-title="[주간분양] 이주 '엘리프 진주' 1순위서 청약 마감"><span class="tag news">뉴스</span><a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5101557" target="_blank">[주간분양] 이주 '엘리프 진주' 1순위서 청약 마감</a></li><li data-title="&quot;새해엔 주식 오른다더니&quot;…코스피 46년 기록에 담긴 반전"><span class="tag news">뉴스</span><a href="https://www.newsis.com/view/NISX20270102_0003932518" target="_blank">"새해엔 주식 오른다더니"…코스피 46년 기록에 담긴 반전</a></li><li data-title="SK하이닉스, 2028년 서린빌딩 입주 추진…전략·재무·영업 등 주요 부서..."><span class="tag news">뉴스</span><a href="https://www.youthdaily.co.kr/news/article.html?no=231900" target="_blank">SK하이닉스, 2028년 서린빌딩 입주 추진…전략·재무·영업 등 주요 부서...</a></li><li data-title="中, 헝다부동산 결국 파산… 채권 규모 240조원"><span class="tag news">뉴스</span><a href="https://it.chosun.com/news/articleView.html?idxno=3000000004664" target="_blank">中, 헝다부동산 결국 파산… 채권 규모 240조원</a></li><li data-title="현금 754억 원 남은 헝다 부동산, 결국 법원 파산 선고"><span class="tag news">뉴스</span><a href="https://www.g-enews.com/view.php?ud=2027010210210749938c1ed9d56c_1" target="_blank">현금 754억 원 남은 헝다 부동산, 결국 법원 파산 선고</a></li><li data-title="中 부동산 위기 상징 헝다부동산 파산… 신고 채권액 240조원"><span class="tag news">뉴스</span><a href="https://www.chosun.com/economy/industry-company/2027/01/02/C3PKSIVYC5FWZEBW2SZR2XPGH4/?utm_source=naver&utm_medium=referral&utm_campaign=naver-news" target="_blank">中 부동산 위기 상징 헝다부동산 파산… 신고 채권액 240조원</a></li><li data-title="왓더버거, 오는 6일 창업설명회 개최 ··· 상권 분석·가맹점 운영 정..."><span class="tag news">뉴스</span><a href="https://www.datanet.co.kr/news/articleView.html?idxno=301818" target="_blank">왓더버거, 오는 6일 창업설명회 개최 ··· 상권 분석·가맹점 운영 정...</a></li><li data-title="채권액만 240조 '어쩌나'…헝다 핵심 자회사 결국 파산"><span class="tag news">뉴스</span><a href="http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202701020013&t=NN" target="_blank">채권액만 240조 '어쩌나'…헝다 핵심 자회사 결국 파산</a></li><li data-title="새해 전국 주택시장 전망…집값 내리고 모기지 금리는 7%대?"><span class="tag news">뉴스</span><a href="https://www.radiokorea.com/news/article.php?uid=514465" target="_blank">새해 전국 주택시장 전망…집값 내리고 모기지 금리는 7%대?</a></li><li data-title="중국 헝다 부동산 결국 파산… 채권액 240兆"><span class="tag news">뉴스</span><a href="https://biz.chosun.com/international/international_economy/2027/01/02/PHW73GL3IRAPLM6FSFUY7ME4FY/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">중국 헝다 부동산 결국 파산… 채권액 240兆</a></li></ul>
+          </div>
+          <div class="full-view" style="display:none">
+            
+            <div class="dispatch" data-title="김장훈의 행복론 &quot;나눔은 영혼의 보험&quot;…200억 기부→제주 도시락 200인...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">김장훈의 행복론 "나눔은 영혼의 보험"…200억 기부→제주 도시락 200인...</p>
+                <p class="d-summary">김장훈은 이후 한 오피스텔 분양광고의 출연료로 받은 2억5000만원 상당의 부동산을 새소망의 집에 기부하기로 약정했다. 당시 자신도 전셋집에 살고 있었지만 아이들을 위한 지원만큼은 자신의 건강이나 공연 일정에...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 12:14
+                  <a href="https://www.topstarnews.net/news/articleView.html?idxno=16316375" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="中경제, '추락 신호' 경고…국채금리, 대출증가세 '하락'">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">中경제, '추락 신호' 경고…국채금리, 대출증가세 '하락'</p>
+                <p class="d-summary">부동산 시장이 바닥을 치는 한편 가계 소비와 기업 투자는 완만한 회복세를 보일 것으로 전망했습니다. JP모건 역시 중국이 내년에 4.5% 성장할 것으로 전망했습니다. 다만, 세계은행은 수출 둔화와 취약한 부동산을...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 12:10
+                  <a href="https://biz.sbs.co.kr/article_hub/20000355356?division=NAVER" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="덴버 ‘스노 앤젤스’ 봉사, 온라인 신청으로 참여">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">덴버 ‘스노 앤젤스’ 봉사, 온라인 신청으로 참여</p>
+                <p class="d-summary">봉사자는 주소를 외부에 공개하거나 이메일에 포함된 주소 공유 링크를 전달해서는 안 된다. 덴버시는 보도 제설 책임이 부동산 소유자에게 있으며, 자원봉사 프로그램이 그 책임을 대신하지는 않는다고 밝히고 있다.</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 12:04
+                  <a href="https://www.vegannews.co.kr/news/article.html?no=435606" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="OECD 평균 1.5배 자영업 과잉 … 내수·고용·성장잠재력 갉아먹는 '경제...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">OECD 평균 1.5배 자영업 과잉 … 내수·고용·성장잠재력 갉아먹는 '경제...</p>
+                <p class="d-summary">조사 대상 11개 주요 업종의 소상공인 기업체 613만4000개 중 도소매업이 210만개(34.2%), 부동산업이 86만개(14%), 숙박·음식점업이 79만6000개(13.0%)로 세 업종의 비중이 60%를 웃돌았다. 소상공인이 꼽은 경영 애로사항...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 12:00
+                  <a href="https://biz.newdaily.co.kr/site/data/html/2026/12/27/2026122750034.html" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[새해 집값 향방] '팔고' vs '버티고'…2027년 집값 가를 세금·전세난">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[새해 집값 향방] '팔고' vs '버티고'…2027년 집값 가를 세금·전세난</p>
+                <p class="d-summary">특히 종합부동산세(종부세) 과세 기준일인 6월 1일을 앞두고 절세 목적의 매물이 추가로 나올 수 있다.... 부동산R114에 따르면 서울 아파트 입주 예정 물량은 지난해 2만4682가구에서 올해 2만2378가구로 줄어든다. 2028년에는...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:58
+                  <a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=519936" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="프랑스 국가 신분증 발급기관 해킹…1억 2,042만 건 행정정보 탈취 주장">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">프랑스 국가 신분증 발급기관 해킹…1억 2,042만 건 행정정보 탈취 주장</p>
+                <p class="d-summary">프랑스에서는 최근 의회와 부동산 지적정보 시스템, 세무행정 등 공공기관을 둘러싼 사이버 보안 사고와 서비스 중단이 잇따르고 있다. 프렌치브리치스는 2일 최근 수주 동안 운영에 차질이 발생한 정부 디지털 서비스가...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:54
+                  <a href="https://www.jemin.com/news/articleView.html?idxno=856876" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[부동산 캘린더] 새해 첫주 전국 2083가구 청약…디에이치 반포124 등">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[부동산 캘린더] 새해 첫주 전국 2083가구 청약…디에이치 반포124 등</p>
+                <p class="d-summary">2일 부동산 전문 리서치업체 리얼투데이에 따르면 1월 첫째 주 전국 6개 단지에서 총 2083가구(조합원 취소분 포함·행복주택 제외)가 분양에 나선다. 서울에서만 4개 단지, 1921가구가 공급돼 전체 분양 물량의 92.2...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:54
+                  <a href="https://www.jasm.co.kr/news/view/329739/?sc=Naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="새해 은행 대출 한도 늘어난다…내 연봉이면 얼마까지?">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">새해 은행 대출 한도 늘어난다…내 연봉이면 얼마까지?</p>
+                <p class="d-summary">영업점별 부동산 금융상품의 월 판매 한도는 10억원에서 30억원으로 늘린다. 신용대출 갈아타기 상품 판매와 기존 신용대출 증액을 재개하고, 비대면 개인신용대출 신청은 4일부터 다시 받는다. 신한은행은 올해...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:40
+                  <a href="https://theopiniontimes.news/%ec%83%88%ed%95%b4-%ec%9d%80%ed%96%89-%eb%8c%80%ec%b6%9c-%ed%95%9c%eb%8f%84-%eb%8a%98%ec%96%b4%eb%82%9c%eb%8b%a4-%eb%82%b4-%ec%97%b0%eb%b4%89%ec%9d%b4%eb%a9%b4-%ec%96%bc%eb%a7%88%ea%b9%8c%ec%a7%80/" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="중국 부동산 위기 상징 '헝다' 파산 선고…채권액만 240조원">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">중국 부동산 위기 상징 '헝다' 파산 선고…채권액만 240조원</p>
+                <p class="d-summary">중국 법원이 부동산 위기의 상징으로 꼽히는 헝다(恒大·에버그란데)의 핵심 자회사에 파산을 선고했다. 2일 중국신문망과 연합조보 등에 따르면 광둥성 광저우시 중급인민법원은 최근 헝다부동산에 대해 파산을...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:40
+                  <a href="https://www.jnilbo.com/news/articleView.html?idxno=90000102503" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="월세만 1년에 무려 ‘4억8000만원’…서울 최고가 찍은 아파트 어디길래">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">월세만 1년에 무려 ‘4억8000만원’…서울 최고가 찍은 아파트 어디길래</p>
+                <p class="d-summary">한국부동산원의 전국주택가격동향조사에 따르면 지난해 11월 서울 아파트 평균 월세는 170만3000원으로 전년 동월(147만6000원)보다 22만7000원 올랐다. 경기도와 인천도 각각 121만1000원, 104만5000원으로 평균...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:40
+                  <a href="https://www.sedaily.com/article/20133493?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="평택은 입주 폭탄, 광명은 전월세 가뭄… 경기 임대차 ‘온도차’">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">평택은 입주 폭탄, 광명은 전월세 가뭄… 경기 임대차 ‘온도차’</p>
+                <p class="d-summary">부동산 플랫폼 직방에 따르면 2027년 경기도 아파트 입주예정 물량은 7만1천459가구로 집계됐다. 이는... 부동산 빅데이터업체 ‘아실’에 따르면 31일 기준 경기도 아파트 전월세 매물은 2만4천807건으로 1년전...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:36
+                  <a href="https://www.kyeongin.com/article/1778101" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="올해 강남 급매 늘고 내년엔 잠긴다? 종부세보다 큰 변수 ‘장특공 축소...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">올해 강남 급매 늘고 내년엔 잠긴다? 종부세보다 큰 변수 ‘장특공 축소...</p>
+                <p class="d-summary">부동산 전문가들은 올해 주택시장에 가장 큰 영향을 미칠 세제 개편 항목으로 종합부동산세 등 보유세 인상보다 장특공 축소를 더 많이 꼽았다. 다만 매물이 늘어나더라도 거래가 활성화되기는 어려울 것이란 전망이...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:31
+                  <a href="https://biz.heraldcorp.com/article/10986079?ref=naver" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="中 부동산 위기 상징 '헝다' 핵심 자회사 파산 … 채권액만 240조원">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">中 부동산 위기 상징 '헝다' 핵심 자회사 파산 … 채권액만 240조원</p>
+                <p class="d-summary">뉴데일리 정훈규 기자 = 중국 부동산 위기의 상징인 헝다(에버그란데)그룹의 핵심 자회사 헝다부동산이 결국 파산했다. 2일 중국신문망과 연합조보 등에 따르면 중국 광둥성 광저우시 중급인민법원은 최근...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:22
+                  <a href="https://www.newdaily.co.kr/site/data/html/2027/01/02/2027010250021.html" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="국힘, 이 대통령 전작권 조기 환수 방침에 &quot;안보 자해&quot;">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">국힘, 이 대통령 전작권 조기 환수 방침에 "안보 자해"</p>
+                <p class="d-summary">나 의원은 "국민이 먹고사는 문제인 민생은 부동산 폭등과 주식 폭락, 대출규제로 벼랑 끝에 내몰렸고 죽고 사는 문제인 안보는 고립과 북핵 리스크가 임계점을 향해 치닫고 있다"며 "대한민국을 떠받치는 민생·안보...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:16
+                  <a href="https://www.news1.kr/politics/assembly/6405575" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="새해 첫주 디에이치 반포124 등 전국 2천여가구 청약">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">새해 첫주 디에이치 반포124 등 전국 2천여가구 청약</p>
+                <p class="d-summary">2일 부동산 전문 리서치업체 리얼투데이에 따르면 1월 첫째 주 전국 6개 단지에서 총 2천83가구(조합원 취소분 포함·행복주택 제외)가 분양에 나섭니다. 서울에서만 4개 단지, 1천921가구가 공급돼 전체 분양 물량의...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:13
+                  <a href="https://biz.sbs.co.kr/article_hub/20000356297?division=NAVER" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="中 헝다부동산 끝내 파산 선고…신고 채권 240조원에 현금은 760억원뿐">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">中 헝다부동산 끝내 파산 선고…신고 채권 240조원에 현금은 760억원뿐</p>
+                <p class="d-summary">중국 부동산 개발사 헝다(恒大·에버그란데)그룹의 본토 사업을 맡아 온 헝다부동산이 지난해 마지막 날 파산 선고를 받았다. 채권자들이 신고한 금액은 약 1조2천억 위안(약 240조원)에 달했지만 회사에 남은 현금은...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:04
+                  <a href="https://www.youthdaily.co.kr/news/article.html?no=231902" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="‘양극화’ 심화된 2026년 정비사업…내년 전망은[똑똑한부동산]">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">‘양극화’ 심화된 2026년 정비사업…내년 전망은[똑똑한부동산]</p>
+                <p class="d-summary">2026년이 지나고 2027년이 밝았다. 2026년의 정비사업은 모든 사업지가 녹록지 않았다. 특히 공사비 등의 사업비가 급증하고, 사업 수익성이 높은 사업지가 희소해지면서, 정비사업에 소요되는 비용을 부담할 수 있는 여력이...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:02
+                  <a href="https://www.edaily.co.kr/News/Read?newsId=01315286648593784&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[2027 분양시장 전망] 민간아파트 18만6000가구 공급 예정…금리·분양가...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[2027 분양시장 전망] 민간아파트 18만6000가구 공급 예정…금리·분양가...</p>
+                <p class="d-summary">◇ 수도권·도시정비사업 중심 공급 연합뉴스와 부동산R114가 시공능력평가 100위권 건설사를 대상으로 올해 민간아파트 분양계획을 조사한 결과 지난해 12월 22일 기준 전국 분양 예정 물량은 18만6461가구로...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:02
+                  <a href="https://daily.hankooki.com/news/articleView.html?idxno=1439928" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[고금리 공습/下] '조달비용·건전성' 이중고에···은행권 자금운용 궤...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[고금리 공습/下] '조달비용·건전성' 이중고에···은행권 자금운용 궤...</p>
+                <p class="d-summary">조달비용 상승과 부실채권, 부동산 프로젝트파이낸싱(PF) 위험까지 겹치면서 금융회사들의 건전성 관리... ◇ 부실채권·PF 위험 여전···비은행권 건전성 부담 금융권의 또 다른 부담은 부실채권과 부동산PF 위험이다....</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 11:00
+                  <a href="https://www.seoulfn.com/news/articleView.html?idxno=647167" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="서울 상권 ‘극단적 양극화’…명동 1층 공실률 1.1%·외국인 매출 53% v...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">서울 상권 ‘극단적 양극화’…명동 1층 공실률 1.1%·외국인 매출 53% v...</p>
+                <p class="d-summary">▲ 서울 상권 '극단적 양극화' [이미지=기사 내용에 맞게 AI 제작] 한국부동산원이 지난해 10월 29일 공표하고 글로벌 상업용 부동산 서비스 기업 CBRE코리아가 12월 15일 리포트에서 인용한 ‘2026년 3분기 상업용부동산...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:44
+                  <a href="https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065577100631323" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="[주간분양] 이주 '엘리프 진주' 1순위서 청약 마감">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">[주간분양] 이주 '엘리프 진주' 1순위서 청약 마감</p>
+                <p class="d-summary">2일 한국부동산원에 따르면 지난달 28일부터 이달 1일까지 전국에서 분양 아파트와 오피스텔 등 8개 단지가 청약홈을 통해 입주자를 모집했다. 분양 아파트 결과를 보면 '엘리프 진주'가 특별공급 제외 273가구 모집에...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:42
+                  <a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5101557" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="&quot;새해엔 주식 오른다더니&quot;…코스피 46년 기록에 담긴 반전">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">"새해엔 주식 오른다더니"…코스피 46년 기록에 담긴 반전</p>
+                <p class="d-summary">여운봉 신안산대학교 부동산학과 겸임교수는 지난 1일 자신의 유튜브 채널 '여운봉 부자사관학교'에서 한국거래소 자료를 분석해 1980년부터 2025년까지 코스피의 1월 수익률을 살펴봤다. 여 교수는 "1월 효과는...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:41
+                  <a href="https://www.newsis.com/view/NISX20270102_0003932518" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="SK하이닉스, 2028년 서린빌딩 입주 추진…전략·재무·영업 등 주요 부서...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">SK하이닉스, 2028년 서린빌딩 입주 추진…전략·재무·영업 등 주요 부서...</p>
+                <p class="d-summary">2024년 2월 지구단위계획이 확정된 데 이어 2025년 6월 특별건축구역 지정까지 이뤄졌으나, 부동산 경기 침체 등으로 개발이 늦어지면서 매물로 나왔다. 【 청년일보=강필수 기자 】 서울 종로구 SK서린빌딩.  [사진...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:40
+                  <a href="https://www.youthdaily.co.kr/news/article.html?no=231900" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="中, 헝다부동산 결국 파산… 채권 규모 240조원">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">中, 헝다부동산 결국 파산… 채권 규모 240조원</p>
+                <p class="d-summary">중국 부동산 위기의 대표격으로 불렸던 헝다(恒大·에버그란데)그룹의 부동산 자회사가 결국 파산했다. 2일 중국신문망과 연합조보 등 현지매체에 따르면 광둥성 광저우시 중급인민법원은 최근 헝다부동산에 대해...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:38
+                  <a href="https://it.chosun.com/news/articleView.html?idxno=3000000004664" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="현금 754억 원 남은 헝다 부동산, 결국 법원 파산 선고">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">현금 754억 원 남은 헝다 부동산, 결국 법원 파산 선고</p>
+                <p class="d-summary">중국 부동산 대기업 헝다 그룹의 본토 핵심 자회사인 헝다 부동산 그룹이 법원으로부터 파산 선고를 받았다. 로이터통신은 1월 1일(현지시각) 중국 광저우 중급인민법원이 지난해 12월 31일 공고를 통해 헝다...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:36
+                  <a href="https://www.g-enews.com/view.php?ud=2027010210210749938c1ed9d56c_1" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="中 부동산 위기 상징 헝다부동산 파산… 신고 채권액 240조원">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">中 부동산 위기 상징 헝다부동산 파산… 신고 채권액 240조원</p>
+                <p class="d-summary">모기업 청산 명령 3년 만에 핵심 자회사도 파산 한때 중국 최대 부동산 개발업체였던 헝다(恒大·에버그란데)그룹의 핵심 자회사 헝다부동산이 파산했다. 2021년 헝다그룹이 빚을 갚지 못해 중국 부동산 위기의 도화선이...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:34
+                  <a href="https://www.chosun.com/economy/industry-company/2027/01/02/C3PKSIVYC5FWZEBW2SZR2XPGH4/?utm_source=naver&utm_medium=referral&utm_campaign=naver-news" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="왓더버거, 오는 6일 창업설명회 개최 ··· 상권 분석·가맹점 운영 정...">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">왓더버거, 오는 6일 창업설명회 개최 ··· 상권 분석·가맹점 운영 정...</p>
+                <p class="d-summary">이와 함께 부동산 협력업체와 예비 가맹점주가 관련 정보를 공유하는 과정도 담았다. 점포 선정 이후에는 매장 규모와 운영 계획에 맞춰 조리 장비 및 주방 환경을 구성하고, 본사 교육과 현장 교육을 통해 매장 개점 및...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:30
+                  <a href="https://www.datanet.co.kr/news/articleView.html?idxno=301818" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="채권액만 240조 '어쩌나'…헝다 핵심 자회사 결국 파산">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">채권액만 240조 '어쩌나'…헝다 핵심 자회사 결국 파산</p>
+                <p class="d-summary">중국 부동산 시장의 위기의 상징으로 꼽혔던 헝다(恒大·에버그란데)그룹의 핵심 자회사 헝다부동산이 240조원에 달하는 채권을 남긴 채 결국 파산하게 됐다. 2일 중국신문망과 연합조보 등에 따르면 중국 광둥성...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:21
+                  <a href="http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202701020013&t=NN" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="새해 전국 주택시장 전망…집값 내리고 모기지 금리는 7%대?">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">새해 전국 주택시장 전망…집값 내리고 모기지 금리는 7%대?</p>
+                <p class="d-summary">부동산 플랫폼 질로우에 따르면 지난해 10월 기준 전국 임대주택 수요는 전년 대비 22.1% 증가했으며, 특히 단독주택 임대 수요는 24.3% 늘었다. 신규 임대주택 건설이 둔화할 경우 올해 렌트비 부담이 더욱 커질 수 있어...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:20
+                  <a href="https://www.radiokorea.com/news/article.php?uid=514465" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dispatch" data-title="중국 헝다 부동산 결국 파산… 채권액 240兆">
+              <div class="stamp news">뉴스</div>
+              <div class="d-body">
+                <p class="d-title">중국 헝다 부동산 결국 파산… 채권액 240兆</p>
+                <p class="d-summary">중국 부동산 위기를 상징하는 헝다(恒大·에버그란데) 그룹의 핵심 자회사가 파산했다. 2일 중국신문망과 연합조보 등에 따르면 광둥성 광저우시 중급인민법원은 최근 헝다 부동산에 대해 파산을 선고했다. 법원에...</p>
+                <div class="d-meta">네이버뉴스 · 2027-01-02 10:18
+                  <a href="https://biz.chosun.com/international/international_economy/2027/01/02/PHW73GL3IRAPLM6FSFUY7ME4FY/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">원문 보기</a>
+                </div>
+              </div>
+            </div>
+            
+            <p class="empty">오늘 수집된 공시가 없습니다.</p>
+          </div>
+        </div>
+        
+  <div class="archive">
+    <a class="today-link" href="/daily-briefing/index.html">오늘 리포트로 돌아가기</a>
+    &nbsp;|&nbsp;
+    <label for="dateSelect">다른 날짜 선택: </label>
+    <select id="dateSelect" onchange="if(this.value) window.location.href = this.value;">
+      <option value="/daily-briefing/index.html">오늘 · 2027-01-02</option><option value="/daily-briefing/archive/2027-01-01.html">2027-01-01</option><option value="/daily-briefing/archive/2026-12-31.html">2026-12-31</option><option value="/daily-briefing/archive/2026-12-30.html">2026-12-30</option><option value="/daily-briefing/archive/2026-12-29.html">2026-12-29</option><option value="/daily-briefing/archive/2026-12-28.html">2026-12-28</option><option value="/daily-briefing/archive/2026-12-27.html">2026-12-27</option><option value="/daily-briefing/archive/2026-12-26.html">2026-12-26</option><option value="/daily-briefing/archive/2026-12-25.html">2026-12-25</option><option value="/daily-briefing/archive/2026-12-24.html">2026-12-24</option><option value="/daily-briefing/archive/2026-12-23.html">2026-12-23</option><option value="/daily-briefing/archive/2026-12-22.html">2026-12-22</option><option value="/daily-briefing/archive/2026-12-21.html">2026-12-21</option><option value="/daily-briefing/archive/2026-12-20.html">2026-12-20</option><option value="/daily-briefing/archive/2026-12-19.html">2026-12-19</option><option value="/daily-briefing/archive/2026-12-18.html">2026-12-18</option><option value="/daily-briefing/archive/2026-12-17.html">2026-12-17</option><option value="/daily-briefing/archive/2026-12-16.html">2026-12-16</option><option value="/daily-briefing/archive/2026-12-14.html">2026-12-14</option><option value="/daily-briefing/archive/2026-12-13.html">2026-12-13</option><option value="/daily-briefing/archive/2026-12-12.html">2026-12-12</option><option value="/daily-briefing/archive/2026-12-11.html">2026-12-11</option><option value="/daily-briefing/archive/2026-12-10.html">2026-12-10</option><option value="/daily-briefing/archive/2026-12-09.html">2026-12-09</option><option value="/daily-briefing/archive/2026-12-08.html">2026-12-08</option><option value="/daily-briefing/archive/2026-12-07.html">2026-12-07</option><option value="/daily-briefing/archive/2026-12-06.html">2026-12-06</option><option value="/daily-briefing/archive/2026-12-05.html">2026-12-05</option><option value="/daily-briefing/archive/2026-12-04.html">2026-12-04</option><option value="/daily-briefing/archive/2026-12-03.html">2026-12-03</option><option value="/daily-briefing/archive/2026-12-01.html">2026-12-01</option><option value="/daily-briefing/archive/2026-11-30.html">2026-11-30</option><option value="/daily-briefing/archive/2026-11-29.html">2026-11-29</option><option value="/daily-briefing/archive/2026-11-28.html">2026-11-28</option><option value="/daily-briefing/archive/2026-11-27.html">2026-11-27</option><option value="/daily-briefing/archive/2026-11-26.html">2026-11-26</option><option value="/daily-briefing/archive/2026-11-25.html">2026-11-25</option><option value="/daily-briefing/archive/2026-11-24.html">2026-11-24</option><option value="/daily-briefing/archive/2026-11-23.html">2026-11-23</option><option value="/daily-briefing/archive/2026-11-22.html">2026-11-22</option><option value="/daily-briefing/archive/2026-11-21.html">2026-11-21</option><option value="/daily-briefing/archive/2026-11-20.html">2026-11-20</option><option value="/daily-briefing/archive/2026-11-19.html">2026-11-19</option><option value="/daily-briefing/archive/2026-11-18.html">2026-11-18</option><option value="/daily-briefing/archive/2026-11-17.html">2026-11-17</option><option value="/daily-briefing/archive/2026-11-16.html">2026-11-16</option><option value="/daily-briefing/archive/2026-11-15.html">2026-11-15</option><option value="/daily-briefing/archive/2026-11-14.html">2026-11-14</option><option value="/daily-briefing/archive/2026-11-13.html">2026-11-13</option><option value="/daily-briefing/archive/2026-11-12.html">2026-11-12</option><option value="/daily-briefing/archive/2026-11-11.html">2026-11-11</option><option value="/daily-briefing/archive/2026-11-10.html">2026-11-10</option><option value="/daily-briefing/archive/2026-11-09.html">2026-11-09</option><option value="/daily-briefing/archive/2026-11-08.html">2026-11-08</option><option value="/daily-briefing/archive/2026-11-07.html">2026-11-07</option><option value="/daily-briefing/archive/2026-11-06.html">2026-11-06</option><option value="/daily-briefing/archive/2026-11-05.html">2026-11-05</option><option value="/daily-briefing/archive/2026-11-04.html">2026-11-04</option><option value="/daily-briefing/archive/2026-11-03.html">2026-11-03</option><option value="/daily-briefing/archive/2026-11-02.html">2026-11-02</option><option value="/daily-briefing/archive/2026-11-01.html">2026-11-01</option><option value="/daily-briefing/archive/2026-10-31.html">2026-10-31</option><option value="/daily-briefing/archive/2026-10-30.html">2026-10-30</option><option value="/daily-briefing/archive/2026-10-29.html">2026-10-29</option><option value="/daily-briefing/archive/2026-10-28.html">2026-10-28</option><option value="/daily-briefing/archive/2026-10-27.html">2026-10-27</option><option value="/daily-briefing/archive/2026-10-26.html">2026-10-26</option><option value="/daily-briefing/archive/2026-10-25.html">2026-10-25</option><option value="/daily-briefing/archive/2026-10-24.html">2026-10-24</option><option value="/daily-briefing/archive/2026-10-23.html">2026-10-23</option><option value="/daily-briefing/archive/2026-10-22.html">2026-10-22</option><option value="/daily-briefing/archive/2026-10-21.html">2026-10-21</option><option value="/daily-briefing/archive/2026-10-20.html">2026-10-20</option><option value="/daily-briefing/archive/2026-10-19.html">2026-10-19</option><option value="/daily-briefing/archive/2026-10-18.html">2026-10-18</option><option value="/daily-briefing/archive/2026-10-17.html">2026-10-17</option><option value="/daily-briefing/archive/2026-10-16.html">2026-10-16</option><option value="/daily-briefing/archive/2026-10-15.html">2026-10-15</option><option value="/daily-briefing/archive/2026-10-14.html">2026-10-14</option><option value="/daily-briefing/archive/2026-10-13.html">2026-10-13</option><option value="/daily-briefing/archive/2026-10-12.html">2026-10-12</option><option value="/daily-briefing/archive/2026-10-11.html">2026-10-11</option><option value="/daily-briefing/archive/2026-10-10.html">2026-10-10</option><option value="/daily-briefing/archive/2026-10-09.html">2026-10-09</option><option value="/daily-briefing/archive/2026-10-08.html">2026-10-08</option><option value="/daily-briefing/archive/2026-10-07.html">2026-10-07</option><option value="/daily-briefing/archive/2026-10-06.html">2026-10-06</option><option value="/daily-briefing/archive/2026-10-05.html">2026-10-05</option><option value="/daily-briefing/archive/2026-10-04.html">2026-10-04</option><option value="/daily-briefing/archive/2026-10-03.html">2026-10-03</option><option value="/daily-briefing/archive/2026-10-02.html">2026-10-02</option><option value="/daily-briefing/archive/2026-10-01.html">2026-10-01</option><option value="/daily-briefing/archive/2026-09-30.html">2026-09-30</option><option value="/daily-briefing/archive/2026-09-29.html">2026-09-29</option><option value="/daily-briefing/archive/2026-09-28.html">2026-09-28</option><option value="/daily-briefing/archive/2026-09-27.html">2026-09-27</option><option value="/daily-briefing/archive/2026-09-26.html">2026-09-26</option><option value="/daily-briefing/archive/2026-09-25.html">2026-09-25</option><option value="/daily-briefing/archive/2026-09-24.html">2026-09-24</option><option value="/daily-briefing/archive/2026-09-23.html">2026-09-23</option><option value="/daily-briefing/archive/2026-09-22.html">2026-09-22</option><option value="/daily-briefing/archive/2026-09-21.html">2026-09-21</option><option value="/daily-briefing/archive/2026-09-20.html">2026-09-20</option><option value="/daily-briefing/archive/2026-09-19.html">2026-09-19</option><option value="/daily-briefing/archive/2026-09-18.html">2026-09-18</option><option value="/daily-briefing/archive/2026-09-17.html">2026-09-17</option><option value="/daily-briefing/archive/2026-09-16.html">2026-09-16</option><option value="/daily-briefing/archive/2026-09-15.html">2026-09-15</option><option value="/daily-briefing/archive/2026-09-14.html">2026-09-14</option><option value="/daily-briefing/archive/2026-09-13.html">2026-09-13</option><option value="/daily-briefing/archive/2026-09-12.html">2026-09-12</option><option value="/daily-briefing/archive/2026-09-11.html">2026-09-11</option><option value="/daily-briefing/archive/2026-09-10.html">2026-09-10</option><option value="/daily-briefing/archive/2026-09-09.html">2026-09-09</option><option value="/daily-briefing/archive/2026-09-08.html">2026-09-08</option><option value="/daily-briefing/archive/2026-09-07.html">2026-09-07</option><option value="/daily-briefing/archive/2026-09-06.html">2026-09-06</option><option value="/daily-briefing/archive/2026-09-05.html">2026-09-05</option><option value="/daily-briefing/archive/2026-09-04.html">2026-09-04</option><option value="/daily-briefing/archive/2026-09-03.html">2026-09-03</option><option value="/daily-briefing/archive/2026-09-02.html">2026-09-02</option><option value="/daily-briefing/archive/2026-09-01.html">2026-09-01</option><option value="/daily-briefing/archive/2026-08-31.html">2026-08-31</option><option value="/daily-briefing/archive/2026-08-30.html">2026-08-30</option><option value="/daily-briefing/archive/2026-08-29.html">2026-08-29</option><option value="/daily-briefing/archive/2026-08-28.html">2026-08-28</option><option value="/daily-briefing/archive/2026-08-27.html">2026-08-27</option><option value="/daily-briefing/archive/2026-08-26.html">2026-08-26</option><option value="/daily-briefing/archive/2026-08-25.html">2026-08-25</option><option value="/daily-briefing/archive/2026-08-24.html">2026-08-24</option><option value="/daily-briefing/archive/2026-08-23.html">2026-08-23</option><option value="/daily-briefing/archive/2026-08-22.html">2026-08-22</option><option value="/daily-briefing/archive/2026-08-21.html">2026-08-21</option><option value="/daily-briefing/archive/2026-08-20.html">2026-08-20</option><option value="/daily-briefing/archive/2026-08-19.html">2026-08-19</option><option value="/daily-briefing/archive/2026-08-18.html">2026-08-18</option><option value="/daily-briefing/archive/2026-08-17.html">2026-08-17</option><option value="/daily-briefing/archive/2026-08-16.html">2026-08-16</option><option value="/daily-briefing/archive/2026-08-15.html">2026-08-15</option><option value="/daily-briefing/archive/2026-08-14.html">2026-08-14</option><option value="/daily-briefing/archive/2026-08-13.html">2026-08-13</option><option value="/daily-briefing/archive/2026-08-12.html">2026-08-12</option><option value="/daily-briefing/archive/2026-08-11.html">2026-08-11</option><option value="/daily-briefing/archive/2026-08-10.html">2026-08-10</option><option value="/daily-briefing/archive/2026-08-09.html">2026-08-09</option><option value="/daily-briefing/archive/2026-08-08.html">2026-08-08</option><option value="/daily-briefing/archive/2026-08-07.html">2026-08-07</option><option value="/daily-briefing/archive/2026-08-06.html">2026-08-06</option><option value="/daily-briefing/archive/2026-08-05.html">2026-08-05</option><option value="/daily-briefing/archive/2026-08-04.html">2026-08-04</option><option value="/daily-briefing/archive/2026-08-03.html">2026-08-03</option><option value="/daily-briefing/archive/2026-08-02.html">2026-08-02</option><option value="/daily-briefing/archive/2026-08-01.html">2026-08-01</option><option value="/daily-briefing/archive/2026-07-31.html">2026-07-31</option><option value="/daily-briefing/archive/2026-07-30.html">2026-07-30</option><option value="/daily-briefing/archive/2026-07-29.html">2026-07-29</option><option value="/daily-briefing/archive/2026-07-28.html">2026-07-28</option><option value="/daily-briefing/archive/2026-07-27.html">2026-07-27</option><option value="/daily-briefing/archive/2026-07-26.html">2026-07-26</option><option value="/daily-briefing/archive/2026-07-25.html">2026-07-25</option><option value="/daily-briefing/archive/2026-07-24.html">2026-07-24</option><option value="/daily-briefing/archive/2026-07-23.html">2026-07-23</option><option value="/daily-briefing/archive/2026-07-22.html">2026-07-22</option><option value="/daily-briefing/archive/2026-07-21.html">2026-07-21</option><option value="/daily-briefing/archive/2026-07-20.html">2026-07-20</option><option value="/daily-briefing/archive/2026-07-19.html">2026-07-19</option><option value="/daily-briefing/archive/2026-07-18.html">2026-07-18</option><option value="/daily-briefing/archive/2026-07-17.html">2026-07-17</option><option value="/daily-briefing/archive/2026-07-16.html">2026-07-16</option><option value="/daily-briefing/archive/2026-07-15.html">2026-07-15</option><option value="/daily-briefing/archive/2026-07-14.html">2026-07-14</option><option value="/daily-briefing/archive/2026-07-13.html">2026-07-13</option><option value="/daily-briefing/archive/2026-07-12.html">2026-07-12</option><option value="/daily-briefing/archive/2026-07-11.html">2026-07-11</option><option value="/daily-briefing/archive/2026-07-10.html">2026-07-10</option><option value="/daily-briefing/archive/2026-07-09.html">2026-07-09</option><option value="/daily-briefing/archive/2026-07-08.html">2026-07-08</option><option value="/daily-briefing/archive/2026-07-07.html">2026-07-07</option>
+    </select>
+  </div>
+</div>
+<script>
+function showTab(kw) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.kw === kw));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.kw === kw));
+  document.getElementById('search').value = '';
+  filterItems();
+}
+function showView(kw, view) {
+  const panel = document.querySelector('.tab-panel[data-kw="' + kw + '"]');
+  panel.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  panel.querySelector('.summary-view').style.display = view === 'summary' ? 'block' : 'none';
+  panel.querySelector('.full-view').style.display = view === 'full' ? 'block' : 'none';
+  panel.querySelector('.report-view').style.display = view === 'report' ? 'block' : 'none';
+}
+function filterItems() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.tab-panel.active [data-title]').forEach(el => {
+    const match = el.dataset.title.toLowerCase().includes(q);
+    el.style.display = match ? '' : 'none';
+  });
+}
+function requestKeyword(action) {
+  const kw = document.getElementById('kw-input').value.trim();
+  if (!kw) { alert('키워드를 입력해주세요.'); return; }
+  const title = encodeURIComponent(action + ': ' + kw);
+  const url = 'https://github.com/dhur3/daily-briefing/issues/new?title=' + title;
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
